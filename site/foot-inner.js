@@ -157,6 +157,12 @@ function laborDl(){
   [].forEach.call(ag.querySelectorAll('.gx-a.pr'),function(x){x.classList.remove('pr');});
   ag.insertAdjacentHTML('afterbegin','<a class="gx-a pr gx-nomu" href="https://gaseolpartner.vercel.app/nomu" target="_blank" rel="noopener"><i>▶️</i><span><b>노무 관리 웹 열기</b><small>휴대폰·PC 브라우저에서 바로 · 설치 없음</small></span><u>→</u></a>');
  }
+ // 공수·작업일수 계산기로 가는 길 (12-02): 노무 페이지에서 바로 안 보였음
+ if(ag&&!ag.querySelector('.gx-labor')){
+  var nm=ag.querySelector('.gx-nomu');
+  var h='<a class="gx-a gx-labor" href="https://gaseolpartner.github.io/calculators/scaffold-labor-calculator.html" target="_blank" rel="noopener"><i>👷</i><span><b>비계 공수·작업일수 계산기</b><small>물량을 넣으면 몇 품, 며칠 걸리는지 · 무료 도구</small></span><u>→</u></a>';
+  if(nm)nm.insertAdjacentHTML('afterend',h);else ag.insertAdjacentHTML('afterbegin',h);
+ }
  return document.querySelectorAll('a[data-gx="dl"]').length>0;
 }
 var n=0,iv=setInterval(function(){var ok=false;try{ok=run();}catch(e){}var ok2=false,ok3=false;try{ok2=laborList();}catch(e){ok2=true;}try{ok3=laborDl();}catch(e){ok3=true;}if((ok&&ok2&&ok3)||++n>150)clearInterval(iv);},150);
