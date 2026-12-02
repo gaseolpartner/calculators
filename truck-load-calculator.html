@@ -440,6 +440,8 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
         t.lines.map(function (l) { return '<li><span>' + esc(l.it.name) + (l.split ? '<span class="nc-tag">나눔</span>' : '') + '</span><em>' + lineText(l) + (l.full ? ' · ' + fN(l.n) + '개' : '') + '</em><strong>' + fKg(l.w) + '</strong></li>'; }).join('') +
         '</ul>' + (isLast ? '<p class="nc-hint" style="margin-top:8px">💡 ' + (i + 1) + '차는 ' + fKg(t.w) + '라서 <b>' + c.lastFit[0] + '</b> 차로도 실을 수 있어요.</p>' : '') + '</div>';
     }).join('');
+    // 이 중량으로 공수·작업일수 계산 (2026-12-02): 비계 공수 계산기에 총 중량·차량을 넘김
+    h += '<div class="nc-row"><a class="nc-btn s" id="toLabor" href="scaffold-labor-calculator.html?from=truck&kg=' + Math.round(c.total) + '&truck=' + encodeURIComponent(S.truck) + '&cap=' + encodeURIComponent(c.capT) + '">👷 이 중량으로 공수·작업일수 계산 →</a></div>';
     $('resBody').innerHTML = h;
     $('barVal').textContent = n + '대';
     $('barTxt').textContent = esc(S.truck) + ' 기준 · 총 ' + fT(c.total) + '톤 · ' + c.bundles + '묶음';

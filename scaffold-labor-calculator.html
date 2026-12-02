@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="description" content="비계 물량(㎡·㎥)과 현장 여건을 넣으면 설치·해체 공수(품), 소운반 품, 작업일수, 자재 중량·차량 대수를 바로 보는 무료 계산기. 기준값은 우리 팀에 맞게 고쳐 쓸 수 있어요.">
+<meta name="theme-color" content="#1B1B1B">
+<title>비계 공수·작업일수 계산기 | 가설파트너</title>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-K8NMSLZ841"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-K8NMSLZ841');</script>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="가설파트너">
+<meta property="og:title" content="비계 공수·작업일수 계산기 | 가설파트너">
+<meta property="og:description" content="물량만 넣으면 설치·해체 공수, 소운반 품, 작업일수가 바로 나와요">
+<meta property="og:image" content="https://gaseolpartner.github.io/calculators/icons/og.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="gp-common.css">
+<style>
+*{box-sizing:border-box}
+.nc-wrap{max-width:760px;margin:0 auto;padding:0 16px 130px}
+.nc-card{background:#fff;border:1px solid #E3E3E3;border-radius:16px;padding:20px;margin-top:16px}
+.nc-card:first-child{margin-top:-34px;position:relative;box-shadow:0 10px 30px rgba(0,0,0,.06)}
+.nc-h{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-size:17px;font-weight:800;color:#1B1B1B}
+.nc-h i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#1B1B1B;color:#F2B705;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.nc-sub{margin:16px 0 8px;font-size:14px;color:#777;font-weight:800}
+.nc-chips{display:flex;flex-wrap:wrap;gap:6px}
+.nc-chip{font:inherit;font-size:14px;font-weight:700;border:1.5px solid #D5D5D5;background:#fff;border-radius:999px;padding:8px 13px;cursor:pointer;color:#444}
+.nc-chip small{font-weight:600;color:#888;margin-left:3px;font-size:11.5px}
+.nc-chip[aria-pressed="true"]{background:#F2B705;border-color:#1B1B1B;color:#1B1B1B}
+.nc-chip[aria-pressed="true"] small{color:#5A4300}
+.nc-in{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid #D5D5D5;border-radius:10px;background:#fff;color:#1B1B1B;width:100%;min-width:0}
+.nc-in:focus{outline:none;border-color:#1B1B1B;box-shadow:0 0 0 3px rgba(242,183,5,.35)}
+.nc-mode{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#F2F2F0;border-radius:12px;padding:4px}
+.nc-mode button{font:inherit;font-size:14.5px;font-weight:800;border:none;border-radius:9px;padding:10px 6px;background:transparent;color:#666;cursor:pointer}
+.nc-mode button[aria-pressed="true"]{background:#1B1B1B;color:#fff}
+.nc-lab{display:block;font-size:13px;font-weight:700;color:#444;margin-bottom:5px}
+.nc-unit{position:relative}
+.nc-unit .nc-in{padding-right:44px}
+.nc-unit em{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:#888;font-weight:700;pointer-events:none}
+.nc-hint{font-size:12.5px;color:#777;margin-top:6px;line-height:1.5}
+.nc-btn{font:inherit;font-size:15px;font-weight:800;border-radius:10px;padding:12px 16px;cursor:pointer;border:1.5px solid #1B1B1B;background:#fff;color:#1B1B1B;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.nc-btn.y{background:#F2B705}
+.nc-btn.s{font-size:14px;padding:9px 12px}
+.nc-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.nc-big{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+.nc-big div{border-radius:14px;padding:16px;background:#F6F6F4;min-width:0}
+.nc-big div.main{background:#1B1B1B;color:#fff}
+.nc-big b{display:block;font-size:32px;font-weight:900;line-height:1.1;margin-top:2px}
+.nc-big b small{font-size:15px;font-weight:800}
+.nc-big div.main b{color:#F2B705}
+.nc-big span{font-size:13px;color:#777;font-weight:700}
+.nc-big div.main span{color:#cfcfcf}
+.nc-tbl{width:100%;border-collapse:collapse;margin-top:14px;font-size:14px}
+.nc-tbl th{font-size:12.5px;color:#777;font-weight:800;text-align:right;padding:8px 6px;border-bottom:1.5px solid #1B1B1B;white-space:nowrap}
+.nc-tbl th:first-child,.nc-tbl td:first-child{text-align:left}
+.nc-tbl td{padding:9px 6px;border-bottom:1px solid #EEE;text-align:right;white-space:nowrap}
+.nc-tbl td.r{font-weight:900;color:#1B1B1B}
+.nc-tbl tfoot td{font-weight:900;border-bottom:none;border-top:1.5px solid #1B1B1B}
+.nc-tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.nc-tag{display:inline-block;font-size:11.5px;font-weight:800;background:#FFF2C2;color:#7A5B00;border-radius:6px;padding:1px 6px;margin-left:4px}
+.nc-note{font-size:12.5px;color:#777;line-height:1.65;margin-top:14px}
+.nc-empty{background:#FFF7DB;color:#7A5B00;border-radius:12px;padding:14px 16px;font-weight:700;font-size:14.5px}
+.nc-warn{background:#FDECEC;color:#8A1C1C;border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:700;line-height:1.55;margin-top:12px}
+.nc-info{background:#F6F6F4;border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:700;line-height:1.55;margin-top:12px;color:#1B1B1B}
+.nc-info b,.nc-warn b{font-weight:900}
+.nc-q{margin-top:16px;background:#1B1B1B;color:#fff;border-radius:14px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-left:6px solid #F2B705}
+.nc-q b{display:block;font-size:17px}
+.nc-q span{display:block;color:#cfcfcf;font-size:13.5px;margin-top:3px;line-height:1.5}
+.nc-q a{background:#F2B705;color:#1B1B1B;font-weight:800;padding:12px 18px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.nc-bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid #E3E3E3;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:50}
+.nc-bar-in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.nc-bar-in div{flex:1;min-width:0}
+.nc-bar-in small{display:block;font-size:12.5px;color:#666;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nc-bar-in strong{font-size:20px;font-weight:900;color:#1B1B1B}
+body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:transparent;padding-bottom:calc(72px + env(safe-area-inset-bottom))}
+.nc-wrap{max-width:760px;margin:0 auto;padding:0 16px 130px}
+/* 유형 */
+.lb-types{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.lb-type{font:inherit;text-align:left;border:1.5px solid #D5D5D5;background:#fff;border-radius:12px;padding:12px;cursor:pointer;color:#444;min-width:0}
+.lb-type b{display:block;font-size:15px;font-weight:900;color:#1B1B1B}
+.lb-type small{display:block;font-size:12px;color:#777;font-weight:600;margin-top:3px;line-height:1.45}
+.lb-type em{font-style:normal;display:inline-block;font-size:11.5px;font-weight:800;background:#F2F2F0;color:#555;border-radius:6px;padding:1px 6px;margin-bottom:5px}
+.lb-type[aria-pressed="true"]{border-color:#1B1B1B;background:#FFF8DD}
+.lb-type[aria-pressed="true"] em{background:#1B1B1B;color:#F2B705}
+.lb-grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lb-grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.lb-opts{display:flex;flex-direction:column;gap:6px}
+.lb-opt{font:inherit;display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid #D5D5D5;background:#fff;border-radius:12px;padding:10px 12px;cursor:pointer;color:#444}
+.lb-opt span{flex:1;min-width:0}
+.lb-opt b{display:block;font-size:14.5px;font-weight:800;color:#1B1B1B}
+.lb-opt small{display:block;font-size:12.5px;color:#777;font-weight:600;margin-top:1px}
+.lb-opt i{font-style:normal;font-size:13px;font-weight:900;color:#7A5B00;background:#FFF2C2;border-radius:7px;padding:3px 8px;white-space:nowrap}
+.lb-opt[aria-pressed="true"]{border-color:#1B1B1B;background:#FFF8DD}
+.lb-opt[aria-pressed="true"] i{background:#1B1B1B;color:#F2B705}
+.lb-det{border:1.5px dashed #D5D5D5;border-radius:12px;margin-top:12px;background:#FCFCFB}
+.lb-det summary{cursor:pointer;list-style:none;padding:12px 14px;font-weight:800;font-size:14.5px;color:#1B1B1B;display:flex;align-items:center;gap:8px}
+.lb-det summary::-webkit-details-marker{display:none}
+.lb-det summary:after{content:"열기";margin-left:auto;font-size:12.5px;color:#777;font-weight:700}
+.lb-det[open] summary:after{content:"닫기"}
+.lb-det .in{padding:0 14px 14px}
+.lb-std{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+.lb-std .nc-lab{font-size:12.5px}
+.lb-chg{border-color:#B88A00!important;background:#FFFBEA!important}
+.lb-bars{display:flex;height:14px;border-radius:7px;overflow:hidden;background:#EFEFEC;margin-top:12px}
+.lb-bars i{display:block;height:100%}
+.lb-leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:12.5px;color:#555;font-weight:700}
+.lb-leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+.lb-plan{white-space:pre-wrap;background:#F6F6F4;border-radius:12px;padding:14px;font-size:13.5px;line-height:1.7;color:#1B1B1B;font-family:inherit;margin:12px 0 0;overflow-wrap:anywhere}
+.lb-src{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+@media(max-width:560px){
+  .lb-types{grid-template-columns:1fr}
+  .lb-grid3{grid-template-columns:1fr 1fr 1fr}
+  .nc-big{grid-template-columns:1fr 1fr}
+  .nc-big div.main{grid-column:1 / -1}
+  .nc-big b{font-size:28px}
+  .nc-tbl{font-size:13px}
+  .nc-tbl th,.nc-tbl td{padding:8px 4px}
+  .lb-opt i{font-size:12px;padding:3px 6px}
+}
+</style>
+</head>
+<body>
+<div class="gp-topbar"><div class="gp-topbar-inner"><a href="https://gaseolpartner.com"><span class="dot"></span>가설파트너 홈페이지 ↗</a><nav><a href="https://gaseolpartner.com/pages/introduction">가설 설계 프로그램</a><a href="https://gaseolpartner.com/pages/precio">가설재 견적 비교</a><a href="https://gaseolpartner.com/pages/structureatuntroduction">구조검토</a><a href="https://gaseolpartner.com/pages/calculators">무료 도구</a><a href="https://gaseolpartner.com/pages/support">고객지원</a></nav></div></div>
+<header class="gp-brandbar"><div class="gp-brandbar-inner"><a class="gp-logo" href="https://gaseolpartner.com" aria-label="가설파트너"><span class="gp-li"></span><span class="gp-lt"><b>가설파트너</b><small>GASEOL PARTNER</small></span></a><div class="gp-brand-links"><a class="gp-hide-m" href="index.html">가수량·견적서 작성</a><a class="gp-cta" href="https://pf.kakao.com/_xovuVG/chat" target="_blank" rel="noopener">카카오톡 문의</a></div></div></header>
+
+<section class="gp-hero dark">
+  <div class="gp-hero-inner" style="padding-bottom:64px">
+    <span class="gp-label">무료 도구 · 공수</span>
+    <h1>비계 <em>공수·작업일수 계산기</em></h1>
+    <p>물량과 현장 여건만 넣으면 설치·해체에 몇 품이 들고 며칠 걸리는지 바로 나와요.<br>기준값은 평균적인 참고값이에요. 우리 팀 속도에 맞게 전부 고쳐 쓸 수 있어요.</p>
+  </div>
+</section>
+
+<main class="nc-wrap">
+  <section class="nc-card" aria-labelledby="h1">
+    <h2 class="nc-h" id="h1"><i>1</i>어떤 비계인가요?</h2>
+    <div class="lb-types" role="group" aria-label="비계 유형" id="types"></div>
+    <div id="deckBox" style="margin-top:12px"></div>
+  </section>
+
+  <section class="nc-card" aria-labelledby="h2">
+    <h2 class="nc-h" id="h2"><i>2</i>물량</h2>
+    <label class="nc-lab" for="qty" id="qtyLab">시공 물량</label>
+    <div class="nc-unit"><input class="nc-in" id="qty" type="number" inputmode="decimal" step="1" min="0" placeholder="물량 입력"><em id="qtyUnit">㎡</em></div>
+    <details class="lb-det" id="dimBox">
+      <summary>📐 치수로 물량 계산</summary>
+      <div class="in">
+        <div class="lb-grid3" id="dimIn"></div>
+        <div class="nc-row" style="align-items:center"><span id="dimRes" style="font-weight:800;color:#1B1B1B;font-size:14.5px"></span><button type="button" class="nc-btn s" id="dimUse" style="margin-left:auto">물량에 넣기</button></div>
+      </div>
+    </details>
+    <p class="nc-hint" id="qtyHint"></p>
+  </section>
+
+  <section class="nc-card" aria-labelledby="h3">
+    <h2 class="nc-h" id="h3"><i>3</i>자재 중량 · 차량</h2>
+    <div class="nc-mode" role="group" aria-label="중량 정하는 방법" id="wMode">
+      <button type="button" data-w="est">물량으로 어림</button>
+      <button type="button" data-w="real">실제 중량 넣기</button>
+    </div>
+    <div id="wBody" style="margin-top:12px"></div>
+    <h3 class="nc-sub">어떤 차로 싣나요?</h3>
+    <div class="nc-chips" role="group" aria-label="차량 톤수" id="trucks"></div>
+    <div class="lb-grid2" style="margin-top:10px">
+      <div><label class="nc-lab" for="cap">1대당 적재 기준</label><div class="nc-unit"><input class="nc-in" id="cap" type="number" inputmode="decimal" step="0.5" min="0.5" max="60" placeholder="톤수 입력"><em>톤</em></div></div>
+      <div class="nc-info" style="margin-top:0;display:flex;align-items:center" id="capInfo"></div>
+    </div>
+    <p class="nc-hint">· 차량 대수는 무게만으로 본 어림이에요. 묶음 단위로 나눈 차수별 상차 계획은 <a href="truck-load-calculator.html" style="color:#1B1B1B;font-weight:800">중량·차량 계산기</a>에서 볼 수 있어요.</p>
+  </section>
+
+  <section class="nc-card" aria-labelledby="h4">
+    <h2 class="nc-h" id="h4"><i>4</i>현장 여건 · 인원</h2>
+    <h3 class="nc-sub" style="margin-top:0">자재 소운반(곰방)</h3>
+    <div class="lb-opts" role="group" aria-label="소운반 여건" id="carry"></div>
+    <h3 class="nc-sub">작업 높이 · 구조 난이도</h3>
+    <div class="lb-opts" role="group" aria-label="난이도" id="diff"></div>
+    <h3 class="nc-sub">하루 투입 인원</h3>
+    <div class="lb-grid2">
+      <div class="nc-unit"><input class="nc-in" id="crew" type="number" inputmode="numeric" step="1" min="1" max="99"><em>명</em></div>
+      <div class="nc-chips" id="crewQuick" style="align-items:center"></div>
+    </div>
+
+    <details class="lb-det" id="stdBox">
+      <summary>⚙️ 기준값 고치기 <span class="nc-tag" id="stdTag" style="display:none">고친 값 있음</span></summary>
+      <div class="in">
+        <p class="nc-hint" style="margin-top:0">평균적으로 이 정도 나온다는 참고값이에요. 우리 팀·현장에 맞게 고치면 이 기기에 기억해 둡니다.</p>
+        <div class="lb-std" id="stdIn"></div>
+        <div class="nc-row"><button type="button" class="nc-btn s" id="stdReset">기준값으로 되돌리기</button></div>
+      </div>
+    </details>
+  </section>
+
+  <section class="nc-card" aria-labelledby="h5" id="result">
+    <h2 class="nc-h" id="h5"><i>5</i>결과</h2>
+    <div id="resBody"></div>
+    <div class="nc-row">
+      <button type="button" class="nc-btn y" id="copy">📋 작업 계획 요약 복사</button>
+      <button type="button" class="nc-btn" id="reset">새로 쓰기</button>
+    </div>
+    <pre class="lb-plan" id="plan" aria-label="카톡·문자 공유용 요약"></pre>
+
+    <div class="nc-q">
+      <div><b>실제로 들어간 공수는 노무 관리에서</b><span>날짜별 출력·공수를 기록하면 계획과 실제를 견줘 볼 수 있어요. 설치 없이 무료예요.</span></div>
+      <a href="https://gaseolpartner.vercel.app/nomu" target="_blank" rel="noopener" id="nomu">노무 관리 열기 →</a>
+    </div>
+
+    <p class="nc-note">· 공수 기준값(품당 설치·해체량, 소운반 계수, 난이도 배수)은 평균적인 참고값이며 표준품셈이 아니에요. 팀 숙련도·현장 조건에 따라 크게 달라질 수 있으니 우리 기준으로 고쳐 쓰세요.<br>· 어림 중량은 유형별 단위 중량(㎏/㎡·㎏/㎥)을 곱한 값이에요. 정확한 중량은 품목별 수량으로 계산하는 <a href="truck-load-calculator.html" style="color:#555;font-weight:800">중량·차량 계산기</a>를 쓰세요.<br>· 금액·단가는 계산하지 않아요. 결과는 계획·협의용 참고 자료예요.</p>
+  </section>
+</main>
+
+<div class="nc-bar"><div class="nc-bar-in">
+  <div><small id="barTxt">총 공수</small><strong id="barVal">0품</strong></div>
+  <button type="button" class="nc-btn y" id="copy2">요약 복사</button>
+</div></div>
+
+<footer class="gp-footer"><div class="gp-footer-inner"><div>회사명 : 가설파트너<span class="gp-sep">|</span>주소 : 서울 강남구 가로수길 5<span class="gp-sep">|</span>이메일 : <a href="mailto:fc112@naver.com">fc112@naver.com</a><span class="gp-sep">|</span>전화 : <a href="tel:01079702108">010-7970-2108</a><span class="gp-sep">|</span>사업자등록번호 : 549-20-01841</div><div class="gp-copyline">ⓒ Gaseolpartner. all right reserved. · <a href="https://gaseolpartner.com" target="_blank" rel="noopener">gaseolpartner.com</a> · <a href="https://gaseolpartner.github.io/calculators/legal.html">이용 안내 · 저작권</a></div><div class="gp-copyline">계산·시뮬레이션 결과는 참고용입니다. 실제 시공·안전 판단은 도면과 현장 조건으로 확인하세요.</div></div></footer>
+
+<script>
+(function () {
+  'use strict';
+  // ------------------------------------------------------------------
+  // 비계 공수·작업일수 계산기 (2026-12-02)
+  //  · 기준값 STD 는 "평균적으로 이 정도"라는 참고값(사용자 제공) — 표준품셈 아님. 전부 화면에서 고칠 수 있고 기기에 기억
+  //  · 계산식: 본작업 = 물량 ÷ 품당 작업량 × 발판 가산 × 난이도 / 소운반 = 자재 톤수 × 톤당 품 (반입·반출로 나눔)
+  //  · 차량 표는 truck-load-calculator.html 의 TRUCKS 와 같은 값(자재중량표 '차량 적재함 사이즈'). 바꾸면 두 곳을 같이 바꿀 것
+  // ------------------------------------------------------------------
+  var TYPES = [
+    { id: 'hz', name: '수평비계', sub: '천장·슬래브 아래 전체 공간 (만조·단바리)', unit: '㎥', unitName: '루베', tag: '체적 기준' },
+    { id: 'fr', name: '외부 골조 비계', sub: '폭 0.6m · 단마다 500발판 1장', unit: '㎡', unitName: '헤베', tag: '발판 1장' },
+    { id: 'fn', name: '외부 마감 비계', sub: '폭 0.9~1.0m · 단마다 발판 2장 + 발끝막이판', unit: '㎡', unitName: '헤베', tag: '발판 2장' }
+  ];
+  // 기준값: [키, 이름, 단위, 기본값, 최소, 최대, 소수 자리]
+  var STD = {
+    hz: [['ins', '설치 · 1품당', '㎥', 140, 10, 1000, 0], ['dis', '해체 · 1품당', '㎥', 275, 10, 2000, 0], ['kg', '단위 중량 (상부 1단)', '㎏/㎥', 15, 1, 100, 1], ['kg2', '단위 중량 (다단 발판)', '㎏/㎥', 19, 1, 100, 1], ['deck', '다단 발판 품 가산', '배', 1.18, 1, 3, 2]],
+    fr: [['ins', '설치 · 1품당', '㎡', 50, 5, 500, 0], ['dis', '해체 · 1품당', '㎡', 100, 5, 1000, 0], ['kg', '단위 중량', '㎏/㎡', 22, 1, 200, 1]],
+    fn: [['ins', '설치 · 1품당', '㎡', 38, 5, 500, 0], ['dis', '해체 · 1품당', '㎡', 80, 5, 1000, 0], ['kg', '단위 중량', '㎏/㎡', 29, 1, 200, 1]]
+  };
+  var COMMON = [['c1', '소운반 · 근거리 대차', '품/톤', 0.15, 0, 5, 2], ['c2', '소운반 · 인력 곰방', '품/톤', 0.30, 0, 5, 2], ['c3', '소운반 · 악조건·수직', '품/톤', 0.48, 0, 5, 2],
+                ['d1', '난이도 · 고층·꺾임', '배', 1.15, 1, 3, 2], ['d2', '난이도 · 간섭·복잡', '배', 1.30, 1, 3, 2], ['split', '소운반 중 반입(설치) 몫', '%', 60, 0, 100, 0]];
+  var CARRY = [['장비 바로 하차 (직하차)', '지게차·크레인으로 작업 위치 바로 옆에 내림', null], ['근거리 대차 소운반 (20~30m)', '평지에서 구르마·대차로 옮길 수 있는 구간', 'c1'],
+               ['인력 직접 곰방', '30m 이상, 문턱·계단·실내를 사람이 직접 운반', 'c2'], ['악조건 장거리 · 수직 인력 양중', '지하·상층 수직 이동, 좁은 통로 릴레이 운반', 'c3']];
+  var DIFF = [['표준 현장', '평탄한 바닥 · 일반 층고', null], ['고층(15m 이상) 또는 코너·돌출·꺾임 많음', '', 'd1'], ['설비·배관 간섭 심함 · 복잡한 보강 구조', '', 'd2']];
+  var TRUCKS = [['1t', 1], ['1.4t', 1.4], ['2.5t', 2.5], ['3.5t', 3.5], ['5t', 5], ['5t축', 5], ['11t', 11], ['18t', 18], ['25t', 25], ['추레라', null]];
+
+  var KEY = 'gp_scaffold_labor_v1';
+  function fresh() { return { type: 'fr', q: { hz: '', fr: '', fn: '' }, deck: 'one', wmode: 'est', realT: '', realSrc: '', truck: '11t', cap: '11', carry: 2, diff: 0, crew: '6', std: {}, dim: {} }; }
+  function load() { try { var d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.q && d.std) return d; } catch (e) {} return null; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  var S = load() || fresh();
+  if (!S.dim) S.dim = {};
+
+  var $ = function (id) { return document.getElementById(id); };
+  function num(v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
+  function fN(n, d) { return Number(n).toLocaleString('ko-KR', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function T() { for (var i = 0; i < TYPES.length; i++) if (TYPES[i].id === S.type) return TYPES[i]; return TYPES[1]; }
+  function defOf(type, key) { var a = (STD[type] || []).concat(COMMON); for (var i = 0; i < a.length; i++) if (a[i][0] === key) return a[i]; return null; }
+  function sk(type, key) { return defOf(type, key) && STD[type].some(function (x) { return x[0] === key; }) ? type + '.' + key : key; }
+  // 기준값 읽기: 고친 값이 범위 안이면 그 값, 아니면 기본값
+  function std(type, key) {
+    var d = defOf(type, key); if (!d) return 0;
+    var v = parseFloat(S.std[sk(type, key)]);
+    return isFinite(v) && v >= d[4] && v <= d[5] ? v : d[3];
+  }
+  function changed() { return Object.keys(S.std).some(function (k) { var p = k.split('.'), d = p.length === 2 ? defOf(p[0], p[1]) : defOf(S.type, k); var v = parseFloat(S.std[k]); return d && isFinite(v) && v >= d[4] && v <= d[5] && v !== d[3]; }); }
+
+  // ---------- 계산 ----------
+  function calc(type, opt) {
+    opt = opt || {};
+    var q = num(S.q[type]);
+    var multi = type === 'hz' && S.deck === 'multi';
+    var unitKg = multi ? std(type, 'kg2') : std(type, 'kg');
+    var deckMult = multi ? std(type, 'deck') : 1;
+    var estT = q * unitKg / 1000;
+    var real = !opt.forceEst && S.wmode === 'real' && num(S.realT) > 0;
+    var tons = real ? num(S.realT) : estT;
+    var cF = CARRY[S.carry][2] ? std(type, CARRY[S.carry][2]) : 0;
+    var dM = DIFF[S.diff][2] ? std(type, DIFF[S.diff][2]) : 1;
+    var crew = Math.max(1, Math.floor(num(S.crew)) || 1);
+    var bi = q / std(type, 'ins') * deckMult * dM, bd = q / std(type, 'dis') * deckMult * dM;
+    var carry = tons * cF, sp = std(type, 'split') / 100, ci = carry * sp, cd = carry - ci;
+    var it = bi + ci, dt = bd + cd, tot = it + dt;
+    var cap = num(S.cap);
+    // 안전발판 어림: 수평 = 상부 면적(평균 높이 약 5m 가정) ÷ 발판 1장, 다단 1.75배 / 골조 = 외벽 1.8㎡당 1장 / 마감 = 그 2배
+    var planks = type === 'hz' ? q / 4.8 * (multi ? 1.75 : 1) : type === 'fr' ? q / 1.8 : q / 1.8 * 2;
+    return { q: q, unitKg: unitKg, deckMult: deckMult, multi: multi, tons: tons, estT: estT, real: real, cF: cF, dM: dM, crew: crew, bi: bi, bd: bd, ci: ci, cd: cd, carry: carry, it: it, dt: dt, tot: tot,
+      trucks: cap ? tons / cap : 0, cap: cap, planks: Math.round(planks / 10) * 10, days: tot / crew, idays: it / crew, ddays: dt / crew };
+  }
+
+  // ---------- 그리기 ----------
+  function drawTypes() {
+    $('types').innerHTML = TYPES.map(function (t) { return '<button type="button" class="lb-type" data-t="' + t.id + '" aria-pressed="' + (S.type === t.id) + '"><em>' + t.tag + ' · ' + t.unitName + '(' + t.unit + ')</em><b>' + t.name + '</b><small>' + t.sub + '</small></button>'; }).join('');
+    $('deckBox').innerHTML = S.type === 'hz' ? '<div class="nc-mode" role="group" aria-label="발판 구성"><button type="button" data-d="one" aria-pressed="' + (S.deck !== 'multi') + '">상부 작업층 1단 발판</button><button type="button" data-d="multi" aria-pressed="' + (S.deck === 'multi') + '">중간단 포함 다단 발판</button></div>' : '';
+  }
+  function drawQty() {
+    var t = T();
+    $('qtyLab').textContent = '시공 물량 · ' + t.unitName + ' (' + t.unit + ')';
+    $('qtyUnit').textContent = t.unit; $('qty').value = S.q[S.type] || '';
+    $('qtyHint').innerHTML = S.type === 'hz' ? '· 가로 × 세로 × 높이를 곱한 체적이에요.' : '· 외벽 둘레 길이 × 비계 설치 높이예요. 건물 치수로 구하려면 <a href="scaffold-area-calculator.html" style="color:#1B1B1B;font-weight:800">비계 면적 계산기</a>를 쓰세요.';
+    var f = S.type === 'hz' ? [['a', '가로 (m)'], ['b', '세로 (m)'], ['c', '높이 (m)']] : [['a', '외벽 둘레 (m)'], ['c', '설치 높이 (m)']];
+    $('dimIn').style.gridTemplateColumns = f.length === 3 ? '1fr 1fr 1fr' : '1fr 1fr';
+    $('dimIn').innerHTML = f.map(function (x) { var k = S.type + x[0]; return '<div><label class="nc-lab" for="dm_' + x[0] + '">' + x[1] + '</label><input class="nc-in" id="dm_' + x[0] + '" data-dm="' + k + '" type="number" inputmode="decimal" step="0.1" min="0" value="' + esc(S.dim[k] || '') + '"></div>'; }).join('');
+    dimRes();
+  }
+  function dimVal() { var a = num(S.dim[S.type + 'a']), b = S.type === 'hz' ? num(S.dim[S.type + 'b']) : 1, c = num(S.dim[S.type + 'c']); return a * b * c; }
+  function dimRes() { var v = dimVal(); $('dimRes').textContent = v ? '= ' + fN(v, v % 1 ? 1 : 0) + ' ' + T().unit : '치수를 넣으면 계산돼요'; $('dimUse').disabled = !v; }
+  function drawWeight() {
+    [].forEach.call($('wMode').children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-w') === S.wmode); });
+    var r = calc(S.type, { forceEst: true }), t = T();
+    if (S.wmode === 'real') {
+      $('wBody').innerHTML = '<label class="nc-lab" for="realT">자재 총 중량</label><div class="nc-unit"><input class="nc-in" id="realT" type="number" inputmode="decimal" step="0.1" min="0" placeholder="톤수 입력" value="' + esc(S.realT || '') + '"><em>톤</em></div>' +
+        (S.realSrc ? '<div class="nc-info">' + esc(S.realSrc) + '</div>' : '') +
+        '<div class="lb-src"><a class="nc-btn s" href="truck-load-calculator.html">🚚 품목별 수량으로 중량 계산하기 →</a></div>' +
+        '<p class="nc-hint">· 중량·차량 계산기에서 수량을 넣고 [이 중량으로 공수 계산]을 누르면 여기로 넘어와요.' + (r.q ? '<br>· 참고: 물량으로 어림한 중량은 약 ' + fN(r.estT, 1) + '톤이에요.' : '') + '</p>';
+    } else {
+      $('wBody').innerHTML = '<div class="nc-info">' + (r.q ? '물량 ' + fN(r.q, 0) + t.unit + ' × ' + fN(r.unitKg, r.unitKg % 1 ? 1 : 0) + '㎏ = <b>약 ' + fN(r.estT, 1) + '톤</b>' : '물량을 넣으면 어림 중량이 나와요.') + '</div>' +
+        '<p class="nc-hint">· 단위 중량은 아래 [기준값 고치기]에서 바꿀 수 있어요. 품목별 수량을 알면 [실제 중량 넣기]가 더 정확해요.</p>';
+    }
+    $('trucks').innerHTML = TRUCKS.map(function (k) { return '<button type="button" class="nc-chip" data-k="' + k[0] + '" aria-pressed="' + (S.truck === k[0]) + '">' + k[0] + '</button>'; }).join('');
+    if (document.activeElement !== $('cap')) $('cap').value = S.cap || '';
+  }
+  function drawCond() {
+    $('carry').innerHTML = CARRY.map(function (c, i) { var f = c[2] ? std(S.type, c[2]) : 0; return '<button type="button" class="lb-opt" data-c="' + i + '" aria-pressed="' + (S.carry === i) + '"><span><b>' + c[0] + '</b><small>' + c[1] + '</small></span><i>+' + fN(f, 2) + '품/톤</i></button>'; }).join('');
+    $('diff').innerHTML = DIFF.map(function (c, i) { var m = c[2] ? std(S.type, c[2]) : 1; return '<button type="button" class="lb-opt" data-f="' + i + '" aria-pressed="' + (S.diff === i) + '"><span><b>' + c[0] + '</b>' + (c[1] ? '<small>' + c[1] + '</small>' : '') + '</span><i>×' + fN(m, 2) + '</i></button>'; }).join('');
+    if (document.activeElement !== $('crew')) $('crew').value = S.crew || '';
+    $('crewQuick').innerHTML = [3, 6, 8, 15].map(function (n) { return '<button type="button" class="nc-chip" data-n="' + n + '" aria-pressed="' + (String(S.crew) === String(n)) + '">' + n + '명</button>'; }).join('');
+  }
+  function drawStd() {
+    var rows = STD[S.type].concat(COMMON);
+    $('stdIn').innerHTML = rows.map(function (d) {
+      var k = sk(S.type, d[0]), v = std(S.type, d[0]), ch = v !== d[3];
+      return '<div><label class="nc-lab" for="sd_' + d[0] + '">' + d[1] + (ch ? ' <span class="nc-tag">기준 ' + fN(d[3], d[6]) + '</span>' : '') + '</label><div class="nc-unit"><input class="nc-in' + (ch ? ' lb-chg' : '') + '" id="sd_' + d[0] + '" data-sk="' + k + '" data-def="' + d[0] + '" type="number" inputmode="decimal" step="' + (d[6] ? Math.pow(10, -d[6]) : 1) + '" min="' + d[4] + '" max="' + d[5] + '" value="' + v + '"><em style="font-size:12px">' + d[2] + '</em></div></div>';
+    }).join('');
+    $('stdTag').style.display = changed() ? '' : 'none';
+  }
+  var planText = '';
+  function drawResult() {
+    var r = calc(S.type), t = T();
+    $('barVal').textContent = r.q ? fN(Math.ceil(r.tot), 0) + '품' : '0품';
+    $('barTxt').textContent = r.q ? t.name + ' ' + fN(r.q, 0) + t.unit + ' · ' + r.crew + '명 약 ' + fN(r.days, 1) + '일' : '총 공수';
+    if (!r.q) { $('resBody').innerHTML = '<div class="nc-empty">물량을 넣으면 공수와 작업일수가 나와요.</div>'; $('plan').textContent = ''; planText = ''; return; }
+    var pct = function (v) { return r.tot ? (v / r.tot * 100) : 0; };
+    var deckLab = S.type === 'hz' ? (r.multi ? '중간단 포함 다단 발판' : '상부 작업층 1단 발판') : (S.type === 'fr' ? '단별 500발판 1장' : '단별 안전발판 2장');
+    var h = '<div class="nc-big"><div class="main"><span>총 공수 (올림)</span><b>' + fN(Math.ceil(r.tot), 0) + '<small>품</small></b><span>계산값 ' + fN(r.tot, 1) + '품</span></div>' +
+      '<div><span>작업일수 · ' + r.crew + '명</span><b>' + fN(r.days, 1) + '<small>일</small></b><span>설치 ' + fN(r.idays, 1) + ' · 해체 ' + fN(r.ddays, 1) + '</span></div>' +
+      '<div><span>자재 중량' + (r.real ? '' : ' (어림)') + '</span><b>' + fN(r.tons, 1) + '<small>톤</small></b><span>' + (r.cap ? esc(S.truck) + ' 약 ' + fN(Math.ceil(r.trucks - 1e-9), 0) + '대' : '적재 기준을 넣으세요') + '</span></div></div>';
+    h += '<div class="nc-tblwrap"><table class="nc-tbl"><thead><tr><th>구분</th><th>본작업</th><th>소운반</th><th>합계</th><th>' + r.crew + '명 기준</th></tr></thead><tbody>' +
+      '<tr><td>설치</td><td>' + fN(r.bi, 1) + '</td><td>+' + fN(r.ci, 1) + '</td><td class="r">' + fN(r.it, 1) + '품</td><td>' + fN(r.idays, 1) + '일</td></tr>' +
+      '<tr><td>해체</td><td>' + fN(r.bd, 1) + '</td><td>+' + fN(r.cd, 1) + '</td><td class="r">' + fN(r.dt, 1) + '품</td><td>' + fN(r.ddays, 1) + '일</td></tr></tbody>' +
+      '<tfoot><tr><td>합계</td><td>' + fN(r.bi + r.bd, 1) + '</td><td>+' + fN(r.carry, 1) + '</td><td>' + fN(r.tot, 1) + '품</td><td>' + fN(r.days, 1) + '일</td></tr></tfoot></table></div>';
+    h += '<div class="lb-bars" aria-hidden="true"><i style="width:' + pct(r.bi) + '%;background:#1B1B1B"></i><i style="width:' + pct(r.ci) + '%;background:#F2B705"></i><i style="width:' + pct(r.bd) + '%;background:#6B6B6B"></i><i style="width:' + pct(r.cd) + '%;background:#E7CE77"></i></div>' +
+      '<div class="lb-leg"><span style="--c:#1B1B1B">설치 본작업 ' + fN(pct(r.bi), 0) + '%</span><span style="--c:#F2B705">반입 소운반 ' + fN(pct(r.ci), 0) + '%</span><span style="--c:#6B6B6B">해체 본작업 ' + fN(pct(r.bd), 0) + '%</span><span style="--c:#E7CE77">반출 소운반 ' + fN(pct(r.cd), 0) + '%</span></div>';
+    h += '<div class="nc-info">적용한 기준: 설치 1품당 ' + fN(std(S.type, 'ins'), 0) + t.unit + ' · 해체 1품당 ' + fN(std(S.type, 'dis'), 0) + t.unit + (r.deckMult !== 1 ? ' · 다단 발판 ×' + fN(r.deckMult, 2) : '') + ' · 난이도 ×' + fN(r.dM, 2) + ' · 소운반 톤당 ' + fN(r.cF, 2) + '품' +
+      (changed() ? ' <span class="nc-tag">고친 값 포함</span>' : '') + '<br>안전발판 어림 약 ' + fN(r.planks, 0) + '장 · 직하차라면 본작업만 ' + fN(r.bi + r.bd, 1) + '품</div>';
+    if (r.real && r.estT && Math.abs(r.tons - r.estT) / r.estT > 0.5) h += '<div class="nc-warn">넣은 실제 중량(' + fN(r.tons, 1) + '톤)이 물량으로 어림한 값(약 ' + fN(r.estT, 1) + '톤)과 많이 달라요. 물량과 중량이 같은 범위인지 확인하세요.</div>';
+    // 외벽: 골조(1장) vs 마감(2장) 같은 조건 비교
+    if (S.type !== 'hz') {
+      var keep = S.q.fr, keep2 = S.q.fn; S.q.fr = S.q.fn = S.q[S.type];
+      var a = calc('fr', { forceEst: true }), b = calc('fn', { forceEst: true }); S.q.fr = keep; S.q.fn = keep2;
+      h += '<h3 class="nc-sub">같은 면적 · 같은 조건으로 견주기 <span class="nc-tag">어림 중량 기준</span></h3><div class="nc-tblwrap"><table class="nc-tbl"><thead><tr><th>구분</th><th>총 공수</th><th>작업일수</th><th>자재 중량</th></tr></thead><tbody>' +
+        '<tr><td>외부 골조 (발판 1장)</td><td class="r">' + fN(a.tot, 1) + '품</td><td>' + fN(a.days, 1) + '일</td><td>' + fN(a.estT, 1) + '톤</td></tr>' +
+        '<tr><td>외부 마감 (발판 2장)</td><td class="r">' + fN(b.tot, 1) + '품</td><td>' + fN(b.days, 1) + '일</td><td>' + fN(b.estT, 1) + '톤</td></tr></tbody>' +
+        '<tfoot><tr><td>차이</td><td>+' + fN(b.tot - a.tot, 1) + '품' + (a.tot ? ' (' + fN((b.tot - a.tot) / a.tot * 100, 0) + '%)' : '') + '</td><td>+' + fN(b.days - a.days, 1) + '일</td><td>+' + fN(b.estT - a.estT, 1) + '톤</td></tr></tfoot></table></div>';
+    }
+    $('resBody').innerHTML = h;
+    planText = ['[비계 공수 · 작업일수 검토]',
+      '■ 유형: ' + t.name + ' (' + deckLab + ')',
+      '■ 물량: ' + fN(r.q, 0) + ' ' + t.unit,
+      '■ 여건: ' + CARRY[S.carry][0] + ' / ' + DIFF[S.diff][0],
+      '--------------------',
+      '1. 총 공수: ' + fN(Math.ceil(r.tot), 0) + '품 (계산값 ' + fN(r.tot, 1) + '품)',
+      '   · 설치 ' + fN(r.it, 1) + '품 (본작업 ' + fN(r.bi, 1) + ' + 반입 소운반 ' + fN(r.ci, 1) + ')',
+      '   · 해체 ' + fN(r.dt, 1) + '품 (본작업 ' + fN(r.bd, 1) + ' + 반출 소운반 ' + fN(r.cd, 1) + ')',
+      '2. 작업일수 (하루 ' + r.crew + '명): 설치 약 ' + fN(r.idays, 1) + '일 / 해체 약 ' + fN(r.ddays, 1) + '일 (합계 약 ' + fN(r.days, 1) + '일)',
+      '3. 자재 중량: 약 ' + fN(r.tons, 1) + '톤' + (r.real ? '' : ' (어림)') + (r.cap ? ' · ' + S.truck + '(' + fN(r.cap, r.cap % 1 ? 1 : 0) + '톤 적재) 약 ' + fN(Math.ceil(r.trucks - 1e-9), 0) + '대' : ''),
+      '※ 평균 기준값으로 본 참고 자료입니다' + (changed() ? ' (우리 팀 기준값 적용)' : '') + '. 가설파트너 무료 도구'].join('\n');
+    $('plan').textContent = planText;
+  }
+  function all() { drawTypes(); drawQty(); drawWeight(); drawCond(); drawStd(); drawResult(); save(); }
+  function soft() { drawWeight(); drawCond(); drawStd(); drawResult(); save(); }
+
+  // ---------- 입력 ----------
+  $('types').addEventListener('click', function (e) { var b = e.target.closest('[data-t]'); if (!b) return; S.type = b.getAttribute('data-t'); all(); });
+  $('deckBox').addEventListener('click', function (e) { var b = e.target.closest('[data-d]'); if (!b) return; S.deck = b.getAttribute('data-d'); drawTypes(); soft(); });
+  $('qty').addEventListener('input', function () { S.q[S.type] = this.value; soft(); });
+  $('dimIn').addEventListener('input', function (e) { var k = e.target.getAttribute('data-dm'); if (!k) return; S.dim[k] = e.target.value; dimRes(); save(); });
+  $('dimUse').addEventListener('click', function () { var v = dimVal(); if (!v) return; S.q[S.type] = String(Math.round(v * 10) / 10); $('qty').value = S.q[S.type]; soft(); });
+  $('wMode').addEventListener('click', function (e) { var b = e.target.closest('[data-w]'); if (!b) return; S.wmode = b.getAttribute('data-w'); soft(); });
+  $('wBody').addEventListener('input', function (e) { if (e.target.id !== 'realT') return; S.realT = e.target.value; S.realSrc = ''; drawResult(); save(); });
+  $('trucks').addEventListener('click', function (e) { var b = e.target.closest('[data-k]'); if (!b) return; S.truck = b.getAttribute('data-k'); for (var i = 0; i < TRUCKS.length; i++) if (TRUCKS[i][0] === S.truck) S.cap = TRUCKS[i][1] == null ? '' : String(TRUCKS[i][1]); $('cap').value = S.cap; soft(); if (!S.cap) $('cap').focus(); });
+  $('cap').addEventListener('input', function () { S.cap = this.value; drawResult(); capInfo(); save(); });
+  $('carry').addEventListener('click', function (e) { var b = e.target.closest('[data-c]'); if (!b) return; S.carry = +b.getAttribute('data-c'); soft(); });
+  $('diff').addEventListener('click', function (e) { var b = e.target.closest('[data-f]'); if (!b) return; S.diff = +b.getAttribute('data-f'); soft(); });
+  $('crew').addEventListener('input', function () { S.crew = this.value; drawResult(); drawCondChips(); save(); });
+  $('crewQuick').addEventListener('click', function (e) { var b = e.target.closest('[data-n]'); if (!b) return; S.crew = b.getAttribute('data-n'); $('crew').value = S.crew; soft(); });
+  function drawCondChips() { [].forEach.call($('crewQuick').children, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-n') === String(S.crew)); }); }
+  // 기준값: 입력하는 동안은 결과만 다시 계산(칸을 다시 그리면 입력이 끊김), 칸을 떠날 때 표시를 정리
+  $('stdIn').addEventListener('input', function (e) { var k = e.target.getAttribute('data-sk'); if (!k) return; S.std[k] = e.target.value; drawWeight(); drawCond(); drawResult(); $('stdTag').style.display = changed() ? '' : 'none'; save(); });
+  $('stdIn').addEventListener('change', function (e) { var k = e.target.getAttribute('data-sk'); if (!k) return; var d = defOf(S.type, e.target.getAttribute('data-def')), v = parseFloat(e.target.value); if (!d || !isFinite(v) || v < d[4] || v > d[5] || v === d[3]) delete S.std[k]; drawStd(); soft(); });
+  $('stdReset').addEventListener('click', function () { S.std = {}; soft(); });
+  function capInfo() { var r = calc(S.type); $('capInfo').innerHTML = r.cap && r.tons ? '<span>' + esc(S.truck) + ' <b>약 ' + fN(Math.ceil(r.trucks - 1e-9), 0) + '대</b> <small style="font-weight:600;color:#777">(' + fN(r.trucks, 1) + '대분)</small></span>' : '<span style="color:#777;font-weight:600">물량과 적재 기준을 넣으면 대수가 나와요</span>'; }
+  var _dw = drawWeight; drawWeight = function () { _dw(); capInfo(); };
+  function copy() {
+    if (!planText) { $('qty').focus(); return; }
+    var done = function () { var b = $('copy'), t = b.textContent; b.textContent = '✓ 복사했어요'; setTimeout(function () { b.textContent = t; }, 1600); try { gtag('event', 'labor_plan_copy', { type: S.type }); } catch (e) {} };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(planText).then(done, fallback); else fallback();
+    function fallback() { var ta = document.createElement('textarea'); ta.value = planText; ta.style.cssText = 'position:fixed;left:-9999px'; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); done(); } catch (e) {} ta.remove(); }
+  }
+  $('copy').addEventListener('click', copy); $('copy2').addEventListener('click', copy);
+  $('reset').addEventListener('click', function () { var keep = S.std; S = fresh(); S.std = keep; all(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+
+  // ---------- 다른 도구에서 넘어온 값 ----------
+  //  중량·차량 계산기 [이 중량으로 공수 계산] → ?from=truck&kg=총중량&truck=차량&cap=적재톤
+  //  비계 면적 계산기 → ?from=area&m2=면적
+  var note = '';
+  try {
+    var qp = new URLSearchParams(location.search), from = qp.get('from');
+    if (from === 'truck' && num(qp.get('kg'))) {
+      S.wmode = 'real'; S.realT = String(Math.round(num(qp.get('kg')) / 10) / 100);
+      S.realSrc = '중량·차량 계산기에서 가져온 중량이에요 (품목별 수량 기준).';
+      var tk = String(qp.get('truck') || ''); if (TRUCKS.some(function (x) { return x[0] === tk; })) { S.truck = tk; if (num(qp.get('cap'))) S.cap = String(num(qp.get('cap'))); }
+      note = '중량·차량 계산기에서 <b>자재 중량 ' + fN(num(S.realT), 2) + '톤</b>을 가져왔어요. 비계 유형과 물량만 넣으면 돼요.';
+    } else if (from === 'area' && num(qp.get('m2'))) {
+      if (S.type === 'hz') S.type = 'fr'; S.q[S.type] = String(Math.round(num(qp.get('m2')) * 10) / 10);
+      note = '비계 면적 계산기에서 <b>외벽 면적 ' + fN(num(S.q[S.type]), 1) + '㎡</b>를 가져왔어요.';
+    }
+    if (from) history.replaceState(null, '', location.pathname);
+  } catch (e) {}
+
+  all();
+  if (note) { var nb = document.createElement('div'); nb.setAttribute('role', 'status'); nb.style.cssText = 'margin:0 0 12px;background:#FFF6D6;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.55;color:#1B1B1B'; nb.innerHTML = note; $('types').parentNode.insertBefore(nb, $('types')); }
+})();
+</script>
+<script src="gp-track.js" data-tool="scaffold-labor" defer></script>
+</body>
+</html>
