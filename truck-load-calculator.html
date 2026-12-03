@@ -66,6 +66,19 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
 .nc-warn{background:#FDECEC;color:#8A1C1C;border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:700;line-height:1.55;margin-top:12px}
 .nc-info{background:#F6F6F4;border-radius:12px;padding:12px 14px;font-size:13.5px;font-weight:700;line-height:1.55;margin-top:12px;color:#1B1B1B}
 .nc-info b,.nc-warn b{font-weight:900}
+.tk-rec{border:2px solid #1B1B1B;border-radius:14px;padding:14px 16px;margin-top:12px;background:#FFFBEA}
+.tk-rec-top{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.tk-rec-top span{font-size:13px;font-weight:800;color:#7A5B00}
+.tk-rec-top b{font-size:24px;font-weight:900;color:#1B1B1B;line-height:1.2}
+.tk-rec p{margin:4px 0 0;font-size:13.5px;font-weight:700;color:#444;line-height:1.5}
+.tk-opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tk-opt{font:inherit;display:flex;flex-direction:column;align-items:center;min-width:62px;border:1.5px solid #D5D5D5;background:#fff;border-radius:10px;padding:7px 9px;cursor:pointer;color:#444}
+.tk-opt b{font-size:13px;font-weight:800}
+.tk-opt em{font-style:normal;font-size:15px;font-weight:900;color:#1B1B1B}
+.tk-opt small{font-size:10.5px;font-weight:800;color:#8A1C1C}
+.tk-opt.rec{border-color:#1B1B1B;background:#F2B705}
+.tk-opt[aria-pressed="true"]{box-shadow:0 0 0 2px #1B1B1B inset}
+.tk-rec p.tk-rec-hint{font-size:12px;font-weight:600;color:#777;margin-top:8px}
 .nc-q{margin-top:16px;background:#1B1B1B;color:#fff;border-radius:14px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;border-left:6px solid #F2B705}
 .nc-q b{display:block;font-size:17px}
 .nc-q span{display:block;color:#cfcfcf;font-size:13.5px;margin-top:3px;line-height:1.5}
@@ -294,8 +307,9 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
   // 1) 품목별 묶음 만들기: 꽉 찬 묶음 + 나머지 낱개 묶음 1개
   // 2) 1대 적재 기준보다 무거운 묶음만 어쩔 수 없이 나눔(표시)
   // 3) 무거운 묶음부터 앞 차수에 들어갈 자리가 있으면 넣기(묶음은 쪼개지 않음)
-  function calc() {
-    var T = truck(S.truck), capT = num(S.cap), C = capT * 1000, bedL = T[3] / 1000;
+  // tn 을 주면 그 차량의 기본 톤수로, 안 주면 지금 고른 차량·적재 기준으로 계산
+  function calc(tn) {
+    var T = truck(tn || S.truck), capT = tn ? num(T[1]) : num(S.cap), C = capT * 1000, bedL = T[3] / 1000;
     var rows = [], units = [], longs = [], splits = [];
     Object.keys(S.q).forEach(function (id) {
       var it = item(id), q = qty(id); if (!it || !q) return;
@@ -352,6 +366,20 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
     if (l.full) p.push(l.full + '묶음');
     if (l.loose) p.push((l.full ? '+ ' : '') + '낱개 ' + fN(l.loose) + '개');
     return p.join(' ');
+  }
+  // 차량별 필요 대수 + 추천 차량 (2026-12-03): 한 번에 다 실리는 가장 작은 차를 추천
+  function truckOptions(c) {
+    var maxLen = c.rows.reduce(function (m, r) { return Math.max(m, r.it.len || 0); }, 0);
+    var opts = [];
+    TRUCKS.forEach(function (tk) {
+      if (tk[1] == null) return;
+      var cur = tk[0] === S.truck, n = (cur ? c : calc(tk[0])).trucks.length;
+      opts.push({ name: tk[0], n: n, short: tk[3] / 1000 < maxLen - 1e-9, cur: cur });
+    });
+    var rec = null, i;
+    for (i = 0; i < opts.length; i++) if (opts[i].n === 1 && !opts[i].short) { rec = opts[i]; break; }
+    if (!rec) for (i = opts.length - 1; i >= 0; i--) if (!opts[i].short) { rec = opts[i]; break; }   // 한 대로 안 되면 가장 큰 차
+    return { opts: opts, rec: rec, one: !!(rec && rec.n === 1) };
   }
   function minTruckFor(len) { for (var i = 0; i < TRUCKS.length; i++) if (TRUCKS[i][3] / 1000 >= len - 1e-9) return TRUCKS[i][0]; return '추레라 이상'; }
 
@@ -411,6 +439,15 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
     h += '<div class="nc-big"><div class="main"><span>필요 차량 (' + esc(S.truck) + ' · ' + fN(c.capT) + '톤 기준)</span><b>' + n + '<small>대</small></b></div>' +
          '<div><span>총 중량</span><b>' + fT(c.total) + '<small>톤</small></b></div>' +
          '<div><span>묶음 수</span><b>' + c.bundles + '<small>묶음</small></b></div></div>';
+    var o = truckOptions(c);
+    h += '<div class="tk-rec">';
+    if (o.rec) {
+      h += '<div class="tk-rec-top"><span>추천 차량</span><b>' + esc(o.rec.name) + ' ' + o.rec.n + '대</b></div>' +
+           '<p>' + (o.one ? '총 ' + fT(c.total) + '톤을 한 번에 실을 수 있는 가장 작은 차예요.' : '총 ' + fT(c.total) + '톤은 한 대로 못 실어요. 가장 큰 ' + esc(o.rec.name) + ' 기준 대수예요.') + '</p>';
+    }
+    h += '<div class="tk-opts">' + o.opts.map(function (x) {
+      return '<button type="button" class="tk-opt' + (o.rec && x.name === o.rec.name ? ' rec' : '') + '" data-tk="' + x.name + '" aria-pressed="' + x.cur + '"><b>' + esc(x.name) + '</b><em>' + x.n + '대</em>' + (x.short ? '<small>길이 부족</small>' : '') + '</button>';
+    }).join('') + '</div><p class="tk-rec-hint">차량별 필요 대수예요(차량 톤수 기준). 누르면 그 차 기준으로 아래 차수별 상차가 바뀌어요.</p></div>';
     if (n > c.minByWeight) {
       h += '<div class="nc-info">무게만 보면 <b>' + c.minByWeight + '대</b>지만, 묶음을 쪼개지 않고 싣다 보니 <b>' + n + '대</b>가 필요해요. 남는 자리에 맞는 묶음이 없어서 생기는 차이예요.</div>';
     }
@@ -426,10 +463,10 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
     // 품목 표
     var body = c.rows.map(function (r) {
       var b = (r.full ? r.full + '묶음' : '') + (r.rem ? (r.full ? ' + ' : '') + '낱개 ' + fN(r.rem) + '개' : '');
-      return '<tr><td>' + esc(r.it.name) + '</td><td>' + fN(r.q) + '개</td><td>' + b + '</td><td class="r">' + fKg(r.w) + '</td></tr>';
+      return '<tr><td>' + esc(r.it.name) + '</td><td>' + fN(r.q) + '개</td><td>' + fN(r.it.kg) + 'kg</td><td>' + b + '</td><td class="r">' + fKg(r.w) + '</td></tr>';
     }).join('');
-    h += '<div class="nc-tblwrap"><table class="nc-tbl"><thead><tr><th>품목</th><th>수량</th><th>묶음</th><th>중량</th></tr></thead><tbody>' + body +
-         '</tbody><tfoot><tr><td>합계</td><td></td><td>' + c.bundles + '묶음</td><td class="r">' + fKg(c.total) + '</td></tr></tfoot></table></div>';
+    h += '<div class="nc-tblwrap"><table class="nc-tbl"><thead><tr><th>품목</th><th>수량</th><th>개당 중량</th><th>묶음</th><th>중량</th></tr></thead><tbody>' + body +
+         '</tbody><tfoot><tr><td>합계</td><td></td><td></td><td>' + c.bundles + '묶음</td><td class="r">' + fKg(c.total) + '</td></tr></tfoot></table></div>';
     // 차수별
     h += '<h3 class="nc-sub" style="margin-top:22px">차수별 상차</h3>';
     h += c.trucks.map(function (t, i) {
