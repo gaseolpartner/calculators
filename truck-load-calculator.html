@@ -86,6 +86,7 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
 .nc-bar{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.96);backdrop-filter:blur(6px);border-top:1px solid #E3E3E3;padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:50}
 .nc-bar-in{max-width:760px;margin:0 auto;display:flex;gap:10px;align-items:center}
 .nc-bar-in div{flex:1;min-width:0}
+.nc-bar-in .nc-btn{flex:none;white-space:nowrap;padding-left:12px;padding-right:12px}
 .nc-bar-in small{display:block;font-size:12.5px;color:#666;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nc-bar-in strong{font-size:20px;font-weight:900;color:#1B1B1B}
 /* 차량 */
@@ -93,6 +94,7 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
 .tk-bed{background:#F6F6F4;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;color:#1B1B1B;display:flex;flex-direction:column;justify-content:center}
 .tk-bed small{font-weight:600;color:#777;font-size:12.5px;margin-top:2px}
 /* 품목 탭·목록 */
+.it-search{margin-top:12px}
 .it-tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;margin-bottom:10px}
 .it-tab{font:inherit;font-size:14px;font-weight:800;border:1.5px solid #D5D5D5;background:#fff;border-radius:10px;padding:9px 12px;cursor:pointer;color:#444;white-space:nowrap;flex:none}
 .it-tab[aria-pressed="true"]{background:#1B1B1B;border-color:#1B1B1B;color:#fff}
@@ -175,23 +177,14 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
 </section>
 
 <main class="nc-wrap">
-  <section class="nc-card" aria-labelledby="h1">
-    <h2 class="nc-h" id="h1"><i>1</i>어떤 차로 싣나요?</h2>
-    <div class="nc-chips" role="group" aria-label="차량 톤수" id="trucks"></div>
-    <div class="tk-cap">
-      <div><label class="nc-lab" for="cap">1대당 적재 기준</label><div class="nc-unit"><input class="nc-in" id="cap" type="number" inputmode="decimal" step="0.5" min="0.5" max="60" placeholder="톤수 입력"><em>톤</em></div></div>
-      <div class="tk-bed" id="bedInfo"></div>
-    </div>
-    <p class="nc-hint">· 적재 기준은 차량 톤수로 채워 두었어요. 실제로 싣는 기준이 다르면 고쳐 쓰세요.<br>· 적재함 길이보다 긴 자재가 있으면 결과에 알려 드려요.</p>
-  </section>
-
   <section class="nc-card" aria-labelledby="h2">
-    <h2 class="nc-h" id="h2"><i>2</i>자재 수량</h2>
+    <h2 class="nc-h" id="h2"><i>1</i>자재 수량</h2>
     <div class="nc-mode" role="group" aria-label="입력 단위" id="unitMode">
       <button type="button" data-u="ea">개수로 입력</button>
       <button type="button" data-u="bd">묶음으로 입력</button>
     </div>
     <p class="nc-hint" id="unitHint"></p>
+    <input class="nc-in it-search" id="itSearch" type="search" autocomplete="off" placeholder="품목 검색 (예: 유로폼, 6012, 써포트)" aria-label="품목 검색">
     <div class="it-tabs" role="group" aria-label="자재 분류" id="tabs" style="margin-top:12px"></div>
     <div id="items"></div>
     <div id="customBox" style="display:none">
@@ -205,6 +198,16 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
       <div class="nc-row"><button type="button" class="nc-btn s" id="cuAdd">＋ 목록에 추가</button></div>
       <p class="nc-hint">묶음당 개수를 모르면 1로 넣으세요 (낱개로 싣는다고 보고 계산해요).</p>
     </div>
+  </section>
+
+  <section class="nc-card" aria-labelledby="h1">
+    <h2 class="nc-h" id="h1"><i>2</i>어떤 차로 싣나요?</h2>
+    <div class="nc-chips" role="group" aria-label="차량 톤수" id="trucks"></div>
+    <div class="tk-cap">
+      <div><label class="nc-lab" for="cap">1대당 적재 기준</label><div class="nc-unit"><input class="nc-in" id="cap" type="number" inputmode="decimal" step="0.5" min="0.5" max="60" placeholder="톤수 입력"><em>톤</em></div></div>
+      <div class="tk-bed" id="bedInfo"></div>
+    </div>
+    <p class="nc-hint">· 수량을 넣으면 한 번에 실리는 가장 작은 차가 자동으로 골라져요. 다른 차로 보려면 눌러서 바꾸세요.<br>· 적재 기준은 차량 톤수로 채워 두었어요. 실제로 싣는 기준이 다르면 고쳐 쓰세요.<br>· 적재함 길이보다 긴 자재가 있으면 결과에 알려 드려요.</p>
   </section>
 
   <section class="nc-card" aria-labelledby="h3" id="result">
@@ -227,7 +230,8 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
 
 <div class="nc-bar"><div class="nc-bar-in">
   <div><small id="barTxt">필요 차량</small><strong id="barVal">0대</strong></div>
-  <button type="button" class="nc-btn y" id="pdf2">PDF 저장</button>
+  <button type="button" class="nc-btn y" id="goRes">결과 보기</button>
+  <button type="button" class="nc-btn" id="pdf2">PDF 저장</button>
 </div></div>
 
 <footer class="gp-footer"><div class="gp-footer-inner"><div>회사명 : 가설파트너<span class="gp-sep">|</span>주소 : 서울 강남구 가로수길 5<span class="gp-sep">|</span>이메일 : <a href="mailto:fc112@naver.com">fc112@naver.com</a><span class="gp-sep">|</span>전화 : <a href="tel:01079702108">010-7970-2108</a><span class="gp-sep">|</span>사업자등록번호 : 549-20-01841</div><div class="gp-copyline">ⓒ Gaseolpartner. all right reserved. · <a href="https://gaseolpartner.com" target="_blank" rel="noopener">gaseolpartner.com</a> · <a href="https://gaseolpartner.github.io/calculators/legal.html">이용 안내 · 저작권</a></div><div class="gp-copyline">계산·시뮬레이션 결과는 참고용입니다. 실제 시공·안전 판단은 도면과 현장 조건으로 확인하세요.</div></div></footer>
@@ -283,11 +287,14 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
   }); }); });
 
   var KEY = 'gp_truck_load_v1';
-  function fresh() { return { truck: '11t', cap: '11', unit: 'ea', tab: 'ext', q: {}, custom: [] }; }
+  function fresh() { return { truck: '11t', cap: '11', unit: 'ea', tab: 'ext', q: {}, custom: [], auto: true }; }
   function load() { try { var d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.q) return d; } catch (e) {} return null; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   var S = load() || fresh();
   if (!S.custom) S.custom = [];
+  // auto = 추천 차량을 자동으로 따라감(2026-12-03). 예전에 저장된 값에 수량이 있으면 고른 차를 그대로 둠
+  if (S.auto == null) S.auto = !Object.keys(S.q).length;
+  var Q = '';   // 품목 검색어(저장 안 함)
 
   var $ = function (id) { return document.getElementById(id); };
   function num(v) { var n = parseFloat(v); return isFinite(n) && n > 0 ? n : 0; }
@@ -373,7 +380,7 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
     var opts = [];
     TRUCKS.forEach(function (tk) {
       if (tk[1] == null) return;
-      var cur = tk[0] === S.truck, n = (cur ? c : calc(tk[0])).trucks.length;
+      var cur = tk[0] === S.truck, n = (cur && c.capT === tk[1] ? c : calc(tk[0])).trucks.length;
       opts.push({ name: tk[0], n: n, short: tk[3] / 1000 < maxLen - 1e-9, cur: cur });
     });
     var rec = null, i;
@@ -381,6 +388,14 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
     if (!rec) for (i = opts.length - 1; i >= 0; i--) if (!opts[i].short) { rec = opts[i]; break; }   // 한 대로 안 되면 가장 큰 차
     return { opts: opts, rec: rec, one: !!(rec && rec.n === 1) };
   }
+  // 추천 차량 자동 선택: 사용자가 차를 직접 고르기 전까지만
+  function autoPick() {
+    if (!S.auto) return;
+    var c = calc('11t'); if (!c.rows.length) return;
+    var o = truckOptions(c);
+    if (o.rec) { S.truck = o.rec.name; S.cap = String(truck(o.rec.name)[1]); }
+  }
+  function norm(v) { return String(v).toLowerCase().replace(/[\s()\-·*.,/]/g, ''); }
   function minTruckFor(len) { for (var i = 0; i < TRUCKS.length; i++) if (TRUCKS[i][3] / 1000 >= len - 1e-9) return TRUCKS[i][0]; return '추레라 이상'; }
 
   // ---------- 화면 ----------
@@ -414,6 +429,17 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
       '<div class="nc-unit"><input class="nc-in" data-q="' + it.id + '" type="number" inputmode="numeric" step="1" min="0" placeholder="0" aria-label="' + esc(it.name) + ' 수량" value="' + val + '"><em>' + (S.unit === 'ea' ? '개' : '묶음') + '</em></div></div>';
   }
   function renderItems() {
+    if (Q) {
+      var ks = Q.split(/\s+/).map(norm).filter(Boolean);
+      var hit = Object.keys(ITEMS).map(function (id) { return ITEMS[id]; }).concat(S.custom).filter(function (it) {
+        var nm = norm(it.name); return ks.every(function (k) { return nm.indexOf(k) >= 0; });
+      });
+      $('customBox').style.display = 'none';
+      $('items').innerHTML = hit.length
+        ? '<div class="it-grp">검색 결과 ' + hit.length + '개</div>' + hit.map(function (it) { return rowHtml(it, it.cat === 'cu'); }).join('')
+        : '<p class="nc-hint" style="margin:4px 0 0">‘' + esc(Q) + '’에 맞는 품목이 없어요. [＋ 직접 추가]에서 무게를 넣어 쓸 수 있어요.</p>';
+      return;
+    }
     $('customBox').style.display = S.tab === 'cu' ? '' : 'none';
     if (S.tab === 'cu') {
       $('items').innerHTML = S.custom.length ? S.custom.map(function (it) { return rowHtml(it, true); }).join('') : '<p class="nc-hint" style="margin:4px 0 0">목록에 없는 자재를 아래에서 추가하면 여기 나와요.</p>';
@@ -480,18 +506,18 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
     // 이 중량으로 공수·작업일수 계산 (2026-12-02): 비계 공수 계산기에 총 중량·차량을 넘김
     h += '<div class="nc-row"><a class="nc-btn s" id="toLabor" href="scaffold-labor-calculator.html?from=truck&kg=' + Math.round(c.total) + '&truck=' + encodeURIComponent(S.truck) + '&cap=' + encodeURIComponent(c.capT) + '">👷 이 중량으로 공수·작업일수 계산 →</a></div>';
     $('resBody').innerHTML = h;
-    $('barVal').textContent = n + '대';
-    $('barTxt').textContent = esc(S.truck) + ' 기준 · 총 ' + fT(c.total) + '톤 · ' + c.bundles + '묶음';
+    $('barVal').textContent = S.truck + ' ' + n + '대';
+    $('barTxt').textContent = (o.rec && o.rec.name === S.truck ? '추천 차량' : '고른 차량') + ' · 총 ' + fT(c.total) + '톤 · ' + c.bundles + '묶음';
     return c;
   }
-  function all() { renderTop(); renderTabs(); renderItems(); renderRes(); save(); }
+  function all() { autoPick(); renderTop(); renderTabs(); renderItems(); renderRes(); save(); }
 
   // ---------- 이벤트 ----------
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
-    if (b.dataset.tk) { S.truck = b.dataset.tk; var tk = truck(S.truck); S.cap = tk[1] == null ? '' : String(tk[1]); all(); if (tk[1] == null) $('cap').focus(); return; }
+    if (b.dataset.tk) { S.auto = b.classList.contains('rec'); S.truck = b.dataset.tk; var tk = truck(S.truck); S.cap = tk[1] == null ? '' : String(tk[1]); all(); if (tk[1] == null) $('cap').focus(); return; }
     if (b.dataset.u) { S.unit = b.dataset.u; return all(); }
-    if (b.dataset.tab) { S.tab = b.dataset.tab; return all(); }
+    if (b.dataset.tab) { S.tab = b.dataset.tab; Q = ''; $('itSearch').value = ''; return all(); }
     if (b.dataset.cdel) { var id = b.dataset.cdel; S.custom = S.custom.filter(function (x) { return x.id !== id; }); delete S.q[id]; return all(); }
     if (b.id === 'cuAdd') {
       var nm = $('cuN').value.trim(), kg = num($('cuK').value), pk = Math.floor(num($('cuP').value)) || 1, ln = num($('cuL').value) || null;
@@ -500,7 +526,8 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
       $('cuN').value = $('cuK').value = $('cuP').value = $('cuL').value = '';
       return all();
     }
-    if (b.id === 'reset') { S = fresh(); return all(); }
+    if (b.id === 'reset') { S = fresh(); Q = ''; $('itSearch').value = ''; return all(); }
+    if (b.id === 'goRes') { $('result').scrollIntoView({ behavior: 'smooth' }); return; }
     if (b.id === 'pdf' || b.id === 'pdf2') printReport();
   });
   document.addEventListener('input', function (e) {
@@ -511,9 +538,10 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
       var q = S.unit === 'ea' ? Math.floor(v) : Math.round(v * pack);
       if (q > 0) S.q[it.id] = q; else delete S.q[it.id];
       el.closest('.it-row').classList.toggle('on', q > 0);
-      renderTabs(); renderRes(); save(); return;
+      autoPick(); renderTop(); renderTabs(); renderRes(); save(); return;
     }
-    if (el.id === 'cap') { S.cap = el.value; renderRes(); save(); }
+    if (el.id === 'itSearch') { Q = el.value.trim(); renderItems(); return; }
+    if (el.id === 'cap') { S.auto = false; S.cap = el.value; renderRes(); save(); }
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Enter' && e.target.closest && e.target.closest('#customBox')) { e.preventDefault(); $('cuAdd').click(); }
@@ -575,7 +603,7 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
         else if (q) lost.push([a[1], q]);
       });
       if (got) {
-        S.q = nq; S.unit = 'ea'; if (cat) S.tab = cat;
+        S.q = nq; S.unit = 'ea'; S.auto = true; if (cat) S.tab = cat;
         S.custom.forEach(function (c) { delete S.q[c.id]; });
         fromCalc = { src: String(qp.get('src') || '물량산출').slice(0, 30), got: got, miss: (Array.isArray(miss) ? miss : []).concat(lost).slice(0, 20) };
       }
@@ -588,7 +616,7 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
     var nb = document.createElement('div');
     nb.setAttribute('role', 'status');
     nb.style.cssText = 'margin:0 0 12px;background:#FFF6D6;border-radius:10px;padding:12px 14px;font-size:14px;line-height:1.55;color:#1B1B1B';
-    nb.innerHTML = '<b>' + esc(fromCalc.src) + '</b>에서 자재 ' + fromCalc.got + '종 수량을 가져왔어요. 차량만 고르면 돼요.' +
+    nb.innerHTML = '<b>' + esc(fromCalc.src) + '</b>에서 자재 ' + fromCalc.got + '종 수량을 가져왔어요. 추천 차량은 아래 결과에 나와요.' +
       (fromCalc.miss.length ? '<br><span style="color:#8a3b00">자재중량표에 없어 빠진 품목: ' + fromCalc.miss.map(function (m) { return esc(m[0]) + ' ' + fN(m[1], 0) + '개'; }).join(', ') + ' — 필요하면 [직접 추가]에서 무게를 넣어 주세요.</span>' : '');
     $('unitMode').parentNode.insertBefore(nb, $('unitMode'));
   }
