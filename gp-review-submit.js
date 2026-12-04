@@ -1,5 +1,7 @@
 /* 구조검토 의뢰서 '사이트에서 바로 접수' (덧붙이기만 — 기존 이메일·카카오톡·파일 저장 방법은 그대로)
  * 제출 방법 고르는 창에 4번째 버튼을 추가한다. 누르면 의뢰서 내용이 운영자 메일로 바로 전달된다.
+ * 12-04: 고른 첨부파일도 함께 올린다 (저장소에 직접 올림 → 운영자 메일 첨부 + 관리자 화면에서 내려받기).
+ *        파일이 기준(형식·10개·합계 10MB)을 넘거나 올리기에 실패하면 의뢰 내용만 접수하고, 완료 창에서 따로 보내 달라고 안내한다.
  */
 (function () {
   'use strict';
@@ -9,21 +11,86 @@
 
   function track(name) { try { if (typeof window.gtag === 'function') window.gtag('event', name, { event_category: '구조검토' }); } catch (e) {} }
 
+  // 첨부파일 기준 — 파일 선택 칸(accept)·10MB 안내와 같은 값. 서버(api/review-request)도 같은 값으로 다시 확인한다
+  var FILE_EXT = ['pdf', 'dwg', 'jpg', 'jpeg', 'png', 'zip', 'rar'];
+  var MAX_FILES = 10, MAX_TOTAL = 10 * 1024 * 1024;
+
+  function pickedFiles() {
+    var fi = document.getElementById('attachments');
+    return fi && fi.files ? Array.prototype.slice.call(fi.files) : [];
+  }
+  // 함께 보낼 수 없는 이유 ('' 이면 보낼 수 있음)
+  function fileBlock(files) {
+    if (files.length > MAX_FILES) return '파일이 ' + MAX_FILES + '개를 넘어요';
+    var total = 0;
+    for (var i = 0; i < files.length; i++) {
+      var m = /\.([A-Za-z0-9]{1,5})$/.exec(files[i].name || '');
+      if (!m || FILE_EXT.indexOf(m[1].toLowerCase()) < 0) return '올릴 수 없는 형식의 파일이 있어요 (' + files[i].name + ')';
+      if (!files[i].size) return '빈 파일이 있어요 (' + files[i].name + ')';
+      total += files[i].size;
+    }
+    if (total > MAX_TOTAL) return '파일 용량이 10MB를 넘어요';
+    return '';
+  }
+  function postJson(body) {
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, j: j, status: r.status }; }); });
+  }
+  // 파일 하나를 저장소로 직접 올림 (supabase 라이브러리의 uploadToSignedUrl 과 같은 방식). 실패하면 한 번 더
+  function putFile(url, key, file, again) {
+    var fdt = new FormData();
+    fdt.append('cacheControl', '3600');
+    fdt.append('', file);
+    var h = { 'x-upsert': 'false' };
+    if (key) { h.apikey = key; h.Authorization = 'Bearer ' + key; }
+    return fetch(url, { method: 'PUT', headers: h, body: fdt })
+      .then(function (r) {
+        if (r.ok) return;
+        // 다시 올릴 때 '이미 있음'이면 첫 시도가 실제로는 올라간 것
+        if (again) return r.text().then(function (t) { if (r.status === 409 || /Duplicate|already exists/i.test(t)) return; throw new Error('upload ' + r.status); });
+        throw new Error('upload ' + r.status);
+      })
+      .catch(function (e) { if (again) throw e; return putFile(url, key, file, true); });
+  }
+  // 고른 파일을 모두 올리고 uploadId 를 돌려줌. 하나라도 안 되면 실패(이유)로 끝냄 → 의뢰 내용만 접수하고 안내
+  function uploadAll(files, btn) {
+    var why = fileBlock(files);
+    if (why) return Promise.resolve({ id: '', why: why });
+    return postJson({ action: 'prepare', website: '', files: files.map(function (f) { return { name: f.name, size: f.size }; }) })
+      .then(function (res) {
+        if (!res.ok || !res.j.uploadId || !res.j.uploads || res.j.uploads.length !== files.length) return { id: '', why: '파일을 올리지 못했어요' };
+        var chain = Promise.resolve();
+        files.forEach(function (f, i) {
+          chain = chain.then(function () {
+            btn.innerHTML = '<div style="font-size:30px;margin-bottom:10px">⏳</div>파일 올리는 중… ' + (i + 1) + '/' + files.length;
+            return putFile(res.j.uploads[i].url, res.j.key || '', f, false);
+          });
+        });
+        return chain.then(function () { return { id: res.j.uploadId, why: '' }; });
+      })
+      .catch(function () { return { id: '', why: '파일을 올리지 못했어요' }; });
+  }
+
   function send(fd, btn) {
     var phone = (fd && fd.발신정보 && fd.발신정보.연락처) || '';
     if (!String(phone).trim()) { alert('H.P(연락처)를 입력해 주세요. 접수 후 이 번호로 연락드립니다.'); return; }
     track('구조검토바로접수');
     btn.disabled = true; var old = btn.innerHTML;
     btn.innerHTML = '<div style="font-size:30px;margin-bottom:10px">⏳</div>보내는 중…';
-    fetch(API, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+    var files = pickedFiles();
+    var up = files.length ? uploadAll(files, btn) : Promise.resolve({ id: '', why: '' });
+    var upRes = { id: '', why: '' };
+    up.then(function (u) {
+      upRes = u;
+      btn.innerHTML = '<div style="font-size:30px;margin-bottom:10px">⏳</div>보내는 중…';
+      return postJson({
         text: window.generateEmailBody(fd),
         company: (fd.프로젝트정보 && fd.프로젝트정보.업체명) || (fd.발신정보 && fd.발신정보.회사) || '',
         site: (fd.프로젝트정보 && fd.프로젝트정보.현장명) || '',
-        phone: phone, website: ''
-      })
-    }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok && j.ok, j: j, status: r.status }; }); })
+        phone: phone, website: '',
+        uploadId: u.id, fileCount: u.id ? files.length : 0
+      });
+    })
       .then(function (res) {
         if (res.status === 429) {
           btn.disabled = false; btn.innerHTML = old;
@@ -33,7 +100,9 @@
         if (res.ok) {
           track('구조검토바로접수완료');
           var m = document.querySelector('div[style*="position: fixed"]'); if (m) m.remove();
-          done(res.j.receipt || '', phone);
+          // 서버가 실제로 받은 파일 수(res.j.files)를 기준으로 안내한다
+          var got = upRes.id ? (Number(res.j.files) || 0) : 0;
+          done(res.j.receipt || '', phone, { picked: files.length, got: got, why: upRes.why });
         } else { throw new Error((res.j && res.j.error) || '접수 실패'); }
       })
       .catch(function () {
@@ -44,8 +113,9 @@
 
   // 접수 완료 창: 접수번호 + 진행 상황 조회 링크 (접수번호가 없으면 예전처럼 안내만)
   var STATUS = 'https://gaseolpartner.github.io/calculators/review-status.html';
-  function done(receipt, phone) {
-    var fi = document.getElementById('attachments'); var nf = fi && fi.files ? fi.files.length : 0;
+  function done(receipt, phone, fl) {
+    fl = fl || { picked: 0, got: 0, why: '' };
+    var notSent = fl.picked - fl.got; // 함께 가지 못한 파일 수
     var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var w = document.createElement('div');
     w.className = 'gprs-done';
@@ -56,7 +126,8 @@
       '<div style="width:56px;height:56px;border-radius:50%;background:#F2B705;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:900">✓</div>' +
       '<div style="font-size:21px;font-weight:800">의뢰서가 접수됐어요</div>' +
       '<div style="margin-top:8px;font-size:15px;color:#555;line-height:1.55">영업일 기준 <b style="color:#1B1B1B">하루 안에</b> 견적을 안내해 드려요.<br>연락처 ' + esc(phone) + ' 로 연락드립니다.</div>' +
-      (nf ? '<div style="margin-top:12px;background:#FFF6D6;border:1px solid #F2B705;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.55;text-align:left"><b>📎 고른 파일 ' + nf + '개는 이 방법으로 함께 가지 않아요.</b><br>도면·사진은 <a href="https://pf.kakao.com/_xovuVG/chat" target="_blank" rel="noopener" style="color:#1B1B1B;font-weight:800">카톡</a> 또는 메일(hj_str@naver.com)로 보내 주세요. 접수번호를 같이 적어 주시면 바로 찾습니다.</div>' : '') +
+      (fl.got ? '<div style="margin-top:12px;background:#FFF6D6;border:1px solid #F2B705;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.55;text-align:left"><b>📎 파일 ' + fl.got + '개도 함께 접수됐어요.</b></div>' : '') +
+      (notSent > 0 ? '<div style="margin-top:12px;background:#FFF6D6;border:1px solid #F2B705;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.55;text-align:left"><b>📎 고른 파일 ' + (fl.got ? '중 ' : '') + notSent + '개는 함께 가지 않았어요.</b>' + (fl.why ? '<br>' + esc(fl.why) + '.' : '') + '<br>도면·사진은 <a href="https://pf.kakao.com/_xovuVG/chat" target="_blank" rel="noopener" style="color:#1B1B1B;font-weight:800">카톡</a> 또는 메일(hj_str@naver.com)로 보내 주세요. 접수번호를 같이 적어 주시면 바로 찾습니다.</div>' : '') +
       (receipt ? '<div style="margin:18px 0 6px;font-size:13px;color:#777">접수번호</div>' +
         '<div style="display:flex;gap:8px;justify-content:center;align-items:center"><span class="gprs-no" style="font-size:24px;font-weight:900;letter-spacing:.5px">' + esc(receipt) + '</span>' +
         '<button type="button" class="gprs-copy" style="border:1px solid #ccc;background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer">복사</button></div>' +
@@ -91,7 +162,7 @@
         var pi = document.createElement('div');
         pi.className = 'gprs-pi';
         pi.style.cssText = 'margin-top:14px;font-size:13px;line-height:1.6;color:#666;text-align:center';
-        pi.innerHTML = '「바로 접수」를 누르면 입력하신 업체명·현장명·연락처·의뢰 내용이 가설파트너(HJ구조기술사사무소)에 전달되며, 견적 안내와 진행 연락에만 사용합니다. <a href="https://gaseolpartner.github.io/calculators/legal.html#privacy" target="_blank" rel="noopener" style="color:#1B1B1B;font-weight:700">개인정보 안내</a>';
+        pi.innerHTML = '「바로 접수」를 누르면 입력하신 업체명·현장명·연락처·의뢰 내용과 첨부파일이 가설파트너(HJ구조기술사사무소)에 전달되며, 견적 안내와 진행 연락에만 사용합니다. <a href="https://gaseolpartner.github.io/calculators/legal.html#privacy" target="_blank" rel="noopener" style="color:#1B1B1B;font-weight:700">개인정보 안내</a>';
         row.parentNode.insertBefore(pi, row.nextSibling);
       }
     } catch (e) { /* 추가 버튼이 실패해도 기존 방법은 그대로 */ }
