@@ -535,3 +535,14 @@ if(P==='/pages/support2'){
     box.parentNode.insertBefore(d,box);
   });
 }
+
+
+/* 12-06: '견적 요청' 버튼은 앱 소개(/welcome)를 한 번 더 거치지 않고 요청서(/new-request)로 바로.
+   요청서는 로그인 없이 먼저 쓰고, 제출할 때 카카오 로그인. (홈페이지 빌더 글의 링크도 누를 때 바꿈) */
+(function(){
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href*="gaseolpartner.vercel.app/welcome"]');if(!a)return;
+    if(!/요청/.test(a.textContent||''))return;
+    a.href='https://gaseolpartner.vercel.app/new-request?from=site';
+  },true);
+})();

@@ -1,3 +1,40 @@
+/* 12-06: 간편 구조계산에서 넘어온 입력값 채우기 (?from=calc&type=비계|동바리&h=높이 #m=입력값·결과 글)
+ * 검토구분 체크 · 최대 높이 · 추가 요청사항에 넣고, 맨 위에 "넘어온 내용" 안내를 띄운다. 의뢰자가 지우거나 고칠 수 있다. */
+(function () {
+  'use strict';
+  try {
+    var q = new URLSearchParams(location.search);
+    if (q.get('from') !== 'calc') return;
+    var memo = '';
+    var hm = /[#&]m=([^&]*)/.exec(location.hash || '');
+    if (hm) { try { memo = decodeURIComponent(hm[1]); } catch (e) { memo = ''; } }
+    var type = q.get('type') || '', h = q.get('h') || '';
+    var run = function () {
+      var cb = document.getElementById(type === '동바리' ? 'dongbari' : (type === '비계' ? 'bigye' : ''));
+      if (cb && !cb.checked) { cb.checked = true; cb.dispatchEvent(new Event('change', { bubbles: true })); }
+      var mh = document.querySelector('input[name="maxHeight"]');
+      if (mh && h && !mh.value) mh.value = h;
+      var ta = document.getElementById('extraRequest');
+      if (ta && memo && ta.value.indexOf(memo.slice(0, 20)) < 0) {
+        ta.value = (ta.value ? ta.value + '\n\n' : '') + memo;
+        ta.style.minHeight = '220px';
+      }
+      if (!document.getElementById('gp-prefill-note')) {
+        var n = document.createElement('div');
+        n.id = 'gp-prefill-note';
+        n.style.cssText = 'margin:0 0 16px;padding:12px 16px;border:2px solid #F2B705;background:#FFFBEA;border-radius:10px;font:600 14px/1.6 Pretendard,"Malgun Gothic",sans-serif;color:#1B1B1B';
+        n.innerHTML = '✅ 간편 구조계산에서 넣은 <b>' + (type || '') + ' 조건과 결과</b>가 아래 "검토구분"과 "추가 요청사항"에 들어갔어요.<br>' +
+          '<span style="font-weight:500;color:#555">회사·담당자·연락처·현장명만 채우면 접수돼요. 모르는 칸은 비워 두셔도 연락드려 확인합니다.</span>';
+        var h1 = document.querySelector('.container h1');
+        if (h1) h1.parentNode.insertBefore(n, h1.nextSibling);
+        else document.body.insertBefore(n, document.body.firstChild);
+      }
+      try { if (typeof window.gtag === 'function') window.gtag('event', 'review_prefill', { item: type }); } catch (e) {}
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+  } catch (e) {}
+})();
+
 /* 구조검토 의뢰서 '사이트에서 바로 접수' (덧붙이기만 — 기존 이메일·카카오톡·파일 저장 방법은 그대로)
  * 제출 방법 고르는 창에 4번째 버튼을 추가한다. 누르면 의뢰서 내용이 운영자 메일로 바로 전달된다.
  * 12-04: 고른 첨부파일도 함께 올린다 (저장소에 직접 올림 → 운영자 메일 첨부 + 관리자 화면에서 내려받기).

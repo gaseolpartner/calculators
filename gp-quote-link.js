@@ -52,6 +52,11 @@
       '<a class="gpq-rv" href="structural-review-request.html" target="_blank" rel="noopener">이 조건으로 구조검토 받기</a></div>';
     box.querySelector('.gpq-rv').addEventListener('click', function () {
       try { if (typeof window.gtag === 'function') window.gtag('event', 'review_click', { where: 'quote_box', item: cfg.item, page_title: cfg.title }); } catch (err) {}
+      // 12-06: 물량 결과를 의뢰서 '추가 요청사항'에 채워 연다 (gp-review-submit.js 가 읽음)
+      try {
+        var ty = /동바리|서포트/.test(cfg.item + cfg.title) ? '동바리' : (/비계/.test(cfg.item + cfg.title) ? '비계' : '');
+        this.href = 'structural-review-request.html?from=calc&type=' + encodeURIComponent(ty) + '#m=' + encodeURIComponent(summary(cfg, sec));
+      } catch (err) {}
     });
     box.querySelector('a').addEventListener('click', function (e) {
       // 클릭 수 기록 (구글 애널리틱스가 있는 페이지에서만)
