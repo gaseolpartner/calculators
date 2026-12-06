@@ -514,8 +514,16 @@ if(P===''){
 })();
 
 /* 고객지원(자료·공지): 공지 목록이 2024~2025년 글뿐이라 멈춘 것처럼 보임 → 목록 바로 위에 최신 소식 줄 (11-24)
-   새 버전·영상이 나오면 아래 NEWS 에 한 줄 추가 (최신이 위, 3줄까지 보임) */
-if(P==='/pages/support2'){
+   새 버전·영상이 나오면 아래 NEWS 에 한 줄 추가 (최신이 위, 3줄까지 보임)
+   12-07 고침: 이 구역이 위쪽 묶음 밖에 있어서 P·wait·css·st 를 못 찾고 'P is not defined' 오류로 멈췄음
+   (최신 소식 줄이 안 나오고, 이 아래 '견적 요청' 버튼 처리도 실행되지 않았음) → 필요한 것을 이 묶음 안에 따로 둠 */
+(function(){
+var P=location.pathname.replace(/\/+$/,'');
+if(P!=='/pages/support2')return;
+function wait(test,fn,n){n=n||0;var el=test();if(el)return fn(el);if(n<60)setTimeout(function(){wait(test,fn,n+1)},250);}
+var CSS={};function css(id,t){CSS[id]=t;}
+function st(id){var e=document.createElement('style');e.className=id;e.textContent=CSS[id];return e;}
+{
   var NEWS=[
     ['2026-11-18','연습 #7 시스템 트러스 배치 영상','https://www.youtube.com/watch?v=MXKmnAN_UgA'],
     ['2026-11-16','CATS 가설재 1.5.9 업데이트 · 막히면 이유와 해결 방법까지','https://www.youtube.com/watch?v=Lj7FXrdEmSQ'],
@@ -535,6 +543,7 @@ if(P==='/pages/support2'){
     box.parentNode.insertBefore(d,box);
   });
 }
+})();
 
 
 /* 12-06: '견적 요청' 버튼은 앱 소개(/welcome)를 한 번 더 거치지 않고 요청서(/new-request)로 바로.
@@ -545,4 +554,45 @@ if(P==='/pages/support2'){
     if(!/요청/.test(a.textContent||''))return;
     a.href='https://gaseolpartner.vercel.app/new-request?from=site';
   },true);
+})();
+
+/* 12-07 사이트 전체 점검 반영
+ * ① PC 메뉴: 마지막 메뉴(고객지원)의 하위 메뉴가 화면 오른쪽 밖으로 나가 가로 스크롤이 생김(창 폭 약 1460px 아래) → 오른쪽 맞춤
+ * ② 푸터: 저작권 영문 표기, 카톡 아이콘 링크 http → https, 로고·아이콘 그림 설명(alt)
+ * ③ 빌더에 적힌 글의 표기만 고침 (뜻은 그대로): 가격 표 띄어쓰기, 구매 절차 번호, 이메일 소문자, 업무 시간 표기 통일,
+ *    시뮬레이터 바로가기 설명, 공지 목록 '메뉴얼' → '매뉴얼'
+ * 빌더 관리자에서 원문을 고치면 해당 줄은 지워도 됨. */
+(function(){
+  if(/[?&]m=edit/.test(location.search))return;   /* 디자인 편집 중에는 동작 안 함 */
+  var P=location.pathname.replace(/\/+$/,'');
+  var s=document.createElement('style');s.id='gp-audit1207';
+  s.textContent='.front_header_section ul.gnb>li:last-child .navi_depth2_wrap{left:auto!important;right:0!important}';
+  document.head.appendChild(s);
+  var MAIN=[['ZWCAD는 2019','ZWCAD 2019'],['AutoCAD2013','AutoCAD 2013'],['3.결제가','3. 결제가'],['FC112@naver.com','fc112@naver.com'],
+            ['오전 09시~12시,오후1시~5시','09:00~12:00, 13:00~17:00'],['평일 : 오전 9시~오후5시 (점심 12시~1시)','평일 09:00~12:00, 13:00~17:00 (공휴일 제외)'],
+            ['빠른 가설재 계산을 위한 도구 및 협의록','프로그램 접속']];
+  if(P==='/pages/support2')MAIN.push(['메뉴얼','매뉴얼']);
+  var FOOT=[['all right reserved.','All rights reserved.']];
+  function rep(root,map){
+    if(!root)return;
+    var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),n,list=[];
+    while(n=w.nextNode())list.push(n);
+    list.forEach(function(n){
+      var p=n.parentNode;if(!p||(p.closest&&p.closest('textarea,script,style,[contenteditable],.fr-element')))return;
+      var v=n.nodeValue,o=v;for(var i=0;i<map.length;i++){if(v.indexOf(map[i][0])>-1)v=v.split(map[i][0]).join(map[i][1]);}
+      if(v!==o)n.nodeValue=v;
+    });
+  }
+  var ALT=[[/pf\.kakao\.com/,'카카오톡 채널'],[/youtube\.com/,'유튜브 채널'],[/tistory\.com/,'블로그']];
+  function run(){
+    rep(document.getElementById('skinMainSection'),MAIN);
+    var ft=document.getElementById('skinFooterSection');rep(ft,FOOT);
+    [].forEach.call(document.querySelectorAll('a[href^="http://pf.kakao.com"]'),function(a){a.setAttribute('href',a.getAttribute('href').replace(/^http:/,'https:'));});
+    [].forEach.call(document.querySelectorAll('#skinFooterSection a img,.front_header_section a img'),function(im){
+      if(im.getAttribute('alt'))return;var a=im.closest('a'),h=(a&&a.getAttribute('href'))||'';
+      if(h==='/'||/^https?:\/\/(www\.)?gaseolpartner\.com\/?$/.test(h)){im.setAttribute('alt','가설파트너');return;}
+      for(var i=0;i<ALT.length;i++){if(ALT[i][0].test(h)){im.setAttribute('alt',ALT[i][1]);return;}}
+    });
+  }
+  var t=0,iv=setInterval(function(){run();if(++t>30)clearInterval(iv);},400);run();
 })();
