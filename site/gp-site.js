@@ -566,7 +566,7 @@ function st(id){var e=document.createElement('style');e.className=id;e.textConte
   if(/[?&]m=edit/.test(location.search))return;   /* 디자인 편집 중에는 동작 안 함 */
   var P=location.pathname.replace(/\/+$/,'');
   var s=document.createElement('style');s.id='gp-audit1207';
-  s.textContent='.front_header_section ul.gnb>li:last-child .navi_depth2_wrap{left:auto!important;right:-15px!important}';
+  s.textContent='.front_header_section ul.gnb>li:last-child .navi_depth2_wrap{left:auto!important;right:0!important}';
   document.head.appendChild(s);
   var MAIN=[['ZWCAD는 2019','ZWCAD 2019'],['AutoCAD2013','AutoCAD 2013'],['3.결제가','3. 결제가'],['FC112@naver.com','fc112@naver.com'],
             ['오전 09시~12시,오후1시~5시','09:00~12:00, 13:00~17:00'],['평일 : 오전 9시~오후5시 (점심 12시~1시)','평일 09:00~12:00, 13:00~17:00 (공휴일 제외)'],
