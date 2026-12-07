@@ -517,6 +517,11 @@ if(P===''){
 
 /* 고객지원(자료·공지): 공지 목록이 2024~2025년 글뿐이라 멈춘 것처럼 보임 → 목록 바로 위에 최신 소식 줄 (11-24)
    새 버전·영상이 나오면 아래 NEWS 에 한 줄 추가 (최신이 위, 3줄까지 보임) */
+(function(){ // 12-07: 이 묶음이 바깥에 있어서 P·wait·css 가 없다는 오류로 멈추고, 그 아래(견적 요청 버튼 등)까지 안 돌던 것 → 따로 감쌈
+var P=location.pathname.replace(/\/+$/,'');
+function wait(test,fn,n){n=n||0;var el=test();if(el)return fn(el);if(n<60)setTimeout(function(){wait(test,fn,n+1)},250);}
+var CSS={};function css(id,t){CSS[id]=t;}
+function st(id){var e=document.createElement('style');e.className=id;e.textContent=CSS[id];return e;}
 if(P==='/pages/support2'){
   var NEWS=[
     ['2026-11-18','연습 #7 시스템 트러스 배치 영상','https://www.youtube.com/watch?v=MXKmnAN_UgA'],
@@ -537,6 +542,7 @@ if(P==='/pages/support2'){
     box.parentNode.insertBefore(d,box);
   });
 }
+})();
 
 
 /* 12-06: '견적 요청' 버튼은 앱 소개(/welcome)를 한 번 더 거치지 않고 요청서(/new-request)로 바로.
@@ -551,8 +557,6 @@ if(P==='/pages/support2'){
 
 /* 휴대폰에서 화면이 좌우로 5px 흔들리던 것 (12-07): 하단 메뉴 줄(.fnb_area)이 음수 여백 때문에 화면보다 넓었음. 넘친 부분만 잘라낸다. 모든 페이지 공통 */
 (function(){
-  if(document.getElementById('gp-fnb-fix'))return;
-  var s=document.createElement('style');s.id='gp-fnb-fix';
-  s.textContent='#skinFooterSection{overflow-x:hidden;overflow-x:clip}';
-  document.head.appendChild(s);
+  function fix(){var f=document.getElementById('skinFooterSection');if(!f)return false;f.style.overflowX='hidden';f.style.overflowX='clip';return true;}
+  if(!fix()){var n=0,iv=setInterval(function(){if(fix()||++n>50)clearInterval(iv);},200);}
 })();
