@@ -418,6 +418,8 @@ if(P===''){
     var p=document.querySelector('#skinFooterSection .footer_section.copyright p');
     if(!p)return false;
     if(document.querySelector('.gp-legal'))return true;
+    // 오타 고침(12-07): 홈페이지 빌더 하단 문구 'all right reserved' → 'All rights reserved.'
+    p.innerHTML=p.innerHTML.replace(/all right reserved\.?/i,'All rights reserved.');
     var d=document.createElement('p');d.className='gp-legal';
     d.style.cssText='margin-top:6px;font-size:13px;line-height:1.7;color:#444';
     d.innerHTML='<a href="'+URL+'" target="_blank" rel="noopener" style="color:inherit;font-weight:700;text-decoration:underline">이용 안내 · 저작권</a>'+
@@ -545,4 +547,12 @@ if(P==='/pages/support2'){
     if(!/요청/.test(a.textContent||''))return;
     a.href='https://gaseolpartner.vercel.app/new-request?from=site';
   },true);
+})();
+
+/* 휴대폰에서 화면이 좌우로 5px 흔들리던 것 (12-07): 하단 메뉴 줄(.fnb_area)이 음수 여백 때문에 화면보다 넓었음. 넘친 부분만 잘라낸다. 모든 페이지 공통 */
+(function(){
+  if(document.getElementById('gp-fnb-fix'))return;
+  var s=document.createElement('style');s.id='gp-fnb-fix';
+  s.textContent='#skinFooterSection{overflow-x:hidden;overflow-x:clip}';
+  document.head.appendChild(s);
 })();

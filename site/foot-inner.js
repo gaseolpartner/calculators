@@ -7,6 +7,7 @@ var K='https://pf.kakao.com/_xovuVG/chat';
 var CSS='#skinMainSection [style*="ROKAF"]{font-family:Pretendard,sans-serif!important}'
 +'.gx{font-family:Pretendard,sans-serif;word-break:keep-all;text-align:left;--y:#F2B705;--d:#1b1b1b}.gx *{box-sizing:border-box}'
 +'.gx .w{max-width:1140px;margin:0 auto;padding:0 20px}'
++'.gx-terms{padding:8px 0 40px}.gx-terms p{margin:0;font-size:14px;color:#777}.gx-terms a{color:#444!important;font-weight:700;text-decoration:underline!important}'
 +'.gx-hero{background:var(--d);color:#fff;padding:56px 0 52px}'
 +'.gx-eye{display:inline-block;font-size:13px;font-weight:800;color:var(--d);background:var(--y);border-radius:999px;padding:5px 12px;margin-bottom:16px}'
 +'#skinMainSection .gx h1{font-size:38px;line-height:1.3;margin:0 0 14px;font-weight:800;color:#fff;letter-spacing:-.3px}'
@@ -62,6 +63,8 @@ function acts(m){
   im.forEach(function(i){var a=i.closest('a');var u=i.closest('ul');if(!u)return;var tx=[].filter.call(u.querySelectorAll('p,span,strong'),function(x){return !x.children.length&&x.textContent.trim();}).map(function(x){return x.textContent.trim().replace(/\s+/g,' ');});
    var h=a&&a.getAttribute('href');if(!h||h==='#none'||!tx.length)return;var t0=tx[0],t1=tx[1]||'';if(/^[\x00-\x7F]+$/.test(t0)&&/[가-힣]/.test(t1)){var q=t0;t0=t1;t1=q;}var a0=/^[\x00-\x7F]*$/.test(t1)?t1:'';if(a0)t1='';items.push({t:t0,s:t1,h:h,a:a0});});
   if(items.length<2)return;
+  // 무료 도구 페이지(12-07): 계산기·시뮬레이터 바로가기는 위 본문과 겹치고 옛 계산기 목록으로 새서 빼고, 사용 약관만 한 줄로 남김
+  if(P==='/pages/calculators'){var tm=items.filter(function(x){return /약관/.test(x.t);})[0];b.setAttribute('data-gx','1');b.style.display='none';if(tm)b.parentNode.insertBefore(el('<div class="gx gx-terms"><div class="w"><p>사용 전 <a href="'+tm.h+'"'+(ext(tm.h)?' target="_blank" rel="noopener"':'')+'>사용 약관</a>을 확인해 주세요.</p></div></div>'),b.nextSibling);return;}
   items.forEach(function(x){if(x.t==='물량·견적 계산기 시작하기')x.t='가수량·견적서 작성 시작하기';}); // 11-07 도구 이름 통일
   items.forEach(function(x){if(x.a&&items.filter(function(y){return y.t===x.t;}).length>1)x.s=x.a;});
   b.setAttribute('data-gx','1');
