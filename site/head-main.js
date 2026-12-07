@@ -109,9 +109,14 @@ var SIMS=[['Ra-hVrZeflw','#01','태풍이 오면 비계는 몇 m/s에서 넘어�
  ['w3FhUNShcuI','#55','철근 6m 한 줄 걸이, 들어 올리면 생기는 일','2026-12-13'],
  ['Mm6gHEFfLf8','#56','작업발판에 자재 둘 때는 60cm 이상인 이유','2026-12-14'],
  ['Qacmx5Jnblc','#57','10도 기운 바닥, 말비계 안쪽에 서도 넘어진다','2026-12-15'],
- ['YaUNdr0BT9g','#58','5m 위로 던진 망치, 놓치면 시속 35km','2026-12-16']];
+ ['YaUNdr0BT9g','#58','5m 위로 던진 망치, 놓치면 시속 35km','2026-12-16'],
+ ['pCHobQEOyNA','#59','받침 없는 사다리 발, 2.9m 높이에서 미끄러짐','2026-12-17'],
+ ['jb2XgqY9Ef0','#60','버팀목 없는 거푸집, 초속 3.6m 바람에 넘어진다','2026-12-18'],
+ ['doAbt0ZvUwc','#61','30도 경사로는 마른 날에도 미끄러진다','2026-12-19'],
+ ['X6YsvTQMMIY','#62','사람용 개구부 덮개, 대차 800kg에 부러진다','2026-12-20']];
+// (12-07) 예약 공개가 오전 6시(안전)·7시(이야기)라 한국시간 7시부터 그날 편을 보여 줌 (+72e5 = 한국시간-7시간)
 // 가설안전이야기: 공개일(넷째 값)이 지난 것 중 최신 8편만 보여 줌 (11-09). 새 편은 이 목록 끝에 [ID,'#번호','제목','공개일'] 한 줄
-SIMS=(function(){var td=new Date(Date.now()+324e5).toISOString().slice(0,10);return SIMS.filter(function(s){return s[3]<=td;}).slice(-8).reverse();})();
+SIMS=(function(){var td=new Date(Date.now()+72e5).toISOString().slice(0,10);return SIMS.filter(function(s){return s[3]<=td;}).slice(-8).reverse();})();
 var NXT=[['sDR1dm130ds','#65','비계 밑동은 바닥에 묶여있지 않다?','2026-11-01'],['cpMkqqEbS84','#66','튼튼해 보이는 파이프가 한순간에 꺾이는 이유?','2026-11-02'],['Mu22V982_To','#67','비계 사이에 난 좁은 틈새, 무시하면 안 되는 이유?','2026-11-03'],['c2jaabxIhF0','#68','비계 기둥을 빼고 출입구를 만들 때 벌어지는 아찔한 일?','2026-11-04'],['FR7uA2QiSiY','#69','거꾸로 꽂힌 쇠기둥 하나가 불러올 대형 참사?','2026-11-05'],['TCq0xubi5jk','#70','콘크리트를 붓기도 전에 기름부터 바르는 이유?','2026-11-06'],['3mDfr7AS8AE','#71','거대한 거푸집을 모서리에 걸어 들어 올리면 벌어지는 일?','2026-11-07'],['_V96p7HxMbU','#72','도면과 100% 똑같은 건물은 없다?','2026-11-08'],['K8_OrELid3M','#73','거푸집을 다 뜯어냈는데 바닥이 무너진다?','2026-11-09'],['7OuLrdWgWLg','#74','기둥 하나 없이 허공을 가로지르는 보 형식 동바리, 무너지지 않는 비결은?','2026-11-10'],['CVwoGVbIAnU','#75','위쪽에만 사선을 걸면 벌어지는 아찔한 일?','2026-11-11'],['h5bg5a8Vdrg','#76','절대 빼면 안 된다던 가새, 유일하게 생략할 수 있는 조건은?','2026-11-12'],['C7qNEn7pq-E','#77','거푸집을 떼어낸 벽 구멍에서 물이 콸콸 쏟아지는 이유?','2026-11-13'],['Jy57H1cIxuU','#78','비계 발판 아래 삐죽 튀어나온 파이프, 깔끔하게 잘라내면 안 되는 이유!','2026-11-14'],['56k8Z-cbu5U','#79','비계 가새가 어떤 칸엔 있고 옆 칸엔 없는 이유?','2026-11-15'],['ps-BiyWeCTA','#80','발판 아래 숨겨진 사선 하나가 비계 전체의 뒤틀림을 막는다?','2026-11-16'],['UK-JLtE304I','#81','개수와 간격 다 맞췄는데 비계 꼭대기가 벌어진 이유?','2026-11-17'],['lbFu8NL1usg','#82','허공을 건너가는 이동 동바리, 어제 만든 다리 상판이 무너질 수 있다?','2026-11-18'],['yF-GakFKQ4U','#83','처음부터 일부러 가운데를 불룩하게 높여 짓는 이유?','2026-11-19'],['acvwR1uBOF0','#84','허공에 뜬 초대형 거푸집, 아래층 구멍 두 줄에 목숨을 거는 이유!','2026-11-20'],
  ['DVgsH-Ax_Ho','#85','초고층 승강기가 멈췄는데도 작업자들이 안전하게 내려올 수 있는 비밀!','2026-11-21'],
  ['0RTk6i85o9M','#86','바닥 위를 굴러가는 거대 거푸집, 크레인에 매달기도 전에 바닥이 울리는 이유!','2026-11-22'],
@@ -142,8 +147,12 @@ var NXT=[['sDR1dm130ds','#65','비계 밑동은 바닥에 묶여있지 않다?',
  ['qJ8-H64nmFo','#111','갱폼은 왜 같은 판을 층마다 다시 쓸 수 있을까?','2026-12-17'],
  ['oFTY-4EmUYk','#112','갱폼 해체, 철물을 먼저 풀면 안 되는 이유?','2026-12-18'],
  ['-q173XNmX88','#113','갱폼을 떼는 동안, 왜 아래 바닥을 비울까?','2026-12-19'],
- ['2JZOgQRpXWk','#114','스스로 오르는 거푸집은 무엇에 기대어 올라갈까?','2026-12-20']];
-function gpShUp(){var L=document.querySelector('.gp-shl');if(!L)return;var td=new Date(Date.now()+324e5).toISOString().slice(0,10);var c=NXT.filter(function(s){return s[3]<=td}).reverse().slice(0,6),n=c.length,ok=[];if(!n)return;function fin(){if(--n)return;var A=ok.filter(Boolean).concat(SHORTS).slice(0,4);[].forEach.call(L.querySelectorAll('.gp-shc'),function(a,j){var s=A[j];if(!s)return;a.href='https://www.youtube.com/shorts/'+s[0];a.querySelector('img').src='https://i.ytimg.com/vi/'+s[0]+'/oar2.jpg';a.querySelector('b').textContent=s[1];a.querySelector('.gp-shn').textContent=s[2];});}c.forEach(function(s,k){var i=new Image();i.onload=function(){ok[k]=i.naturalWidth>200?s:0;fin();};i.onerror=function(){ok[k]=0;fin();};i.src='https://i.ytimg.com/vi/'+s[0]+'/oar2.jpg';});}
+ ['2JZOgQRpXWk','#114','스스로 오르는 거푸집은 무엇에 기대어 올라갈까?','2026-12-20'],
+ ['g67wgkrg8pM','#115','휜 거푸집은 왜 콘크리트를 부으면 위로 들릴까?','2026-12-21'],
+ ['TLrO4Gu9Z3I','#116','동바리 머리와 멍에, 왜 못을 두 군데 이상 박을까?','2026-12-22'],
+ ['CHZz78iSQ5w','#117','보 옆판은 옆을 막는 판인데, 왜 위에서 눌릴까?','2026-12-23'],
+ ['LgZWTyV8hBU','#118','진동기를 오래 떨면 왜 거푸집 이음이 벌어질까?','2026-12-24']];
+function gpShUp(){var L=document.querySelector('.gp-shl');if(!L)return;var td=new Date(Date.now()+72e5).toISOString().slice(0,10);var c=NXT.filter(function(s){return s[3]<=td}).reverse().slice(0,6),n=c.length,ok=[];if(!n)return;function fin(){if(--n)return;var A=ok.filter(Boolean).concat(SHORTS).slice(0,4);[].forEach.call(L.querySelectorAll('.gp-shc'),function(a,j){var s=A[j];if(!s)return;a.href='https://www.youtube.com/shorts/'+s[0];a.querySelector('img').src='https://i.ytimg.com/vi/'+s[0]+'/oar2.jpg';a.querySelector('b').textContent=s[1];a.querySelector('.gp-shn').textContent=s[2];});}c.forEach(function(s,k){var i=new Image();i.onload=function(){ok[k]=i.naturalWidth>200?s:0;fin();};i.onerror=function(){ok[k]=0;fin();};i.src='https://i.ytimg.com/vi/'+s[0]+'/oar2.jpg';});}
 (function w(t){if(document.querySelector('.gp-shl'))gpShUp();else if(t<60)setTimeout(function(){w(t+1)},250);})(0);
 if(location.pathname==='/')document.title='가설파트너 | 가설 설계 프로그램 CATS · HJ구조 구조검토 · 가설재 견적 비교';
 function shortsHTML(){
