@@ -188,7 +188,8 @@ function run(){
  +'<span class="gp-eye">시스템 비계 · 동바리 · 가설재</span>'
  +'<h1 class="gp-h1">가설 설계부터<br class="gp-m"> 구조검토, 자재 견적까지<br><span class="gp-mark">가설파트너 한 곳에서</span></h1>'
  +'<p class="gp-sub">가설 현장에 필요한 프로그램과 서비스를 모았습니다. <br>필요한 것을 골라 바로 시작하세요.</p>'
- +'<div class="gp-btns"><a class="gp-btn gp-btn-d" href="#gp-svc">서비스 보기 ↓</a><a class="gp-btn gp-btn-y" href="'+KAKAO+'" target="_blank" rel="noopener">💬 카톡 문의</a></div>'
+ +'<div class="gp-btns"><a class="gp-btn gp-btn-y" href="https://gaseolpartner.github.io/calculators/structural-review-request.html?src=home">📐 구조검토 맡기기</a><a class="gp-btn gp-btn-d" href="/pages/introduction">🖥️ CATS 써 보기</a></div>'
+ +'<p class="gp-sub" style="margin-top:14px;font-size:15px">구조기술사가 직접 검토 · 평균 2~3일 &nbsp;|&nbsp; <a href="'+KAKAO+'" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-decoration:underline">💬 카톡으로 먼저 물어보기</a> &nbsp;|&nbsp; <a href="#gp-svc" style="color:inherit;text-decoration:underline">전체 서비스 보기 ↓</a></p>'
  +'</div><div id="gp-svc" class="gp-svc">'
  +card('/pages/introduction','cad','프로그램',0,'가설 설계 프로그램<br>CATS','CAD에서 시스템 비계·서포트를 자동 배치하고 수량까지 뽑아 줍니다.',['3D 확인','수량 엑셀','CAD 5종','체험판','CATS Pro 무료'],'프로그램 보기')
  +card('/pages/structureatuntroduction','str','비용 협의',0,'HJ구조<br>구조검토','비계·동바리·거푸집·인양·태양광 등 가설 구조검토를 구조 사무실에서 직접 맡아 드립니다.',['구조검토 의뢰','진행 조회','간편 구조계산'],'검토 의뢰하기')

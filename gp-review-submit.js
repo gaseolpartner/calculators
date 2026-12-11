@@ -205,3 +205,37 @@
     } catch (e) { /* 추가 버튼이 실패해도 기존 방법은 그대로 */ }
   };
 })();
+
+/* 12-11: "어떻게 알게 되셨나요?" (문의 출처 기록 — 가상 이사회 2순위)
+ * 제출 버튼 위에 고르는 칸 하나를 넣고, 고른 값을 의뢰 내용 맨 끝에 한 줄로 붙인다(메일·바로 접수 모두).
+ * 주소에 ?src=youtube|blog|home 등이 있으면 미리 골라 둔다. 고르지 않아도 제출은 그대로 된다. */
+(function () {
+  'use strict';
+  try {
+    var OPTS = [['', '선택 안 함'], ['유튜브', '유튜브 (가설파트너 쇼츠)'], ['네이버 블로그', '네이버 블로그'], ['검색', '네이버·구글 검색'], ['홈페이지', '가설파트너 홈페이지'], ['지인 소개', '지인·업체 소개'], ['기존 고객', '이전에 맡겨 본 적 있음'], ['CATS 사용', 'CATS 프로그램 사용 중'], ['기타', '기타']];
+    var MAP = { youtube: '유튜브', yt: '유튜브', blog: '네이버 블로그', naver: '검색', google: '검색', home: '홈페이지', site: '홈페이지', calc: '홈페이지', cats: 'CATS 사용' };
+    var pre = '';
+    try { var s = (new URLSearchParams(location.search).get('src') || '').toLowerCase(); pre = MAP[s] || ''; if (!pre && new URLSearchParams(location.search).get('from') === 'calc') pre = '홈페이지'; } catch (e) {}
+    var run = function () {
+      if (document.getElementById('gp-src')) return;
+      var sec = document.querySelector('.submit-section');
+      if (!sec) return;
+      var box = document.createElement('div');
+      box.className = 'section';
+      box.innerHTML = '<div class="section-title">가설파트너를 어떻게 알게 되셨나요? <span style="font-weight:400;font-size:13px;color:#777">(선택)</span></div>' +
+        '<select id="gp-src" style="width:100%;max-width:420px;padding:10px;border:1px solid #ccc;border-radius:6px;font-size:15px">' +
+        OPTS.map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === pre ? ' selected' : '') + '>' + o[1] + '</option>'; }).join('') + '</select>';
+      sec.parentNode.insertBefore(box, sec);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run); else run();
+    if (typeof window.generateEmailBody === 'function') {
+      var g = window.generateEmailBody;
+      window.generateEmailBody = function () {
+        var t = g.apply(this, arguments);
+        var el = document.getElementById('gp-src');
+        var v = el && el.value;
+        return v ? t + '\n\n알게 된 경로: ' + v : t;
+      };
+    }
+  } catch (e) { /* 실패해도 의뢰서는 그대로 */ }
+})();
