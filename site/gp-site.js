@@ -560,3 +560,7 @@ if(P==='/pages/support2'){
   function fix(){var f=document.getElementById('skinFooterSection');if(!f)return false;f.style.overflowX='hidden';f.style.overflowX='clip';return true;}
   if(!fix()){var n=0,iv=setInterval(function(){if(fix()||++n>50)clearInterval(iv);},200);}
 })();
+
+/* 12-15: 클릭엔 SNS·푸터 카카오 링크가 http:// 로 저장돼 있어 보안 경고가 남음 → https 로 바꿔 줌 */
+(function(){function fx(){[].forEach.call(document.querySelectorAll('a[href^="http://pf.kakao.com"]'),function(a){a.href=a.href.replace(/^http:/,'https:');});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fx);else fx();window.addEventListener('load',function(){fx();setTimeout(fx,2000);});})();
