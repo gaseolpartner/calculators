@@ -76,7 +76,7 @@ if(P==='/pages/structureatuntroduction'){
     sec.parentNode.insertBefore(s,sec.nextSibling);
     if(location.hash==='#gpck')setTimeout(function(){s.scrollIntoView({block:'start'})},300);
     var REQ='https://gaseolpartner.github.io/calculators/structural-review-request.html',KK='https://pf.kakao.com/_xovuVG/chat';
-    var btns='<div class="bt"><a class="b b1" href="'+REQ+'" target="_blank" rel="noopener">구조검토 의뢰하기 →</a><a class="b b2" href="'+KK+'" target="_blank" rel="noopener">💬 카톡으로 상담</a></div>';
+    var btns='<div class="bt"><a class="b b1" href="'+REQ+'" target="_blank" rel="noopener">구조검토 의뢰하기 →</a><a class="b b2" href="'+KK+'" target="_blank" rel="noopener">카톡으로 상담</a></div>';
     var $=function(id){return document.getElementById(id)};
     function run(){
       var v=$('gpck-t').value,x=T.filter(function(i){return i.v===v})[0],r=$('gpck-r'),o=$('gpck-o').checked;
@@ -239,7 +239,7 @@ if(P===''){
     if(document.getElementById('gpst'))return;
     var d=document.createElement('p');d.id='gpst';
     d.style.cssText='text-align:center;margin:18px 0 0;font-family:Pretendard,"Malgun Gothic",sans-serif';
-    d.innerHTML='<a href="https://gaseolpartner.github.io/gaseol-simulator/story/" target="_blank" rel="noopener" style="display:inline-block;border:1px solid #1B1B1B;color:#1B1B1B;font-weight:800;font-size:15px;padding:11px 18px;border-radius:10px;text-decoration:none">📖 글로 읽기 · 지난 이야기 모두 보기 →</a>';
+    d.innerHTML='<a href="https://gaseolpartner.github.io/gaseol-simulator/story/" target="_blank" rel="noopener" style="display:inline-block;border:1px solid #1B1B1B;color:#1B1B1B;font-weight:800;font-size:15px;padding:11px 18px;border-radius:10px;text-decoration:none">글로 읽기 · 지난 이야기 모두 보기 →</a>';
     shl.parentNode.insertBefore(d,shl.nextSibling);
   });
 }
@@ -448,7 +448,7 @@ if(P===''){
       p.style.cssText='margin:12px 0 0;font-size:14px;line-height:1.7;color:'+(dark?'#bdbdbd':'#666')+';font-family:Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all';
       var lc=dark?'#F2B705':'#8a6500';
       p.innerHTML='↗ CATS 다운로드 페이지(autocats.co.kr)가 <b style="color:'+(dark?'#fff':'#1b1b1b')+'">새 창</b>으로 열려요. 쓰는 CAD만 고르면 됩니다.<br>'+
-        '<a href="'+FR+'" target="_blank" rel="noopener" style="color:'+lc+';font-weight:800;text-decoration:none;border-bottom:1.5px solid '+lc+'">💬 카톡 채널 추가</a> 해 두면 설치·사용 질문에 바로 답해 드려요.';
+        '<a href="'+FR+'" target="_blank" rel="noopener" style="color:'+lc+';font-weight:800;text-decoration:none;border-bottom:1.5px solid '+lc+'">카톡 채널 추가</a> 해 두면 설치·사용 질문에 바로 답해 드려요.';
       row.parentNode.insertBefore(p,row.nextSibling);
       var a=p.querySelector('a');if(a)a.addEventListener('click',function(){try{window.gtag('event','kakao_friend_click',{where:'trial_note'})}catch(e){}});
       as[i].addEventListener('click',function(){try{window.gtag('event','trial_download_click',{page:location.pathname})}catch(e){}});
@@ -496,7 +496,7 @@ if(P===''){
      +'<h3>체험판 설치, 막히면 바로 도와드려요</h3>'
      +'<p>새 창에서 쓰는 CAD에 맞는 파일을 받아 설치하면 됩니다. 설치나 코드 입력이 안 되면 <b>카톡으로 화면 사진만</b> 보내 주세요.</p>'
      +'<ul class="s"><li><b>① 설치</b>CAD별 파일 받기</li><li><b>② 20일 무료</b>그 뒤엔 하루 5회</li><li><b>③ 연습 #1</b>10분 따라 하기</li></ul>'
-     +'<a class="k" href="'+KC+'" target="_blank" rel="noopener">💬 카톡으로 설치 도움 받기</a>'
+     +'<a class="k" href="'+KC+'" target="_blank" rel="noopener">카톡으로 설치 도움 받기</a>'
      +'<a class="v" href="https://youtube.com/shorts/WAHK4hAjn0E" target="_blank" rel="noopener">▶ 설치 영상 보기 (57초)</a>'
      +'<a class="v" style="background:#F2B705;color:#1b1b1b!important" href="https://www.youtube.com/watch?v=ncQcwocUdTE" target="_blank" rel="noopener">▶ 설치 후 연습 #1 따라 하기</a>'
      +'<button type="button" class="c">닫기</button></div>';
@@ -536,8 +536,8 @@ if(P==='/pages/support2'){
     if(document.getElementById('gpnw'))return;
     var box=t.closest('.module_container')||t.closest('div')||t;
     var d=document.createElement('div');d.id='gpnw';
-    d.innerHTML='<b class="t">📌 최신 소식</b>'+NEWS.slice(0,3).map(function(n){return '<a href="'+n[2]+'" target="_blank" rel="noopener"><time>'+n[0].slice(5).replace('-','/')+'</time><span>'+n[1]+'</span></a>'}).join('')+
-      '<a class="all" href="https://www.autocats.co.kr/seouldream#download" target="_blank" rel="noopener">📋 버전별 업데이트 내역·패치노트 전체 보기 →</a>';
+    d.innerHTML='<b class="t">최신 소식</b>'+NEWS.slice(0,3).map(function(n){return '<a href="'+n[2]+'" target="_blank" rel="noopener"><time>'+n[0].slice(5).replace('-','/')+'</time><span>'+n[1]+'</span></a>'}).join('')+
+      '<a class="all" href="https://www.autocats.co.kr/seouldream#download" target="_blank" rel="noopener">버전별 업데이트 내역·패치노트 전체 보기 →</a>';
     d.appendChild(st('gpnw-css'));
     box.parentNode.insertBefore(d,box);
   });
