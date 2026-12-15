@@ -113,7 +113,7 @@ var SIMS=[['Ra-hVrZeflw','#01','태풍이 오면 비계는 몇 m/s에서 넘어�
  ['pCHobQEOyNA','#59','받침 없는 사다리 발, 2.9m 높이에서 미끄러짐','2026-12-17'],
  ['jb2XgqY9Ef0','#60','버팀목 없는 거푸집, 초속 3.6m 바람에 넘어진다','2026-12-18'],
  ['doAbt0ZvUwc','#61','30도 경사로는 마른 날에도 미끄러진다','2026-12-19'],
- ['X6YsvTQMMIY','#62','사람용 개구부 덮개, 대차 800kg에 부러진다','2026-12-20']];
+ ['X6YsvTQMMIY','#62','사람용 개구부 덮개, 대차 800kg에 부러진다','2026-12-20'],['F2Awa4nuG7c','#63','30m에서 던진 각재, 방지망 밖 7.4m로','2026-12-21'],['vIzvPsMM6k8','#64','발판 20cm 지켰는데 5m 추락한 이유','2026-12-22'],['3eacPkkVGwo','#65','가스통 4개를 줄 하나로 매달면 생기는 일','2026-12-23'],['fvnYre-ffcM','#66','1.8m 말비계 위 말통, 2.25m에서 추락','2026-12-24'],['u0rEprQIf24','#67','타워크레인은 처음부터 그 높이로 세우지 않습니다','2026-12-25'],['kin4P7SpmmU','#68','공사장 울타리 높이는 아무렇게나 정하지 않습니다','2026-12-26'],['Ue-jikzK_As','#69','땅을 판 벽은 똑바로 세우지 않습니다','2026-12-27']];
 // (12-07) 예약 공개가 오전 6시(안전)·7시(이야기)라 한국시간 7시부터 그날 편을 보여 줌 (+72e5 = 한국시간-7시간)
 // 가설안전이야기: 공개일(넷째 값)이 지난 것 중 최신 8편만 보여 줌 (11-09). 새 편은 이 목록 끝에 [ID,'#번호','제목','공개일'] 한 줄
 SIMS=(function(){var td=new Date(Date.now()+72e5).toISOString().slice(0,10);return SIMS.filter(function(s){return s[3]<=td;}).slice(-8).reverse();})();
@@ -151,7 +151,7 @@ var NXT=[['sDR1dm130ds','#65','비계 밑동은 바닥에 묶여있지 않다?',
  ['g67wgkrg8pM','#115','휜 거푸집은 왜 콘크리트를 부으면 위로 들릴까?','2026-12-21'],
  ['TLrO4Gu9Z3I','#116','동바리 머리와 멍에, 왜 못을 두 군데 이상 박을까?','2026-12-22'],
  ['CHZz78iSQ5w','#117','보 옆판은 옆을 막는 판인데, 왜 위에서 눌릴까?','2026-12-23'],
- ['LgZWTyV8hBU','#118','진동기를 오래 떨면 왜 거푸집 이음이 벌어질까?','2026-12-24']];
+ ['LgZWTyV8hBU','#118','진동기를 오래 떨면 왜 거푸집 이음이 벌어질까?','2026-12-24'],['VDacVr8u1yQ','#119','꽂혀 있는 핀이 왜 부재를 붙잡지 못할까?','2026-12-25'],['6WpH8minOto','#120','바닥에 깐 판이 왜 옆으로 밀릴까?','2026-12-26'],['toaexV7Wn14','#121','두 기둥을 이으면 왜 한 기둥이 되지 않을까?','2026-12-27'],['FZGaYIQQDtw','#122','조립을 끝낸 뒤에 왜 발 하나가 바닥에 닿지 않을까?','2026-12-28'],['HSPPbZk9kic','#123','꼭대기에 판 하나 없을 뿐인데, 멍에가 기울고 빠지는 이유!','2026-12-29']];
 function gpShUp(){var L=document.querySelector('.gp-shl');if(!L)return;var td=new Date(Date.now()+72e5).toISOString().slice(0,10);var c=NXT.filter(function(s){return s[3]<=td}).reverse().slice(0,6),n=c.length,ok=[];if(!n)return;function fin(){if(--n)return;var A=ok.filter(Boolean).concat(SHORTS).slice(0,4);[].forEach.call(L.querySelectorAll('.gp-shc'),function(a,j){var s=A[j];if(!s)return;a.href='https://www.youtube.com/shorts/'+s[0];a.querySelector('img').src='https://i.ytimg.com/vi/'+s[0]+'/oar2.jpg';a.querySelector('b').textContent=s[1];a.querySelector('.gp-shn').textContent=s[2];});}c.forEach(function(s,k){var i=new Image();i.onload=function(){ok[k]=i.naturalWidth>200?s:0;fin();};i.onerror=function(){ok[k]=0;fin();};i.src='https://i.ytimg.com/vi/'+s[0]+'/oar2.jpg';});}
 (function w(t){if(document.querySelector('.gp-shl'))gpShUp();else if(t<60)setTimeout(function(){w(t+1)},250);})(0);
 if(location.pathname==='/')document.title='가설파트너 | 가설 설계 프로그램 CATS · HJ구조 구조검토 · 가설재 견적 비교';
