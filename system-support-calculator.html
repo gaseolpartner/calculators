@@ -1204,15 +1204,18 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                 
                 <!-- 버튼 그룹 -->
                 <div class="button-group">
-                    <button class="button button-primary no-print" onclick="window.print()">
-                        🖨️ 인쇄하기
-                    </button>
                     <button class="button button-primary no-print" onclick="generateQuotation()">
                         📄 견적서 생성
                     </button>
                     <button class="button button-success no-print" onclick="exportToExcel()">
                         📊 엑셀 내보내기
                     </button>
+                    <button class="button button-primary no-print" onclick="window.print()">
+                        🖨️ 인쇄하기
+                    </button>
+                </div>
+                <details class="no-print" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;color:#555;padding:6px 0">저장·불러오기·초기화</summary>
+                <div class="button-group">
                     <button class="button button-success no-print" onclick="saveCurrentCalculation()">
                         💾 현재 결과 저장
                     </button>
@@ -1220,6 +1223,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                         🔄 초기화
                     </button>
                 </div>
+                </details>
                 
                 <!-- 다중 구간 견적 섹션 -->
                 <div class="multi-section-container no-print" style="margin-top: 30px; background: linear-gradient(135deg, #1B1B1B 0%, #1B1B1B 100%); border-radius: 15px; padding: 25px; color: white;">
