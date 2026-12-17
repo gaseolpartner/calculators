@@ -128,6 +128,7 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
   .rp-src{font-size:8.5pt;color:#555;margin-top:10px;line-height:1.6}
 }
 </style>
+<style>.gp-why{margin:0 0 14px;padding:10px 12px;border-left:3px solid #f5c400;background:#fffbe6;font-size:15px;color:#1b1b1b;line-height:1.6}.gp-more{margin-top:18px;border:1px solid #e3e3e3;border-radius:8px;padding:0 12px}.gp-more>summary{cursor:pointer;padding:12px 0;font-size:15px;font-weight:700;color:#1b1b1b;list-style:none}.gp-more>summary::-webkit-details-marker{display:none}.gp-more>summary:before{content:"+ ";}.gp-more[open]>summary:before{content:"− ";}.gp-more>summary small{font-weight:400;color:#555;margin-left:6px}</style>
 </head>
 <body>
 <div class="gp-topbar"><div class="gp-topbar-inner"><a href="https://gaseolpartner.com"><span class="dot"></span>가설파트너 홈페이지 ↗</a><nav><a href="https://gaseolpartner.com/pages/introduction">가설 설계 프로그램</a><a href="https://gaseolpartner.com/pages/precio">가설재 견적 비교</a><a href="https://gaseolpartner.com/pages/structureatuntroduction">구조검토</a><a href="https://gaseolpartner.com/pages/calculators">무료 도구</a><a href="https://gaseolpartner.com/pages/support">고객지원</a></nav></div></div>
@@ -142,17 +143,29 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
 </section>
 
 <main class="nc-wrap">
-  <section class="nc-card" aria-labelledby="h1">
-    <h2 class="nc-h" id="h1"><i>1</i>어떤 망을 치나요?</h2>
-    <div class="nc-types" role="group" aria-label="망 종류" id="types"></div>
-    <h3 class="nc-sub" id="gradeH">등급</h3>
-    <div class="nc-chips" role="group" aria-labelledby="gradeH" id="grades"></div>
-    <h3 class="nc-sub" id="colorH">색상</h3>
-    <div class="nc-chips" role="group" aria-labelledby="colorH" id="colors"></div>
+  <section class="nc-card" aria-labelledby="h3">
+    <h2 class="nc-h" id="h3"><i>1</i>설치 구간 (둘레와 높이)</h2>
+    <p class="gp-why"><b>왜 뽑나요?</b> 수직 보호망은 비계 바깥면을 덮어 자재·공구가 밖으로 떨어지는 것과 작업자 추락을 막는 망이에요. 발판 1단마다 한 줄씩 치고, 롤 단위로 사기 때문에 몇 롤이 필요한지 미리 뽑아요. <b>둘레와 발판 단수(또는 높이)만 넣으면 끝</b>이에요.</p>
+    <div class="nc-mode" role="group" aria-label="높이 입력 방식" id="mode">
+      <button type="button" data-m="stage">발판 단수로 입력</button>
+      <button type="button" data-m="height">높이(m)로 입력</button>
+    </div>
+    <p class="nc-hint" id="modeHint"></p>
+    <div id="secs"></div>
+    <div class="nc-row"><button type="button" class="nc-btn" id="addSec">＋ 구간 추가</button></div>
+
+    <details class="gp-more"><summary>계산 옵션 바꾸기<small>보통은 그대로 두세요 (할증 5% · 롤 끝 여유 3m)</small></summary>
+    <div class="nc-opts">
+      <div><label class="nc-lab" for="surch">길이 할증</label><div class="nc-unit"><input class="nc-in" id="surch" type="number" inputmode="decimal" step="1" min="0" max="50"><em>%</em></div></div>
+      <div><label class="nc-lab" for="margin">롤 끝 최소 여유</label><div class="nc-unit"><input class="nc-in" id="margin" type="number" inputmode="decimal" step="0.5" min="0" max="30"><em>m</em></div></div>
+      <div><span class="nc-lab">맨 아래</span><label class="nc-check"><input type="checkbox" id="exBot">1단(1줄) 제외</label></div>
+    </div>
+    <p class="nc-hint">· <b>할증</b>: 겹침·모서리·묶음 손실만큼 길이를 늘려 계산해요.<br>· <b>롤 끝 최소 여유</b>: 계산상 롤이 딱 맞아떨어지면 실제로는 모자라요. 마지막 롤에 남는 길이가 이 값보다 짧으면 1롤을 더 잡아요.<br>· <b>맨 아래 1단 제외</b>: 맨 아래 단에는 망을 치지 않는 경우에 켜요.</p>
+    </details>
   </section>
 
   <section class="nc-card" aria-labelledby="h2">
-    <h2 class="nc-h" id="h2"><i>2</i>롤 규격</h2>
+    <h2 class="nc-h" id="h2"><i>2</i>롤 규격 <small style="font-size:13px;color:#555;font-weight:400">사는 롤 크기, 모르면 기본값 그대로</small></h2>
     <h3 class="nc-sub" id="hH">망 높이 (= 발판 1단에 치는 폭)</h3>
     <div class="nc-chips" role="group" aria-labelledby="hH" id="heights"></div>
     <div class="nc-addin" id="addHBox"><div class="nc-unit" style="width:140px"><input class="nc-in" id="addH" type="number" inputmode="decimal" step="0.01" min="0.5" max="5" placeholder="예: 1.87" aria-label="망 높이 직접 입력"><em>m</em></div><button type="button" class="nc-btn" id="addHOk">추가</button></div>
@@ -162,23 +175,13 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
     <div class="nc-roll" id="rollInfo"></div>
   </section>
 
-  <section class="nc-card" aria-labelledby="h3">
-    <h2 class="nc-h" id="h3"><i>3</i>설치 구간</h2>
-    <div class="nc-mode" role="group" aria-label="높이 입력 방식" id="mode">
-      <button type="button" data-m="stage">발판 단수로 입력</button>
-      <button type="button" data-m="height">높이(m)로 입력</button>
-    </div>
-    <p class="nc-hint" id="modeHint"></p>
-    <div id="secs"></div>
-    <div class="nc-row"><button type="button" class="nc-btn" id="addSec">＋ 구간 추가</button></div>
-
-    <h3 class="nc-sub" style="margin-top:20px">계산 옵션</h3>
-    <div class="nc-opts">
-      <div><label class="nc-lab" for="surch">길이 할증</label><div class="nc-unit"><input class="nc-in" id="surch" type="number" inputmode="decimal" step="1" min="0" max="50"><em>%</em></div></div>
-      <div><label class="nc-lab" for="margin">롤 끝 최소 여유</label><div class="nc-unit"><input class="nc-in" id="margin" type="number" inputmode="decimal" step="0.5" min="0" max="30"><em>m</em></div></div>
-      <div><span class="nc-lab">맨 아래</span><label class="nc-check"><input type="checkbox" id="exBot">1단(1줄) 제외</label></div>
-    </div>
-    <p class="nc-hint">· <b>할증</b>: 겹침·모서리·묶음 손실만큼 길이를 늘려 계산해요.<br>· <b>롤 끝 최소 여유</b>: 계산상 롤이 딱 맞아떨어지면 실제로는 모자라요. 마지막 롤에 남는 길이가 이 값보다 짧으면 1롤을 더 잡아요.<br>· <b>맨 아래 1단 제외</b>: 맨 아래 단에는 망을 치지 않는 경우에 켜요.</p>
+  <section class="nc-card" aria-labelledby="h1">
+    <h2 class="nc-h" id="h1"><i>3</i>어떤 망을 치나요? <small style="font-size:13px;color:#555;font-weight:400">롤 수와는 상관없고 견적·발주용이에요</small></h2>
+    <div class="nc-types" role="group" aria-label="망 종류" id="types"></div>
+    <h3 class="nc-sub" id="gradeH">등급</h3>
+    <div class="nc-chips" role="group" aria-labelledby="gradeH" id="grades"></div>
+    <h3 class="nc-sub" id="colorH">색상</h3>
+    <div class="nc-chips" role="group" aria-labelledby="colorH" id="colors"></div>
   </section>
 
   <section class="nc-card" aria-labelledby="h4" id="result">

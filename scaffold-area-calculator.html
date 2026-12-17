@@ -139,6 +139,7 @@ a.ar-go{background:#F2B705}
 @media(max-width:560px){.ar-opts{grid-template-columns:1fr 1fr}.ar-grid{grid-template-columns:1fr 1fr}.ar-grid>div:last-child{grid-column:1 / -1}.ar-next{grid-template-columns:1fr}}
 @media print{.rp-tbl th{font-size:9pt}}
 </style>
+<style>.gp-why{margin:0 0 14px;padding:10px 12px;border-left:3px solid #f5c400;background:#fffbe6;font-size:15px;color:#1b1b1b;line-height:1.6}.gp-more{margin-top:18px;border:1px solid #e3e3e3;border-radius:8px;padding:0 12px}.gp-more>summary{cursor:pointer;padding:12px 0;font-size:15px;font-weight:700;color:#1b1b1b;list-style:none}.gp-more>summary::-webkit-details-marker{display:none}.gp-more>summary:before{content:"+ ";}.gp-more[open]>summary:before{content:"− ";}.gp-more>summary small{font-weight:400;color:#555;margin-left:6px}</style>
 </head>
 <body>
 <div class="gp-topbar"><div class="gp-topbar-inner"><a href="https://gaseolpartner.com"><span class="dot"></span>가설파트너 홈페이지 ↗</a><nav><a href="https://gaseolpartner.com/pages/introduction">가설 설계 프로그램</a><a href="https://gaseolpartner.com/pages/precio">가설재 견적 비교</a><a href="https://gaseolpartner.com/pages/structureatuntroduction">구조검토</a><a href="https://gaseolpartner.com/pages/calculators">무료 도구</a><a href="https://gaseolpartner.com/pages/support">고객지원</a></nav></div></div>
@@ -155,11 +156,12 @@ a.ar-go{background:#F2B705}
 <main class="nc-wrap">
   <section class="nc-card" aria-labelledby="h1">
     <h2 class="nc-h" id="h1"><i>1</i>건물 크기와 비계 높이</h2>
+    <p class="gp-why"><b>왜 뽑나요?</b> 외부 비계 면적(㎡)은 비계 임대·설치 견적의 기준이에요. 낙하물 방지망은 비계 높이 10m 이내마다 설치해야 해서(산업안전보건기준에 관한 규칙 제14조) 같이 계산해요. <b>가로·세로·높이 세 칸만 넣으면 끝</b>이고, 아래 계산 기준은 보통 그대로 두면 돼요.</p>
     <p class="nc-hint" style="margin-top:0">층마다 평면 크기가 다르면 기준층·중간층·옥탑처럼 구간을 나눠 넣으세요. 가로·세로는 <b>건물 외곽 치수</b>예요.<br><b>비계 높이</b>는 건물 높이가 아니라 <b>비계 맨 위까지</b>예요. 옥상 난간 위로 올라오는 만큼 건물보다 높게 넣으세요.</p>
     <div id="secs"></div>
     <div class="nc-row"><button type="button" class="nc-btn" id="addSec">＋ 구간 추가</button></div>
 
-    <h3 class="nc-sub" style="margin-top:20px">계산 기준</h3>
+    <details class="gp-more"><summary>계산 기준 바꾸기<small>보통은 그대로 두세요 (비계 이격 1.8m · 방지망 9m마다)</small></summary>    
     <div class="nc-opts ar-opts">
       <div><label class="nc-lab" for="off">비계 이격 (양쪽 합)</label><div class="nc-unit"><input class="nc-in" id="off" type="number" inputmode="decimal" step="0.1" min="0" max="10"><em>m</em></div></div>
       <div><label class="nc-lab" for="noff">방지망 이격 (양쪽 합)</label><div class="nc-unit"><input class="nc-in" id="noff" type="number" inputmode="decimal" step="0.1" min="0" max="20"><em>m</em></div></div>
@@ -173,6 +175,7 @@ a.ar-go{background:#F2B705}
     </div>
     <p class="nc-hint" id="rndHint"></p>
     <p class="nc-hint">· <b>비계 이격</b>: 건물 가로·세로에 각각 더해요. 기본 1.8m = 양쪽 0.9m씩.<br>· <b>낙하물 방지망</b>: 건물 가로·세로에 방지망 이격을 더한 둘레 × 폭 × 단수로 계산하고, 단수는 비계 높이 ÷ 설치 간격이에요. 소수가 남으면 위에서 버림·올림을 골라요. 예) 높이 30m, 간격 9m → 3.33 → 버림 3단 / 올림 4단.<br>· <b>설치 간격</b>: 기본 9m예요. 법 기준(산업안전보건기준에 관한 규칙 제14조)은 높이 10m 이내마다예요.<br>· 기본값은 현장에서 쓰던 비계 산출서 엑셀과 같아요. <button type="button" class="nc-link" id="defBtn">기본값으로 되돌리기</button></p>
+    </details>
   </section>
 
   <section class="nc-card" aria-labelledby="h2" id="result">
