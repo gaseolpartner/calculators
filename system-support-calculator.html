@@ -969,6 +969,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
         <!-- 입력 섹션 -->
         <div class="input-section">
             <h2 class="section-title">🏗️ 시스템 동바리 설치 정보 입력</h2>
+            <p style="margin:0 0 16px;padding:10px 12px;border-left:3px solid #F2B705;background:#FFFBE6;font-size:15px;color:#1B1B1B;line-height:1.6"><b>이렇게 쓰세요</b> ① 구조 종류를 고르고 ② 공루베·층고·슬라브 두께를 넣은 뒤 ③ 물량 계산하기를 누르면 가수량이 나와요. 칸에 미리 들어 있는 숫자는 <b>예시</b>예요.</p>
             
             <!-- 구조 타입 선택 -->
             <div class="structure-types">
@@ -1009,7 +1010,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
             <!-- 기본 입력 정보 -->
             <div class="input-grid">
                 <div class="input-group">
-                    <label class="input-label" for="volume">공루베 (㎥)</label>
+                    <label class="input-label" for="volume">공루베 (㎥) <small style="font-weight:400;color:#555">= 동바리 설치 바닥면적 × 층고</small></label>
                     <input type="number" class="input-field" id="volume" value="100" step="0.1" min="0">
                 </div>
                 <div class="input-group">
@@ -1092,7 +1093,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                             <button class="toggle-price-btn" onclick="togglePriceSection()">단가 입력</button>
                             <button class="price-action-btn" onclick="savePriceData()">단가 저장</button>
                             <button class="price-action-btn" onclick="loadPriceData()">단가 불러오기</button>
-                            <button class="price-action-btn" onclick="exportPriceToExcel()" style="background: #28a745;">📥 엑셀 내보내기</button>
+                            <button class="price-action-btn" onclick="exportPriceToExcel()" style="background: #28a745;">📥 단가표 엑셀로 저장</button>
                             <button class="price-action-btn" onclick="document.getElementById('priceFileInput').click()" style="background: #17a2b8;">📤 엑셀 불러오기</button>
                             <input type="file" id="priceFileInput" accept=".csv" style="display:none;" onchange="importPriceFromExcel(event)">
                         </div>

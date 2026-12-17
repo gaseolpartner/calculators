@@ -292,7 +292,9 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
         
         <!-- 수신/발신 정보 -->
         <div class="section">
-            <div class="section-title">수신/발신 정보</div>
+            <div class="section-title">의뢰하시는 분</div>
+            <p style="margin:0 0 12px;color:#555;font-size:15px">받는 곳: HJ구조기술사사무소 (hj_str@naver.com) · 따로 적을 필요 없어요.</p>
+            <div style="display:none">
             <div class="inline-group">
                 <div class="form-group">
                     <label>수신처:</label>
@@ -309,27 +311,28 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                     <input type="tel" name="tel" value="010-7970-2108" readonly style="background-color: #f0f0f0;">
                 </div>
             </div>
+            </div>
             <div class="inline-group">
                 <div class="form-group">
-                    <label>발신처:</label>
+                    <label>회사명:</label>
                     <input type="text" name="sender" placeholder="의뢰 회사명" required>
                 </div>
                 <div class="form-group">
-                    <label>영업담당:</label>
+                    <label>담당자 이름:</label>
                     <input type="text" name="sales" placeholder="담당자명" required>
                 </div>
             </div>
             <div class="inline-group">
                 <div class="form-group">
-                    <label>H.P:</label>
+                    <label>휴대폰:</label>
                     <input type="tel" name="mobile" placeholder="010-0000-0000" required>
                 </div>
                 <div class="form-group">
-                    <label>접수날짜:</label>
+                    <label>작성일:</label>
                     <input type="date" name="receiveDate" required>
                 </div>
                 <div class="form-group">
-                    <label>희망날짜:</label>
+                    <label>회신 희망일:</label>
                     <input type="date" name="hopeDate" required>
                 </div>
             </div>
@@ -339,7 +342,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
         <div class="section">
             <div class="section-title">프로젝트 정보</div>
             <div class="form-group">
-                <label>업체명:</label>
+                <label>건설사(원청):</label>
                 <input type="text" name="company" placeholder="예: XX건설" required>
             </div>
             <div class="form-group">

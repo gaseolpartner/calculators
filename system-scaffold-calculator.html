@@ -1022,6 +1022,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
         <!-- 입력 섹션 -->
         <div class="input-section">
             <h2 class="section-title">🏗️ 시스템 비계 설치 정보 입력</h2>
+            <p style="margin:0 0 16px;padding:10px 12px;border-left:3px solid #F2B705;background:#FFFBE6;font-size:15px;color:#1B1B1B;line-height:1.6"><b>이렇게 쓰세요</b> ① 현장과 가장 비슷한 비계 종류를 고르고(잘 모르면 아파트는 '골조용 · 아파트') ② 외부 비계 면적(㎡)을 넣은 뒤 ③ 물량 계산하기를 누르면 가수량이 나와요. 면적을 모르면 <a href="scaffold-area-calculator.html" style="color:#1B1B1B;font-weight:800">외부 비계 면적 계산기</a>에서 먼저 구하세요.</p>
             
             <!-- 구조 타입 선택 -->
             <div class="structure-types">
@@ -1083,7 +1084,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                     <div class="slider-value"><span id="safetyRateDisplay">5</span>%</div>
                 </div>
                 <p style="margin-top: 10px; color: #666; font-size: 14px;">
-                    * 현장 여건에 따라 0~15% 범위에서 조정 가능합니다.
+                    * 자재 손실·여유분이에요. 보통 5% 그대로 두면 돼요. (현장 여건에 따라 0~15%)
                 </p>
                 
                 <label class="input-label" style="margin-top: 20px;">전용률 설정 (%)</label>
@@ -1092,7 +1093,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                     <div class="slider-value"><span id="reuseRateDisplay">0</span>%</div>
                 </div>
                 <p style="margin-top: 10px; color: #666; font-size: 14px;">
-                    * 재사용 비율을 설정합니다. 전용률 10% = 최종수량의 90%만 표시
+                    * 다른 구간에서 떼어 다시 쓰는 자재 비율이에요. 처음이면 0% 그대로 두세요. (예: 10%면 최종 수량의 90%만 표시)
                 </p>
             </div>
             
@@ -1150,7 +1151,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                             <button class="toggle-price-btn" onclick="togglePriceSection()">단가 입력</button>
                             <button class="price-action-btn" onclick="savePriceData()">단가 저장</button>
                             <button class="price-action-btn" onclick="loadPriceData()">단가 불러오기</button>
-                            <button class="price-action-btn" onclick="exportPriceToExcel()" style="background: #28a745;">📥 엑셀 내보내기</button>
+                            <button class="price-action-btn" onclick="exportPriceToExcel()" style="background: #28a745;">📥 단가표 엑셀로 저장</button>
                             <button class="price-action-btn" onclick="document.getElementById('priceFileInput').click()" style="background: #17a2b8;">📤 엑셀 불러오기</button>
                             <input type="file" id="priceFileInput" accept=".csv" style="display:none;" onchange="importPriceFromExcel(event)">
                         </div>

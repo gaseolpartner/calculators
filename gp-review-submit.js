@@ -110,7 +110,7 @@
 
   function send(fd, btn) {
     var phone = (fd && fd.발신정보 && fd.발신정보.연락처) || '';
-    if (!String(phone).trim()) { alert('H.P(연락처)를 입력해 주세요. 접수 후 이 번호로 연락드립니다.'); return; }
+    if (!String(phone).trim()) { alert('휴대폰 번호를 입력해 주세요. 접수 후 이 번호로 연락드립니다.'); return; }
     track('구조검토바로접수');
     btn.disabled = true; var old = btn.innerHTML;
     btn.innerHTML = '<div style="font-size:30px;margin-bottom:10px">⏳</div>보내는 중…';
