@@ -1021,7 +1021,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
     <div class="main-container">
         <!-- 입력 섹션 -->
         <div class="input-section">
-            <h2 class="section-title">🏗️ 시스템 비계 설치 정보 입력</h2>
+            <h2 class="section-title">시스템 비계 설치 정보 입력</h2>
             <p style="margin:0 0 16px;padding:10px 12px;border-left:3px solid #F2B705;background:#FFFBE6;font-size:15px;color:#1B1B1B;line-height:1.6"><b>이렇게 쓰세요</b> ① 현장과 가장 비슷한 비계 종류를 고르고(잘 모르면 아파트는 '골조용 · 아파트') ② 외부 비계 면적(㎡)을 넣은 뒤 ③ 물량 계산하기를 누르면 가수량이 나와요. 면적을 모르면 <a href="scaffold-area-calculator.html" style="color:#1B1B1B;font-weight:800">외부 비계 면적 계산기</a>에서 먼저 구하세요.</p>
             
             <!-- 구조 타입 선택 -->
@@ -1107,7 +1107,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
         <div class="result-section" id="resultSection">
             <div class="result-card">
                 <div class="result-header">
-                    <h2 class="result-title">📊 시스템 비계 물량 산출 결과</h2>
+                    <h2 class="result-title">시스템 비계 물량 산출 결과</h2>
                     <p id="resultInfo" style="margin-top: 10px;"></p>
                 </div>
                 
@@ -1146,13 +1146,13 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                 <!-- 단가 입력 섹션 -->
                 <div class="price-section">
                     <div class="price-header">
-                        <h3>💰 자재 단가 입력</h3>
+                        <h3>자재 단가 입력</h3>
                         <div class="price-header-buttons">
                             <button class="toggle-price-btn" onclick="togglePriceSection()">단가 입력</button>
                             <button class="price-action-btn" onclick="savePriceData()">단가 저장</button>
                             <button class="price-action-btn" onclick="loadPriceData()">단가 불러오기</button>
-                            <button class="price-action-btn" onclick="exportPriceToExcel()" style="background: #28a745;">📥 단가표 엑셀로 저장</button>
-                            <button class="price-action-btn" onclick="document.getElementById('priceFileInput').click()" style="background: #17a2b8;">📤 엑셀 불러오기</button>
+                            <button class="price-action-btn" onclick="exportPriceToExcel()" style="background: #28a745;">단가표 엑셀로 저장</button>
+                            <button class="price-action-btn" onclick="document.getElementById('priceFileInput').click()" style="background: #17a2b8;">엑셀 불러오기</button>
                             <input type="file" id="priceFileInput" accept=".csv" style="display:none;" onchange="importPriceFromExcel(event)">
                         </div>
                     </div>
@@ -1173,7 +1173,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                 </div>
                 
                 <!-- 상세 수량 테이블 -->
-                <h3 style="margin-top: 40px; margin-bottom: 20px; color: #1B1B1B; font-size: 20px;">📋 상세 자재 수량</h3>
+                <h3 style="margin-top: 40px; margin-bottom: 20px; color: #1B1B1B; font-size: 20px;">상세 자재 수량</h3>
                 <table class="detail-table">
                     <thead>
                         <tr>
@@ -1242,25 +1242,25 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                 <!-- 버튼 그룹 -->
                 <div class="button-group">
                     <button class="button button-primary no-print" onclick="generateQuotation()">
-                        📄 견적서 생성
+                        견적서 생성
                     </button>
                     <button class="button button-success no-print" onclick="exportToExcel()">
-                        📊 엑셀 내보내기
+                        엑셀 내보내기
                     </button>
                     <button class="button button-primary no-print" onclick="window.print()">
-                        🖨️ 인쇄하기
+                        인쇄하기
                     </button>
                 </div>
                 <details class="no-print" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;color:#555;padding:6px 0">저장·불러오기·초기화</summary>
                 <div class="button-group">
                     <button class="button button-success no-print" onclick="saveCurrentProject()">
-                        💾 프로젝트 저장
+                        프로젝트 저장
                     </button>
                     <button class="button button-secondary no-print" onclick="showProjectList()">
-                        📁 저장된 프로젝트
+                        저장된 프로젝트
                     </button>
                     <button class="button button-secondary no-print" onclick="resetCalculator()">
-                        🔄 초기화
+                        초기화
                     </button>
                 </div>
                 </details>
@@ -1273,8 +1273,8 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
         <h3>가설파트너</h3>
         <p>
             가설재 프로그램 및 구조 검토<br>
-            📞 문의: 010-7970-2108 | ✉️ 이메일: fc112@naver.com<br>
-            🌐 웹사이트: <a href="https://gaseolpartner.com" target="_blank">gaseolpartner.com</a>
+            문의: 010-7970-2108 | 이메일: fc112@naver.com<br>
+            웹사이트: <a href="https://gaseolpartner.com" target="_blank">gaseolpartner.com</a>
         </p>
         <div class="copyright">
             <p>
@@ -2042,7 +2042,7 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
                 '<li>물량은 변경될 수 있으며, 실제 설치 물량으로 정산 조건</li>' +
                 '<li>운반비 편도 조건이며, 11톤 미만 출고시 청구조건</li>' +
                 '</ul></div>' +
-                '<div class="footer"><p>' + dateStr + '</p><p class="company-stamp">가설파트너</p><p>📞 010-7970-2108 | ✉️ fc112@naver.com</p></div>' +
+                '<div class="footer"><p>' + dateStr + '</p><p class="company-stamp">가설파트너</p><p>010-7970-2108 | fc112@naver.com</p></div>' +
                 '</div><script>window.onload=function(){window.print();}<\/script></body></html>';
 
             var printWindow = window.open('', '_blank');

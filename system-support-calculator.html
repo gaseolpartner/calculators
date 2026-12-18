@@ -968,7 +968,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
     <div class="main-container">
         <!-- 입력 섹션 -->
         <div class="input-section">
-            <h2 class="section-title">🏗️ 시스템 동바리 설치 정보 입력</h2>
+            <h2 class="section-title">시스템 동바리 설치 정보 입력</h2>
             <p style="margin:0 0 16px;padding:10px 12px;border-left:3px solid #F2B705;background:#FFFBE6;font-size:15px;color:#1B1B1B;line-height:1.6"><b>이렇게 쓰세요</b> ① 구조 종류를 고르고 ② 공루베·층고·슬라브 두께를 넣은 뒤 ③ 물량 계산하기를 누르면 가수량이 나와요. 칸에 미리 들어 있는 숫자는 <b>예시</b>예요.</p>
             
             <!-- 구조 타입 선택 -->
@@ -1049,7 +1049,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
         <div class="result-section" id="resultSection">
             <div class="result-card">
                 <div class="result-header">
-                    <h2 class="result-title">📊 시스템 동바리 물량 산출 결과</h2>
+                    <h2 class="result-title">시스템 동바리 물량 산출 결과</h2>
                     <p id="resultInfo" style="margin-top: 10px;"></p>
                 </div>
                 
@@ -1088,13 +1088,13 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                 <!-- 단가 입력 섹션 -->
                 <div class="price-section">
                     <div class="price-header">
-                        <h3>💰 자재 단가 입력</h3>
+                        <h3>자재 단가 입력</h3>
                         <div class="price-header-buttons">
                             <button class="toggle-price-btn" onclick="togglePriceSection()">단가 입력</button>
                             <button class="price-action-btn" onclick="savePriceData()">단가 저장</button>
                             <button class="price-action-btn" onclick="loadPriceData()">단가 불러오기</button>
-                            <button class="price-action-btn" onclick="exportPriceToExcel()" style="background: #28a745;">📥 단가표 엑셀로 저장</button>
-                            <button class="price-action-btn" onclick="document.getElementById('priceFileInput').click()" style="background: #17a2b8;">📤 엑셀 불러오기</button>
+                            <button class="price-action-btn" onclick="exportPriceToExcel()" style="background: #28a745;">단가표 엑셀로 저장</button>
+                            <button class="price-action-btn" onclick="document.getElementById('priceFileInput').click()" style="background: #17a2b8;">엑셀 불러오기</button>
                             <input type="file" id="priceFileInput" accept=".csv" style="display:none;" onchange="importPriceFromExcel(event)">
                         </div>
                     </div>
@@ -1117,7 +1117,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                 <!-- 데이터 취합 섹션 -->
                 <div class="combine-section" id="combineSection" style="display: none;">
                     <div class="combine-header">
-                        <h3>📊 데이터 취합</h3>
+                        <h3>데이터 취합</h3>
                         <button class="button button-primary" onclick="combineData()">
                             선택한 데이터 취합하기
                         </button>
@@ -1129,7 +1129,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                 </div>
                 
                 <!-- 상세 수량 테이블 -->
-                <h3 style="margin-top: 40px; margin-bottom: 20px; color: #1B1B1B; font-size: 20px;">📋 상세 자재 수량</h3>
+                <h3 style="margin-top: 40px; margin-bottom: 20px; color: #1B1B1B; font-size: 20px;">상세 자재 수량</h3>
                 <table class="detail-table">
                     <thead>
                         <tr>
@@ -1205,29 +1205,29 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                 <!-- 버튼 그룹 -->
                 <div class="button-group">
                     <button class="button button-primary no-print" onclick="generateQuotation()">
-                        📄 견적서 생성
+                        견적서 생성
                     </button>
                     <button class="button button-success no-print" onclick="exportToExcel()">
-                        📊 엑셀 내보내기
+                        엑셀 내보내기
                     </button>
                     <button class="button button-primary no-print" onclick="window.print()">
-                        🖨️ 인쇄하기
+                        인쇄하기
                     </button>
                 </div>
                 <details class="no-print" style="margin-top:10px"><summary style="cursor:pointer;font-weight:700;color:#555;padding:6px 0">저장·불러오기·초기화</summary>
                 <div class="button-group">
                     <button class="button button-success no-print" onclick="saveCurrentCalculation()">
-                        💾 현재 결과 저장
+                        현재 결과 저장
                     </button>
                     <button class="button button-secondary no-print" onclick="resetCalculator()">
-                        🔄 초기화
+                        초기화
                     </button>
                 </div>
                 </details>
                 
                 <!-- 다중 구간 견적 섹션 -->
                 <div class="multi-section-container no-print" style="margin-top: 30px; background: linear-gradient(135deg, #1B1B1B 0%, #1B1B1B 100%); border-radius: 15px; padding: 25px; color: white;">
-                    <h3 style="margin-bottom: 20px; font-size: 20px;">📋 다중 구간 통합 견적</h3>
+                    <h3 style="margin-bottom: 20px; font-size: 20px;">다중 구간 통합 견적</h3>
                     <p style="margin-bottom: 15px; opacity: 0.9; font-size: 14px;">
                         여러 구간(데크, RC, 보 등)을 각각 계산 후 저장하고, 한 번에 통합 견적서를 생성할 수 있습니다.
                     </p>
@@ -1237,13 +1237,13 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                             ➕ 현재 구간 견적에 추가
                         </button>
                         <button class="button" onclick="showQuotationList()" style="background: #17a2b8; border: none;">
-                            📋 저장된 구간 보기 (<span id="quotationCount">0</span>개)
+                            저장된 구간 보기 (<span id="quotationCount">0</span>개)
                         </button>
                         <button class="button" onclick="generateCombinedQuotation()" style="background: #ffc107; color: #333; border: none;">
-                            📄 통합 견적서 생성
+                            통합 견적서 생성
                         </button>
                         <button class="button" onclick="clearQuotationList()" style="background: #dc3545; border: none;">
-                            🗑️ 구간 목록 초기화
+                            구간 목록 초기화
                         </button>
                     </div>
                     
@@ -1261,8 +1261,8 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
         <h3>가설파트너</h3>
         <p>
             가설재 프로그램 및 구조 검토<br>
-            📞 문의: 010-7970-2108 | ✉️ 이메일: fc112@naver.com<br>
-            🌐 웹사이트: <a href="https://gaseolpartner.com" target="_blank">gaseolpartner.com</a>
+            문의: 010-7970-2108 | 이메일: fc112@naver.com<br>
+            웹사이트: <a href="https://gaseolpartner.com" target="_blank">gaseolpartner.com</a>
         </p>
         <div class="copyright">
             <p>
@@ -2090,7 +2090,7 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
                 '<li>물량은 변경될 수 있으며, 실제 설치 물량으로 정산 조건</li>' +
                 '<li>운반비 편도 조건이며, 11톤 미만 출고시 청구조건</li>' +
                 '</ul></div>' +
-                '<div class="footer"><p>' + dateStr + '</p><p class="company-stamp">가설파트너</p><p>📞 010-7970-2108 | ✉️ fc112@naver.com</p></div>' +
+                '<div class="footer"><p>' + dateStr + '</p><p class="company-stamp">가설파트너</p><p>010-7970-2108 | fc112@naver.com</p></div>' +
                 '</div><script>window.onload=function(){window.print();}<\/script></body></html>';
 
             var printWindow = window.open('', '_blank');
@@ -2311,7 +2311,7 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
                 return;
             }
             
-            var message = '📋 저장된 구간 목록\n========================================\n\n';
+            var message = '저장된 구간 목록\n========================================\n\n';
             
             for (var i = 0; i < quotationSections.length; i++) {
                 var section = quotationSections[i];
@@ -2403,7 +2403,7 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
                 var pricePerM3 = section.volume > 0 ? Math.round(sectionTotal / section.volume) : 0;
 
                 sectionsHTML += '<div class="section-block">' +
-                    '<div class="section-header">📍 ' + section.name + ' (' + section.structureName + ' / ' + section.volume.toLocaleString() + '㎥)</div>' +
+                    '<div class="section-header">' + section.name + ' (' + section.structureName + ' / ' + section.volume.toLocaleString() + '㎥)</div>' +
                     '<table><thead><tr><th style="width:13%">품명</th><th style="width:11%">규격</th><th style="width:6%">단위</th>' +
                     '<th style="width:8%">수량</th><th style="width:7%">일수</th>' +
                     '<th style="width:10%">기본료</th><th style="width:10%">임대료</th>' +
@@ -2450,7 +2450,7 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
                 '<li>물량은 변경될 수 있으며, 실제 설치 물량으로 정산 조건</li>' +
                 '<li>운반비 편도 조건이며, 11톤 미만 출고시 청구조건</li>' +
                 '</ul></div>' +
-                '<div class="footer"><p>' + dateStr + '</p><p class="company-stamp">가설파트너</p><p>📞 010-7970-2108 | ✉️ fc112@naver.com</p></div>' +
+                '<div class="footer"><p>' + dateStr + '</p><p class="company-stamp">가설파트너</p><p>010-7970-2108 | fc112@naver.com</p></div>' +
                 '</div><script>window.onload=function(){window.print();}<\/script></body></html>';
 
             var printWindow = window.open('', '_blank');
@@ -2558,7 +2558,7 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
         // 취합 결과 표시
         function displayCombinedResults(materials, structures, totalVolume) {
             // 새로운 모달 창으로 표시
-            let modalHTML = '<h3>📊 취합 결과</h3>';
+            let modalHTML = '<h3>취합 결과</h3>';
             modalHTML += `<p style="margin-bottom: 20px;">취합 구조: ${structures.join(' + ')}</p>`;
             modalHTML += `<p style="margin-bottom: 20px;">총 공루베: ${totalVolume}㎥</p>`;
             
