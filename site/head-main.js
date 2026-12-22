@@ -62,6 +62,11 @@ var CSS=''
 +'.gp-sht i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-style:normal;font-size:21px;display:flex;align-items:center;justify-content:center}'
 +'.gp-shc b{display:inline-block;margin-top:12px;font-size:13px;font-weight:800;color:#8a6a00;background:#fff4cc;border-radius:6px;padding:2px 8px}'
 +'.gp-shn{display:block;margin-top:6px;font-size:15px;font-weight:700;color:#1b1b1b;line-height:1.4;word-break:keep-all}'
++'.gp-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:center;text-align:left}.gp-top .gp-btns{justify-content:flex-start}.gp-top .gp-sub{margin-left:0}'
++'.gp-stage{position:relative;aspect-ratio:1/0.86;touch-action:pan-y}.gp-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transition:transform .25s ease-out;will-change:transform}'
++'.gp-stage .gp-stag{position:absolute;font-size:13px;font-weight:700;color:#1b1b1b;background:#fff;border:1.5px solid #1b1b1b;border-radius:6px;padding:3px 8px;transition:transform .25s ease-out;white-space:nowrap}.gp-stage .gp-stag.y{background:#F2B705}'
++'@media (max-width:860px){.gp-top{grid-template-columns:1fr;text-align:center}.gp-top .gp-btns{justify-content:center}.gp-top .gp-sub{margin-left:auto}.gp-stage{order:-1;max-width:420px;width:100%;margin:0 auto}}'
++'@media (prefers-reduced-motion:reduce){.gp-stage svg,.gp-stage .gp-stag{transition:none;transform:none!important}}'
 +'@media (max-width:1000px){.gp-svc{grid-template-columns:1fr 1fr}}'
 +'@media (max-width:640px){.gp-sh{padding:52px 0}.gp-sim2{padding:52px 0}.gp-sim2 .gp-wrap{grid-template-columns:1fr;gap:26px}.gp-h2{font-size:21px}.gp-shl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 24px;gap:12px;margin:0 -24px;padding:0 24px 6px}.gp-shc{flex:0 0 44%;scroll-snap-align:start}.gp-shn{font-size:15px}#skinMainSection>div.skin_block:nth-of-type(2) li.profile_link{padding:16px 18px!important}#skinMainSection>div.skin_block:nth-of-type(2) li.profile_link .subject{font-size:17px!important}}'
 +'@media (max-width:640px){.gp-m{display:inline}.gp-sub br{display:none}.gp-hero{padding:44px 0 44px}.gp-h1{font-size:32px;letter-spacing:-1px}.gp-mark:after{height:13px;bottom:4px}.gp-sub{font-size:15px}.gp-btn{flex:1;padding:14px 12px;font-size:15px}.gp-svc{grid-template-columns:1fr;gap:12px;margin-top:36px}.gp-c{padding:22px 20px 20px}.gp-c h3{font-size:21px;margin-top:14px}.gp-tag{top:22px}.gp-end{padding:46px 0}.gp-end h2{font-size:21px}}'
@@ -181,24 +186,64 @@ function deco(){
  return true;}
 function addStyle(){if(document.getElementById('gp-main-style'))return;var st=document.createElement('style');st.id='gp-main-style';st.appendChild(document.createTextNode(CSS));(document.head||document.documentElement).appendChild(st);}
 addStyle();
+/* 첫 화면 오른쪽 움직이는 선 그림(건물·비계·동바리 3겹). 나중에 CATS 3D 화면으로 바꿀 땐 이 함수만 교체 */
+function gpStage(st){
+ if(!st)return;
+ var LN='#1b1b1b',FA='#e8e8e8',BG2='#f5f5f2',Y='#F2B705';
+ function L(x1,y1,x2,y2,w,c,o){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+(c||LN)+'" stroke-width="'+(w||2)+'" stroke-linecap="round" '+(o||'')+'/>';}
+ function svg(d,inner){return '<svg data-d="'+d+'" viewBox="0 0 600 520">'+inner+'</svg>';}
+ var a='',x,y,i;
+ for(x=0;x<=600;x+=30)a+=L(x,0,x,520,1,FA);
+ for(y=0;y<=520;y+=30)a+=L(0,y,600,y,1,FA);
+ a+='<rect x="150" y="70" width="330" height="400" fill="'+BG2+'" stroke="'+LN+'" stroke-width="2.5"/>';
+ [150,230,310,390].forEach(function(y){a+=L(150,y,480,y,2.5);});
+ for(x=190;x<470;x+=70)[95,175,255,335].forEach(function(y){a+='<rect x="'+x+'" y="'+y+'" width="36" height="40" fill="none" stroke="'+LN+'" stroke-width="1.5" opacity=".5"/>';});
+ var b='',ys=[];for(y=470;y>=50;y-=40)ys.push(y);
+ [70,110].forEach(function(x){b+=L(x,470,x,50,3);});
+ ys.forEach(function(y){b+=L(70,y,110,y,2.5)+L(110,y,150,y,1.5,LN,'stroke-dasharray="3 4"');});
+ ys.forEach(function(y,i){if(i%2==0&&i<ys.length-1)b+=L(70,y,110,ys[i+1],1.8);});
+ ys.forEach(function(y,i){if(i%2==1)b+='<rect x="64" y="'+(y-6)+'" width="52" height="6" fill="'+Y+'" stroke="'+LN+'" stroke-width="1.5"/>';});
+ b+='<rect x="58" y="470" width="64" height="8" fill="'+LN+'"/>';
+ [500,540].forEach(function(x){b+=L(x,470,x,90,3);});
+ for(y=470;y>=90;y-=40)b+=L(500,y,540,y,2.5);
+ for(y=470;y>130;y-=80)b+=L(500,y,540,y-40,1.8);
+ var c='<rect x="200" y="300" width="250" height="12" fill="'+Y+'" stroke="'+LN+'" stroke-width="2"/>';
+ [220,270,320,370,420].forEach(function(x){c+=L(x,312,x,470,4)+'<rect x="'+(x-9)+'" y="466" width="18" height="6" fill="'+LN+'"/><rect x="'+(x-9)+'" y="312" width="18" height="5" fill="'+LN+'"/>';});
+ [360,410].forEach(function(y){c+=L(220,y,420,y,2.5);});
+ [[220,360,270,410],[320,410,370,360],[370,410,420,360]].forEach(function(p){c+=L(p[0],p[1],p[2],p[3],1.8);});
+ c+=L(470,300,470,470,1.5)+L(462,300,478,300,1.5)+L(462,470,478,470,1.5);
+ c+='<text x="482" y="390" font-size="15" font-weight="700" fill="'+LN+'" font-family="Pretendard,sans-serif">3.6 m</text>';
+ st.innerHTML=svg(6,a)+svg(16,b)+svg(30,c)
+  +'<div class="gp-stag" data-d="38" style="left:4%;top:8%">시스템 비계 자동 배치</div>'
+  +'<div class="gp-stag" data-d="44" style="right:2%;top:46%">동바리 수량 엑셀</div>'
+  +'<div class="gp-stag y" data-d="50" style="left:30%;bottom:3%">구조기술사 검토</div>';
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ var items=[].slice.call(st.querySelectorAll('[data-d]')),px=0,py=0,sy=0,vis=true;
+ function draw(){items.forEach(function(e){var d=+e.getAttribute('data-d');e.style.transform='translate('+(px*d).toFixed(1)+'px,'+((py+sy)*d).toFixed(1)+'px)';});}
+ if('IntersectionObserver' in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting;}).observe(st);
+ window.addEventListener('scroll',function(){if(!vis)return;sy=Math.min(window.scrollY||0,500)/-500;draw();},{passive:true});
+ if(window.matchMedia&&matchMedia('(hover:none)').matches){var t=0;(function f(){if(vis&&!document.hidden){t+=.012;px=Math.sin(t)*.35;py=Math.cos(t*.8)*.2;draw();}requestAnimationFrame(f);})();}
+ else window.addEventListener('pointermove',function(e){if(!vis)return;px=e.clientX/innerWidth-.5;py=e.clientY/innerHeight-.5;draw();});
+}
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild;}
 function run(){
  if(document.getElementById('gp-hero'))return;
  var main=document.getElementById('skinMainSection');if(!main)return;
  var blocks=main.querySelectorAll(':scope>.skin_block');if(blocks.length<3)return;
- var hero=el('<section id="gp-hero" class="gp-hero"><div class="gp-wrap"><div class="gp-up">'
+ var hero=el('<section id="gp-hero" class="gp-hero"><div class="gp-wrap"><div class="gp-top"><div class="gp-up">'
  +'<span class="gp-eye">시스템 비계 · 동바리 · 가설재</span>'
  +'<h1 class="gp-h1">가설 설계부터<br class="gp-m"> 구조검토, 자재 견적까지<br><span class="gp-mark">가설파트너 한 곳에서</span></h1>'
  +'<p class="gp-sub">가설 현장에 필요한 프로그램과 서비스를 모았습니다. <br>필요한 것을 골라 바로 시작하세요.</p>'
  +'<div class="gp-btns"><a class="gp-btn gp-btn-y" href="https://gaseolpartner.github.io/calculators/structural-review-request.html?src=home">구조검토 맡기기</a><a class="gp-btn gp-btn-d" href="/pages/introduction">CATS 써 보기</a></div>'
  +'<p class="gp-sub" style="margin-top:14px;font-size:15px">구조기술사가 직접 검토 · 평균 2~3일 &nbsp;|&nbsp; <a href="'+KAKAO+'" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-decoration:underline">카톡으로 먼저 물어보기</a> &nbsp;|&nbsp; <a href="#gp-svc" style="color:inherit;text-decoration:underline">전체 서비스 보기 ↓</a></p>'
- +'</div><div id="gp-svc" class="gp-svc">'
+ +'</div><div class="gp-stage" id="gp-stage" aria-hidden="true"></div></div><div id="gp-svc" class="gp-svc">'
  +card('/pages/introduction','cad','프로그램',0,'가설 설계 프로그램<br>CATS','CAD에서 시스템 비계·서포트를 자동 배치하고 수량까지 뽑아 줍니다.',['3D 확인','수량 엑셀','CAD 5종','체험판','CATS Pro 무료'],'프로그램 보기')
  +card('/pages/structureatuntroduction','str','비용 협의',0,'HJ구조<br>구조검토','비계·동바리·거푸집·인양·태양광 등 가설 구조검토를 구조 사무실에서 직접 맡아 드립니다.',['구조검토 의뢰','진행 조회','간편 구조계산'],'검토 의뢰하기')
  +card('/pages/precio','quo','견적 요청',0,'가설재<br>견적 비교','여러 업체 견적을 한 번에 받아 비교합니다. 업체는 승인 후 신규 현장 정보도 받아 봅니다.',['업체별 견적','한 번에 비교',['업체라면 → 현장 정보 받기','/pages/precio#sales'],'신규 수주 브리핑','현장관리 시스템'],'견적 비교하기')
  +card('/pages/calculators','sup','무료',1,'현장 지원<br>무료 도구','현장 업무를 돕는 도구를 무료로 쓸 수 있습니다.',['외부 비계·안전망','가수량·견적서','중량·차량','견적 시세','작업 전 점검표','작업계획서 (비계·동바리)','강풍·폭우 알림','3D 안전교육','노무 관리'],'무료로 쓰기')
  +'</div></div></section>');
  var end=el('<section class="gp-end"><div class="gp-wrap gp-up"><h2>어떤 서비스가 맞는지 모르겠다면</h2><p>카톡으로 물어보세요. 현장에 맞는 방법을 바로 안내해 드립니다.</p><div class="gp-btns"><a class="gp-btn gp-btn-d" href="'+KAKAO+'" target="_blank" rel="noopener">카톡으로 문의하기</a><a class="gp-btn gp-btn-w" href="/pages/support">게시판에 남기기</a></div></div></section>');
+ try{gpStage(hero.querySelector('#gp-stage'));}catch(e){}
  blocks[0].classList.add('gp-hide');blocks[2].classList.add('gp-hide');
  main.insertBefore(hero,blocks[0]);
  main.appendChild(end);
