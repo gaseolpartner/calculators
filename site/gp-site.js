@@ -564,3 +564,6 @@ if(P==='/pages/support2'){
 /* 12-15: 클릭엔 SNS·푸터 카카오 링크가 http:// 로 저장돼 있어 보안 경고가 남음 → https 로 바꿔 줌 */
 (function(){function fx(){[].forEach.call(document.querySelectorAll('a[href^="http://pf.kakao.com"]'),function(a){a.href=a.href.replace(/^http:/,'https:');});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fx);else fx();window.addEventListener('load',function(){fx();setTimeout(fx,2000);});})();
+/* 왼쪽 아래 카톡 버튼(#gp-fabx, 클릭엔 직접 코드)의 이모지 빼기 — 디자인 정리(12-23) */
+(function(){function f(){var a=document.getElementById('gp-fabx');if(!a)return;var w=document.createTreeWalker(a,4),n;while(n=w.nextNode()){var t=n.nodeValue.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/gu,'');if(t!==n.nodeValue)n.nodeValue=t;}}
+document.addEventListener('DOMContentLoaded',f);window.addEventListener('load',function(){f();setTimeout(f,2000);});})();
