@@ -192,7 +192,7 @@ function gpStage(st){
  if(!st)return;
  var IMG='https://gaseolpartner.github.io/calculators/site/img/';
  st.innerHTML='<div class="gp-pan" data-d="8"><img src="'+IMG+'cats3d-main.webp" alt="CATS로 자동 배치한 시스템 동바리 3D 화면" width="1200" height="533"></div>'
-  +'<div class="gp-zoom" data-d="26"><img src="'+IMG+'cats3d-detail.webp" alt="동바리 수직재·수평재·가새 확대" width="900" height="512" loading="lazy"></div>'
+  +'<div class="gp-zoom" data-d="26"><img src="'+IMG+'cats3d-detail.webp" alt="동바리 수직재·수평재·가새 확대" width="900" height="512"></div>'
   +'<div class="gp-stag" data-d="34" style="left:4%;top:0">CATS 3D 화면 그대로</div>'
   +'<div class="gp-stag" data-d="42" style="right:3%;top:10%">수직재·수평재·가새 자동 배치</div>'
   +'<div class="gp-stag y" data-d="50" style="left:6%;bottom:6%">구조기술사 검토까지</div>';
