@@ -23,6 +23,8 @@ var CSS='.front_header_section .header_module{padding-top:12px!important;padding
 +'#gp-bar .gps{display:none}'
 +'#gp-bar button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:0;color:#aaa;font-size:20px;line-height:1;cursor:pointer;padding:6px 8px}'
 +'a.gp-nolink{cursor:default!important}'
++'@media (min-width:901px) and (max-width:1340px){.front_header_section .module_container{padding-right:24px!important}.front_header_section ul.gnb>li+li{margin-left:34px!important}}'
++'@media (min-width:901px) and (max-width:1480px){.front_header_section ul.gnb>li:last-child .navi_depth2_wrap{left:auto!important;right:-8px!important}}'
 +'@media (max-width:640px){.gp-logo{gap:8px}.gp-logo .gp-li{width:84px;height:35px;background-size:84px auto}.gp-logo .gp-lt b{font-size:19px}.gp-logo .gp-lt small{font-size:8.5px;letter-spacing:2.2px;margin-top:4px}#gp-bar{font-size:13.5px}#gp-bar a.gpb{padding:9px 40px 9px 14px;justify-content:flex-start}#gp-bar .gpl{display:none}#gp-bar .gps{display:inline}}';
 function bar(){
  if(document.getElementById('gp-bar'))return;
