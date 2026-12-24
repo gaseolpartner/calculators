@@ -524,9 +524,9 @@ var CSS={};function css(id,t){CSS[id]=t;}
 function st(id){var e=document.createElement('style');e.className=id;e.textContent=CSS[id];return e;}
 if(P==='/pages/support2'){
   var NEWS=[
+    ['2026-12-24','CATS 가설재 1.6.3 업데이트 · 평면만 그리면 제출 도면 세트까지','https://www.youtube.com/watch?v=1d6esJf7M3c'],
     ['2026-11-18','연습 #7 시스템 트러스 배치 영상','https://www.youtube.com/watch?v=MXKmnAN_UgA'],
-    ['2026-11-16','CATS 가설재 1.5.9 업데이트 · 막히면 이유와 해결 방법까지','https://www.youtube.com/watch?v=Lj7FXrdEmSQ'],
-    ['2026-11-11','패치노트에서 버튼 하나로 새 버전 설치','https://www.youtube.com/watch?v=C_Kg0wLyJS0']
+    ['2026-11-16','CATS 가설재 1.5.9 업데이트 · 막히면 이유와 해결 방법까지','https://www.youtube.com/watch?v=Lj7FXrdEmSQ']
   ];
   css('gpnw-css','#gpnw{max-width:1140px;margin:0 auto 18px;padding:16px 20px;box-sizing:border-box;background:#FFF8E1;border:1px solid #F2D27A;border-radius:12px;font-family:Pretendard,"Malgun Gothic",sans-serif}'+
     '#gpnw b.t{display:block;font-size:15px;color:#1B1B1B;margin:0 0 8px}#gpnw a{display:flex;gap:12px;padding:6px 0;color:#2B2B2B;text-decoration:none;font-size:15px;line-height:1.5}#gpnw a:hover span{text-decoration:underline}'+
