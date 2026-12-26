@@ -591,8 +591,11 @@ document.addEventListener('DOMContentLoaded',f);window.addEventListener('load',f
   // 3) 게시글에 'http://https://…' 로 두 번 붙은 주소 고침 (연습 #1 자료받기)
   function links(){[].forEach.call(document.querySelectorAll('a[href^="http"]'),function(a){
     var h=a.getAttribute('href'),n=h.replace(/^https?:\/\/[\u200b\s]*(?:%E2%80%8B)*(https?):?\/\//i,'$1://');if(n!==h)a.setAttribute('href',n);});}
-  // 4) 3D 자동화 설계: 시험 중·판매 안 함이라 내려받기 버튼은 숨김 (정식으로 낼 때 이 줄만 지우면 됨)
-  function dl(){if(P!=='/pages/temporarysoftware3d')return;[].forEach.call(document.querySelectorAll('#skinMainSection a[href*="1drv.ms"]'),function(a){a.style.setProperty('display','none','important');});}
+  // 4) 3D 자동화 설계: 시험 중·판매 안 함 → 내려받기 버튼은 '시험판 받기'로 표시 (12-26 성훈 결정)
+  function word(root,from,to){if(!root)return;var w=document.createTreeWalker(root,4),n;while(n=w.nextNode()){if(n.nodeValue.indexOf(from)>-1)n.nodeValue=n.nodeValue.replace(from,to);}}
+  function dl(){if(P==='/pages/temporarysoftware3d')[].forEach.call(document.querySelectorAll('#skinMainSection a.gx-a[href*="1drv.ms"]'),function(a){word(a,'다운로드','시험판 받기');});
+    // 구조검토 페이지: 떠 있는 카톡 버튼 글자를 '도면 보내기'로 (이사회 12-26, 작게 시험)
+    if(P==='/pages/structureatuntroduction')word(document.getElementById('gp-fabx'),'카톡 문의','도면 보내기');}
   // 5) 저작권 문구
   function copy(){[].forEach.call(document.querySelectorAll('#skinFooterSection .copyright p,#skinFooterSection .copyright,#skinFooterSection p,#skinFooterSection span'),function(e){if(e.children.length)return;var t=e.textContent.replace(/all rights? reserved/i,'All rights reserved');if(t!==e.textContent)e.textContent=t;});}
   function run(){links();dl();copy();fab();}
