@@ -594,6 +594,7 @@ document.addEventListener('DOMContentLoaded',f);window.addEventListener('load',f
   // 4) 3D 자동화 설계: 시험 중·판매 안 함 → 내려받기 버튼은 '시험판 받기'로 표시 (12-26 성훈 결정)
   function word(root,from,to){if(!root)return;var w=document.createTreeWalker(root,4),n;while(n=w.nextNode()){if(n.nodeValue.indexOf(from)>-1)n.nodeValue=n.nodeValue.replace(from,to);}}
   function dl(){if(P==='/pages/temporarysoftware3d')[].forEach.call(document.querySelectorAll('#skinMainSection a.gx-a[href*="1drv.ms"]'),function(a){word(a,'다운로드','시험판 받기');});
+    if(P==='/pages/temporarysoftware3d')[].forEach.call(document.querySelectorAll('#skinMainSection a[href*="1drv.ms"]'),function(a){a.style.setProperty('display','none','important');}); // 12-26 성훈 결정: 당분간 숨김. 다시 보이려면 이 줄만 지움
     // 구조검토 페이지: 떠 있는 카톡 버튼 글자를 '도면 보내기'로 (이사회 12-26, 작게 시험)
     if(P==='/pages/structureatuntroduction')word(document.getElementById('gp-fabx'),'카톡 문의','도면 보내기');}
   // 5) 저작권 문구
