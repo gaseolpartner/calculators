@@ -354,10 +354,10 @@ if(P===''){
 }
 (function(){ // 모든 페이지 메뉴 (PC·휴대폰 메뉴 둘 다) — 11-02 사용자 결정: 무료 도구 7개 모두 두고 쓰는 사람 기준으로 묶기
   var HIDE=['구조 문의 게시판']; // 글 0개
-  var GROUPS=[['수량·견적',['안전망 롤 수 계산기','물량·견적 계산기']],
+  var GROUPS=[['수량·견적',['안전망 롤 수 계산기','물량·견적 계산기','중량·차량 대수 계산기','공수·작업일수 계산기','받은 견적 비교']],
               ['현장 안전 · 서류',['작업 전 점검표','시스템 설치 작업계획서','강풍·폭우 현장 알림','안전교육 3D 시뮬레이터']],
               ['현장 관리',['노무 관리 프로그램']]];
-  var css0=document.createElement('style');
+  var css0=document.createElement('style');css0.id='gp-menu-css';
   css0.textContent='ul.navi_depth2 li.gp-mh{pointer-events:none;padding:0!important}ul.navi_depth2 li.gp-mh span{display:block;padding:10px 16px 4px;font-size:12px;font-weight:800;color:#B88A00;letter-spacing:.02em;font-family:Pretendard,"Malgun Gothic",sans-serif}'+
     'ul.navi_depth2 li.gp-mh:first-child span{padding-top:6px}ul.navi_depth2 li.gp-allfree{border-top:1px solid #eee;margin-top:6px}ul.navi_depth2 li.gp-allfree a{font-weight:800!important}';
   document.head.appendChild(css0);
@@ -382,7 +382,8 @@ if(P===''){
       // 무료 도구 이름 정리 (11-07, 무료 도구 페이지와 같은 이름) — 메뉴 원래 이름은 위 by[] 찾기용으로 그대로 씀
       var ren=function(li,t,h){var a=li&&li.querySelector('a');if(!a)return;a.textContent=t;if(h){a.setAttribute('href',h);if(/^http/.test(h)){a.setAttribute('target','_blank');a.setAttribute('rel','noopener');}}};
       ren(by['안전망 롤 수 계산기'],'외부 비계·안전망 계산기','https://gaseolpartner.github.io/calculators/scaffold-area-calculator.html');
-      ren(by['물량·견적 계산기'],'가수량·견적서 작성');
+      ren(by['물량·견적 계산기'],'가수량·견적서 작성','https://gaseolpartner.github.io/calculators/');
+      [['중량·차량 대수 계산기','truck-load-calculator'],['공수·작업일수 계산기','scaffold-labor-calculator'],['받은 견적 비교','quote-check']].forEach(function(x){if(by[x[0]])return;var c=tpl.cloneNode(true);ren(c,x[0],'https://gaseolpartner.github.io/calculators/'+x[1]+'.html');by[x[0]]=c;}); // 메뉴에 없던 도구 (12-26)
       if(!by['시스템 설치 작업계획서']&&by['작업 전 점검표']){var wp=by['작업 전 점검표'].cloneNode(true);ren(wp,'시스템 설치 작업계획서','https://gaseolpartner.github.io/calculators/work-plan.html');by['시스템 설치 작업계획서']=wp;}
       GROUPS.forEach(function(g){
         var h=tpl.cloneNode(false);h.className=(tpl.className?tpl.className+' ':'')+'gp-mh';h.innerHTML='<span>'+g[0]+'</span>';ul.appendChild(h);
@@ -395,7 +396,7 @@ if(P===''){
     return found;
   }
   if(!fix())wait(function(){return document.querySelector('ul.navi_depth2')},fix);
-  setTimeout(fix,2500); // 메뉴를 나중에 다시 그리는 경우 대비
+  var fn=0,fv=setInterval(function(){fix();if(++fn>24)clearInterval(fv);},500); // 메뉴를 나중에 다시 그리는 경우 대비 (12초 동안)
 })();
 })();
 
@@ -567,3 +568,33 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 /* 왼쪽 아래 카톡 버튼(#gp-fabx, 클릭엔 직접 코드)의 이모지 빼기 — 디자인 정리(12-23) */
 (function(){function f(){var a=document.getElementById('gp-fabx');if(!a)return;var w=document.createTreeWalker(a,4),n;while(n=w.nextNode()){var t=n.nodeValue.replace(/[\u{1F300}-\u{1FAFF}\u2600-\u27BF]\uFE0F?\s*/gu,'');if(t!==n.nodeValue)n.nodeValue=t;}}
 document.addEventListener('DOMContentLoaded',f);window.addEventListener('load',function(){f();setTimeout(f,2000);});})();
+
+
+/* 사이트 전체 정리 (2026-12-26 점검) */
+(function(){
+  var P=location.pathname.replace(/\/+$/,'');
+  // 1) 맨 아래: 회색 바탕·흰 글씨 → 흰 바탕·진한 글씨 (비교견적 앱·무료 도구와 같게)  2) 휴대폰: 떠 있는 버튼이 글자를 가리지 않게
+  var s=document.createElement('style');s.id='gp-tidy-css';
+  s.textContent='#skinFooterSection,#skinFooterSection .footer_module{background:#fff!important}#skinFooterSection .footer_module{border-top:1px solid #e3e3e3}'+
+    '#skinFooterSection a,#skinFooterSection p,#skinFooterSection span,#skinFooterSection li{color:#444!important}#skinFooterSection .fnb>li>a{color:#222!important;font-weight:700}'+
+    '#skinFooterSection .copyright p{color:#666!important}'+
+    '@media(max-width:900px){.level1_bnr_wrap{display:none!important}#gp-fabx{left:auto!important;right:14px!important;transition:opacity .2s,transform .2s}#gp-fabx.gp-away{opacity:0!important;pointer-events:none!important;transform:translateY(16px)}}';
+  document.head.appendChild(s);
+  // 카톡 버튼: 첫 화면에 같은 버튼이 이미 보이면 숨기고, 아래로 읽는 중에는 비켜 있다가 위로 올리면 다시 나온다
+  var y0=window.pageYOffset;
+  function fab(){var a=document.getElementById('gp-fabx');if(!a)return;var y=window.pageYOffset;
+    if(y<300)a.classList.toggle('gp-away',twin(a));else if(y>y0+4)a.classList.add('gp-away');else if(y<y0-4)a.classList.remove('gp-away');y0=y;}
+  function twin(a){return [].some.call(document.querySelectorAll('a[href*="pf.kakao.com"]'),function(x){if(x===a||a.contains(x))return false;var r=x.getBoundingClientRect();return r.width>40&&r.height>20&&r.top>=60&&r.bottom<=innerHeight;})||over(a);}
+  function over(a){var w=a.offsetWidth,h=a.offsetHeight,R=innerWidth-14,B=innerHeight-(parseFloat(getComputedStyle(a).bottom)||14); // 버튼 자리에 글자·버튼이 있으면 비켜 있음
+    return [].some.call(document.querySelectorAll('#skinMainSection a,#skinMainSection button,#skinMainSection p,#skinMainSection h1,#skinMainSection h2,#skinMainSection h3'),function(x){if(x===a||a.contains(x)||!x.textContent.trim())return false;var r=x.getBoundingClientRect();return r.width>0&&r.height>0&&r.right>R-w&&r.left<R&&r.bottom>B-h&&r.top<B;});}
+  window.addEventListener('scroll',fab,{passive:true});
+  // 3) 게시글에 'http://https://…' 로 두 번 붙은 주소 고침 (연습 #1 자료받기)
+  function links(){[].forEach.call(document.querySelectorAll('a[href^="http"]'),function(a){
+    var h=a.getAttribute('href'),n=h.replace(/^https?:\/\/[\u200b\s]*(?:%E2%80%8B)*(https?):?\/\//i,'$1://');if(n!==h)a.setAttribute('href',n);});}
+  // 4) 3D 자동화 설계: 시험 중·판매 안 함이라 내려받기 버튼은 숨김 (정식으로 낼 때 이 줄만 지우면 됨)
+  function dl(){if(P!=='/pages/temporarysoftware3d')return;[].forEach.call(document.querySelectorAll('#skinMainSection a[href*="1drv.ms"]'),function(a){a.style.setProperty('display','none','important');});}
+  // 5) 저작권 문구
+  function copy(){[].forEach.call(document.querySelectorAll('#skinFooterSection .copyright p,#skinFooterSection .copyright,#skinFooterSection p,#skinFooterSection span'),function(e){if(e.children.length)return;var t=e.textContent.replace(/all rights? reserved/i,'All rights reserved');if(t!==e.textContent)e.textContent=t;});}
+  function run(){links();dl();copy();fab();}
+  var n=0,iv=setInterval(function(){run();if(++n>30)clearInterval(iv);},300);run();
+})();

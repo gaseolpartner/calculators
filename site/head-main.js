@@ -165,10 +165,10 @@ function gpShUp(){var L=document.querySelector('.gp-shl');if(!L)return;var t1=ne
 if(location.pathname==='/')document.title='가설파트너 | 가설 설계 프로그램 CATS · HJ구조 구조검토 · 가설재 견적 비교';
 function shortsHTML(){
  return '<section class="gp-sh"><div class="gp-wrap"><div class="gp-up"><span class="gp-eye">YouTube 쇼츠 · 가설파트너 이야기 · 건축이야기</span><h2 class="gp-h2">가설재, 궁금했던 이야기</h2><p class="gp-h2s">쉬는 시간에 하나씩, 1분이면 끝나는 비계·동바리 이야기</p></div>'
- +'<div class="gp-shl">'+SHORTS.map(function(s){return '<a class="gp-shc gp-up" href="https://www.youtube.com/shorts/'+s[0]+'" target="_blank" rel="noopener"><span class="gp-sht"><img src="https://i.ytimg.com/vi/'+s[0]+'/oar2.jpg" alt="" loading="lazy"><i>▶</i></span><b>'+s[1]+'</b><span class="gp-shn">'+s[2]+'</span></a>';}).join('')+'</div>'
+ +'<div class="gp-shl">'+SHORTS.map(function(s){return '<a class="gp-shc gp-up" href="https://www.youtube.com/shorts/'+s[0]+'" target="_blank" rel="noopener"><span class="gp-sht"><img src="https://i.ytimg.com/vi/'+s[0]+'/oar2.jpg" alt="" loading="lazy"><i>▶</i></span><b>'+(s[1][0]==='#'?'이야기 ':'')+s[1]+'</b><span class="gp-shn">'+s[2]+'</span></a>';}).join('')+'</div>'
  +'<div class="gp-btns" style="margin-top:28px"><a class="gp-btn gp-btn-w" href="'+CH+'/shorts" target="_blank" rel="noopener">쇼츠 전체 보기 →</a></div></div></section>'
  +'<section class="gp-sim2"><div class="gp-wrap"><div><span class="gp-eye">NEW · 가설안전이야기 최신 8편</span><h2 class="gp-h2">기준을 넘으면 어떻게 무너질까?</h2><p class="gp-h2s">바람·지반·해체 순서·타설·줄걸이까지, 기준을 넘으면 무너지는 과정을 3D로 직접 확인하는 무료 안전교육 3D 시뮬레이터입니다.</p><div class="gp-btns"><a class="gp-btn gp-btn-y" href="/pages/simulater">시뮬레이터 보기 →</a></div></div>'
- +'<div class="gp-s2v">'+SIMS.map(function(s){return '<a class="gp-shc" href="https://www.youtube.com/shorts/'+s[0]+'" target="_blank" rel="noopener"><span class="gp-sht"><img src="https://i.ytimg.com/vi/'+s[0]+'/oar2.jpg" alt="" loading="lazy"><i>▶</i></span><b>'+s[1]+'</b><span class="gp-shn">'+s[2]+'</span></a>';}).join('')+'</div></div></section>';}
+ +'<div class="gp-s2v">'+SIMS.map(function(s){return '<a class="gp-shc" href="https://www.youtube.com/shorts/'+s[0]+'" target="_blank" rel="noopener"><span class="gp-sht"><img src="https://i.ytimg.com/vi/'+s[0]+'/oar2.jpg" alt="" loading="lazy"><i>▶</i></span><b>안전 '+s[1]+'</b><span class="gp-shn">'+s[2]+'</span></a>';}).join('')+'</div></div></section>';}
 var QI={cad:IC.cad,quo:IC.quo,str:IC.str,
 calc:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2M8 18h2M12 18h2M16 15v3"/></svg>',
 sim:'<svg viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 16 0v2H4z"/><path d="M12 5v3M2 15h20"/><path d="M10 18l4 2-4 2z"/></svg>',
@@ -216,7 +216,7 @@ function run(){
  +'<div class="gp-btns"><a class="gp-btn gp-btn-y" href="https://gaseolpartner.github.io/calculators/structural-review-request.html?src=home">구조검토 맡기기</a><a class="gp-btn gp-btn-d" href="/pages/introduction">CATS 써 보기</a></div>'
  +'<p class="gp-sub" style="margin-top:14px;font-size:15px">구조기술사가 직접 검토 · 평균 2~3일 &nbsp;|&nbsp; <a href="'+KAKAO+'" target="_blank" rel="noopener" style="color:inherit;font-weight:800;text-decoration:underline">카톡으로 먼저 물어보기</a> &nbsp;|&nbsp; <a href="#gp-svc" style="color:inherit;text-decoration:underline">전체 서비스 보기 ↓</a></p>'
  +'</div><div class="gp-stage" id="gp-stage" aria-hidden="true"></div></div><div id="gp-svc" class="gp-svc">'
- +card('/pages/introduction','cad','프로그램',0,'가설 설계 프로그램<br>CATS','CAD에서 시스템 비계·서포트를 자동 배치하고 수량까지 뽑아 줍니다.',['3D 확인','수량 엑셀','CAD 5종','체험판','CATS Pro 무료'],'프로그램 보기')
+ +card('/pages/introduction','cad','프로그램',0,'가설 설계 프로그램<br>CATS','CAD에서 시스템 비계·동바리를 자동 배치하고 수량까지 뽑아 줍니다.',['3D 확인','수량 엑셀','CAD 5종','체험판','CATS Pro 무료'],'프로그램 보기')
  +card('/pages/structureatuntroduction','str','비용 협의',0,'HJ구조<br>구조검토','비계·동바리·거푸집·인양·태양광 등 가설 구조검토를 구조 사무실에서 직접 맡아 드립니다.',['구조검토 의뢰','진행 조회','간편 구조계산'],'검토 의뢰하기')
  +card('/pages/precio','quo','견적 요청',0,'가설재<br>견적 비교','여러 업체 견적을 한 번에 받아 비교합니다. 업체는 승인 후 신규 현장 정보도 받아 봅니다.',['업체별 견적','한 번에 비교',['업체라면 → 현장 정보 받기','/pages/precio#sales'],'신규 수주 브리핑','현장관리 시스템'],'견적 비교하기')
  +card('/pages/calculators','sup','무료',1,'현장 지원<br>무료 도구','현장 업무를 돕는 도구를 무료로 쓸 수 있습니다.',['외부 비계·안전망','가수량·견적서','중량·차량','견적 시세','작업 전 점검표','작업계획서 (비계·동바리)','강풍·폭우 알림','3D 안전교육','노무 관리'],'무료로 쓰기')
