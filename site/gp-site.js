@@ -595,7 +595,7 @@ document.addEventListener('DOMContentLoaded',f);window.addEventListener('load',f
   function word(root,from,to){if(!root)return;var w=document.createTreeWalker(root,4),n;while(n=w.nextNode()){if(n.nodeValue.indexOf(from)>-1)n.nodeValue=n.nodeValue.replace(from,to);}}
   function dl(){if(P==='/pages/temporarysoftware3d')[].forEach.call(document.querySelectorAll('#skinMainSection a[href*="1drv.ms"],#skinMainSection a[href*="onedrive"]'),function(a){
       a.setAttribute('href','https://pf.kakao.com/_xovuVG/chat');a.setAttribute('target','_blank');a.setAttribute('rel','noopener');
-      word(a,'다운로드','써 보고 싶다면 카톡 문의');word(a,'⬇️','💬');});
+      word(a,'다운로드','써 보고 싶다면 카톡 문의');word(a,'\u2B07\uFE0F','');});
     // 구조검토 페이지: 떠 있는 카톡 버튼 글자를 '도면 보내기'로 (이사회 12-26, 작게 시험)
     if(P==='/pages/structureatuntroduction')word(document.getElementById('gp-fabx'),'카톡 문의','도면 보내기');}
   // 5) 저작권 문구
