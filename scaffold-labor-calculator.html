@@ -147,7 +147,7 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
     <label class="nc-lab" for="qty" id="qtyLab">시공 물량</label>
     <div class="nc-unit"><input class="nc-in" id="qty" type="number" inputmode="decimal" step="1" min="0" placeholder="물량 입력"><em id="qtyUnit">㎡</em></div>
     <details class="lb-det" id="dimBox">
-      <summary>📐 치수로 물량 계산</summary>
+      <summary>치수로 물량 계산</summary>
       <div class="in">
         <div class="lb-grid3" id="dimIn"></div>
         <div class="nc-row" style="align-items:center"><span id="dimRes" style="font-weight:800;color:#1B1B1B;font-size:14.5px"></span><button type="button" class="nc-btn s" id="dimUse" style="margin-left:auto">물량에 넣기</button></div>
@@ -198,7 +198,7 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
     <h2 class="nc-h" id="h5"><i>5</i>결과</h2>
     <div id="resBody"></div>
     <div class="nc-row">
-      <button type="button" class="nc-btn y" id="copy">📋 작업 계획 요약 복사</button>
+      <button type="button" class="nc-btn y" id="copy">작업 계획 요약 복사</button>
       <button type="button" class="nc-btn" id="reset">새로 쓰기</button>
     </div>
     <pre class="lb-plan" id="plan" aria-label="카톡·문자 공유용 요약"></pre>
@@ -314,7 +314,7 @@ body{margin:0;background:#F6F6F4;color:#2B2B2B;-webkit-tap-highlight-color:trans
     if (S.wmode === 'real') {
       $('wBody').innerHTML = '<label class="nc-lab" for="realT">자재 총 중량</label><div class="nc-unit"><input class="nc-in" id="realT" type="number" inputmode="decimal" step="0.1" min="0" placeholder="톤수 입력" value="' + esc(S.realT || '') + '"><em>톤</em></div>' +
         (S.realSrc ? '<div class="nc-info">' + esc(S.realSrc) + '</div>' : '') +
-        '<div class="lb-src"><a class="nc-btn s" href="truck-load-calculator.html">🚚 품목별 수량으로 중량 계산하기 →</a></div>' +
+        '<div class="lb-src"><a class="nc-btn s" href="truck-load-calculator.html">품목별 수량으로 중량 계산하기 →</a></div>' +
         '<p class="nc-hint">· 중량·차량 계산기에서 수량을 넣고 [이 중량으로 공수 계산]을 누르면 여기로 넘어와요.' + (r.q ? '<br>· 참고: 물량으로 어림한 중량은 약 ' + fN(r.estT, 1) + '톤이에요.' : '') + '</p>';
     } else {
       $('wBody').innerHTML = '<div class="nc-info">' + (r.q ? '물량 ' + fN(r.q, 0) + t.unit + ' × ' + fN(r.unitKg, r.unitKg % 1 ? 1 : 0) + '㎏ = <b>약 ' + fN(r.estT, 1) + '톤</b>' : '물량을 넣으면 어림 중량이 나와요.') + '</div>' +
