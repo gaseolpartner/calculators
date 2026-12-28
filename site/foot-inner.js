@@ -24,7 +24,7 @@ var CSS='#skinMainSection [style*="ROKAF"]{font-family:Pretendard,sans-serif!imp
 +'.gx-ag{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}'
 +'.gx-a{display:flex;align-items:center;gap:14px;border:1px solid #e3e3e3;border-radius:14px;padding:18px 20px;background:#fff;color:#1f1f1f!important;text-decoration:none!important;transition:border-color .15s,transform .15s}'
 +'.gx-a:hover{border-color:var(--y);transform:translateY(-2px)}'
-+'.gx-a i{font-style:normal;flex:none;width:44px;height:44px;border-radius:12px;background:#fff6d6;display:flex;align-items:center;justify-content:center;font-size:21px}'
++'.gx-a i{font-style:normal;flex:none;width:44px;height:44px;border-radius:12px;background:#fff6d6;display:flex;align-items:center;justify-content:center;font-size:21px}.gx-a.pr i svg{stroke:#1B1B1B}'
 +'.gx-a.pr{background:var(--d);border-color:var(--d);color:#fff!important}.gx-a.pr i{background:var(--y)}'
 +'.gx-a span{display:flex;flex-direction:column;min-width:0}.gx-a b{font-size:16px;font-weight:800}.gx-a small{font-size:13.5px;color:#888;margin-top:2px}.gx-a.pr small{color:#bbb}'
 +'.gx-a u{margin-left:auto;text-decoration:none;font-weight:800;color:#b78800}.gx-a.pr u{color:var(--y)}'
@@ -52,7 +52,15 @@ var Y={
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstChild;}
 function ext(u){return /^https?:/.test(u)&&!/gaseolpartner\.com/.test(u);}
 function btn(c,x){if(!x)return'';return '<a class="gx-b '+c+'" href="'+x[1]+'"'+(ext(x[1])?' target="_blank" rel="noopener"':'')+'>'+x[0]+'</a>';}
-function icon(t){return /약관/.test(t)?'📜':/youtube|영상/i.test(t)?'🎬':/설명서|사용 방법|매뉴얼|manual/i.test(t)?'📘':/다운로드|down/i.test(t)?'⬇️':/카페|업데이트/.test(t)?'📰':/실행|시작|접속/.test(t)?'▶️':'🔗';}
+function icon(t){var S=function(d){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B1B1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';};
+ if(/약관/.test(t))return S('<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>');
+ if(/youtube|영상/i.test(t))return S('<rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/>');
+ if(/설명서|사용 방법|매뉴얼|manual/i.test(t))return S('<path d="M4 4h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H4zM20 4h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z"/>');
+ if(/다운로드|down/i.test(t))return S('<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>');
+ if(/카페|업데이트/.test(t))return S('<path d="M4 4h16v16H4zM8 8h8M8 12h8M8 16h5"/>');
+ if(/공수|계산/.test(t))return S('<rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2"/>');
+ if(/실행|시작|접속|열기/.test(t))return S('<path d="M7 4l12 8-12 8z"/>');
+ return S('<path d="M10 14L21 3M15 3h6v6M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>');}
 function acts(m){
  if(P==='/pages/structureatuntroduction'||P==='/pages/precio')return;
  [].forEach.call(m.querySelectorAll(':scope>.skin_block'),function(b){
@@ -97,6 +105,21 @@ function run(){
  var hb=document.querySelector('#gx-hero .gx-btns');if(c&&hb&&!c.b1&&window.__gxPri&&!hb.querySelector('.gx-b1')){hb.insertAdjacentHTML('afterbegin',btn('gx-b1',window.__gxPri));}
  return true;
 }
+// 12-28 바로가기: 이모지 그림 → 선 그림, 약관·설명서는 페이지 이동 없이 그 자리 창으로
+(function(){
+ function fixIcons(){[].forEach.call(document.querySelectorAll('.gx-a > i'),function(i){if(i.getAttribute('data-sv'))return;var a=i.parentNode;i.innerHTML=icon(a.textContent);i.setAttribute('data-sv','1');});}
+ var n=0,t=setInterval(function(){fixIcons();if(++n>40)clearInterval(t);},300);
+ function pop(u,title){var d=document.getElementById('gx-pop');
+  if(!d){var st=document.createElement('style');st.textContent='#gx-pop{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);padding:16px;font-family:Pretendard,"Malgun Gothic",sans-serif}#gx-pop.on{display:flex}#gx-pop .bx{background:#fff;border-radius:16px;width:100%;max-width:900px;height:min(86vh,900px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.3)}#gx-pop .hd{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #eee}#gx-pop .hd b{font-size:17px;color:#1B1B1B;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#gx-pop .hd a{font-size:14px;font-weight:700;color:#555;text-decoration:underline}#gx-pop .hd button{border:0;background:#f5f5f2;border-radius:8px;width:36px;height:36px;font-size:20px;cursor:pointer;color:#1B1B1B}#gx-pop iframe{flex:1;border:0;width:100%}';document.head.appendChild(st);
+   d=document.createElement('div');d.id='gx-pop';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML='<div class="bx"><div class="hd"><b></b><a target="_blank" rel="noopener">새 창으로 열기</a><button type="button" aria-label="닫기">×</button></div><iframe title="문서 보기"></iframe></div>';document.body.appendChild(d);
+   var cl=function(){d.classList.remove('on');d.querySelector('iframe').src='about:blank';};
+   d.addEventListener('click',function(e){if(e.target===d||e.target.tagName==='BUTTON')cl();});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.classList.contains('on'))cl();});}
+  d.querySelector('b').textContent=title;d.querySelector('.hd a').href=u;d.querySelector('iframe').src=u;d.classList.add('on');}
+ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.gx-a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var b=a.querySelector('b'),tt=b?b.textContent:'';if(!/약관|설명서|매뉴얼|사용 방법/.test(tt))return;
+  var h=a.getAttribute('href')||'';if(!h||h==='#none'||/\.(zip|exe|msi|hwp|xlsx?)(\?|$)/i.test(h))return;
+  e.preventDefault();pop(a.href,tt);},true);
+})();
 // 12-28 간편 구조계산: 계산 버튼을 누르면 이용 조건 창을 먼저 띄우고, 동의하면 웹 계산을 엶(한 번 동의하면 이 기기에서는 다시 안 물음)
 (function(){
  if(P!=='/pages/hj-str')return;
@@ -192,12 +215,12 @@ function laborDl(){
  var ag=document.querySelector('#skinMainSection .gx-acts .gx-ag');
  if(ag&&!ag.querySelector('.gx-nomu')){
   [].forEach.call(ag.querySelectorAll('.gx-a.pr'),function(x){x.classList.remove('pr');});
-  ag.insertAdjacentHTML('afterbegin','<a class="gx-a pr gx-nomu" href="https://gaseolpartner.vercel.app/nomu" target="_blank" rel="noopener"><i>▶️</i><span><b>노무 관리 웹 열기</b><small>휴대폰·PC 브라우저에서 바로 · 설치 없음</small></span><u>→</u></a>');
+  ag.insertAdjacentHTML('afterbegin','<a class="gx-a pr gx-nomu" href="https://gaseolpartner.vercel.app/nomu" target="_blank" rel="noopener"><i></i><span><b>노무 관리 웹 열기</b><small>휴대폰·PC 브라우저에서 바로 · 설치 없음</small></span><u>→</u></a>');
  }
  // 공수·작업일수 계산기로 가는 길 (12-02): 노무 페이지에서 바로 안 보였음
  if(ag&&!ag.querySelector('.gx-labor')){
   var nm=ag.querySelector('.gx-nomu');
-  var h='<a class="gx-a gx-labor" href="https://gaseolpartner.github.io/calculators/scaffold-labor-calculator.html" target="_blank" rel="noopener"><i>👷</i><span><b>비계 공수·작업일수 계산기</b><small>물량을 넣으면 몇 품, 며칠 걸리는지 · 무료 도구</small></span><u>→</u></a>';
+  var h='<a class="gx-a gx-labor" href="https://gaseolpartner.github.io/calculators/scaffold-labor-calculator.html" target="_blank" rel="noopener"><i></i><span><b>비계 공수·작업일수 계산기</b><small>물량을 넣으면 몇 품, 며칠 걸리는지 · 무료 도구</small></span><u>→</u></a>';
   if(nm)nm.insertAdjacentHTML('afterend',h);else ag.insertAdjacentHTML('afterbegin',h);
  }
  return document.querySelectorAll('a[data-gx="dl"]').length>0;
