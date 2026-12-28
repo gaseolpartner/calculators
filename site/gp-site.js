@@ -357,6 +357,7 @@ if(P===''){
   var GROUPS=[['수량·견적',['안전망 롤 수 계산기','물량·견적 계산기','중량·차량 대수 계산기','공수·작업일수 계산기','받은 견적 비교']],
               ['현장 안전 · 서류',['작업 전 점검표','시스템 설치 작업계획서','강풍·폭우 현장 알림','안전교육 3D 시뮬레이터']],
               ['현장 관리',['노무 관리 프로그램']]];
+  var KEEP=['물량·견적 계산기','안전망 롤 수 계산기','작업 전 점검표','시스템 설치 작업계획서','안전교육 3D 시뮬레이터','노무 관리 프로그램'];
   var css0=document.createElement('style');css0.id='gp-menu-css';
   css0.textContent='ul.navi_depth2 li.gp-mh{pointer-events:none;padding:0!important}ul.navi_depth2 li.gp-mh span{display:block;padding:10px 16px 4px;font-size:12px;font-weight:800;color:#B88A00;letter-spacing:.02em;font-family:Pretendard,"Malgun Gothic",sans-serif}'+
     'ul.navi_depth2 li.gp-mh:first-child span{padding-top:6px}ul.navi_depth2 li.gp-allfree{border-top:1px solid #eee;margin-top:6px}ul.navi_depth2 li.gp-allfree a{font-weight:800!important}';
@@ -385,10 +386,9 @@ if(P===''){
       ren(by['물량·견적 계산기'],'가수량·견적서 작성','https://gaseolpartner.github.io/calculators/');
       [['중량·차량 대수 계산기','truck-load-calculator'],['공수·작업일수 계산기','scaffold-labor-calculator'],['받은 견적 비교','quote-check']].forEach(function(x){if(by[x[0]])return;var c=tpl.cloneNode(true);ren(c,x[0],'https://gaseolpartner.github.io/calculators/'+x[1]+'.html');by[x[0]]=c;}); // 메뉴에 없던 도구 (12-26)
       if(!by['시스템 설치 작업계획서']&&by['작업 전 점검표']){var wp=by['작업 전 점검표'].cloneNode(true);ren(wp,'시스템 설치 작업계획서','https://gaseolpartner.github.io/calculators/work-plan.html');by['시스템 설치 작업계획서']=wp;}
-      GROUPS.forEach(function(g){
-        var h=tpl.cloneNode(false);h.className=(tpl.className?tpl.className+' ':'')+'gp-mh';h.innerHTML='<span>'+g[0]+'</span>';ul.appendChild(h);
-        g[1].forEach(function(name){if(by[name]){ul.appendChild(by[name]);delete by[name]}});
-      });
+      // 12-28 성훈: 메뉴가 너저분해 눈에 안 들어옴 → 묶음 제목 없이 6개만, 나머지는 '무료 도구 전체 보기' 안에서
+      KEEP.forEach(function(name){if(by[name]){ul.appendChild(by[name]);delete by[name]}});
+      GROUPS.forEach(function(g){g[1].forEach(function(name){if(by[name]){by[name].style.setProperty('display','none','important');ul.appendChild(by[name]);delete by[name]}});});
       Object.keys(by).forEach(function(k){if(k)ul.appendChild(by[k])}); // 새로 생긴 메뉴는 맨 아래에 그대로
       var all=tpl.cloneNode(true);all.classList.add('gp-allfree');var a=all.querySelector('a');
       a.textContent='무료 도구 전체 보기 →';a.setAttribute('href','/pages/calculators');a.removeAttribute('target');ul.appendChild(all);
