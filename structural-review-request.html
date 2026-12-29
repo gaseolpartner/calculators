@@ -369,7 +369,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                     <div class="checkbox-item"><input type="checkbox" id="t_etc" name="reviewType" value="기타 구조물" data-etc="1"><label for="t_etc">기타 구조물</label></div>
                 </div>
             </div>
-            <p class="info-text" style="color:#666;margin:-4px 0 0 120px;font-size:13px">여러 개 고를 수 있어요. 시스템 동바리·비계 말고도 거푸집·잭서포트·기둥밴드·인양·태양광·공장·근생·필로티 보강 등 검토를 받습니다.</p>
+            <p class="info-text" style="color:#666;margin:-4px 0 0 120px;font-size:13px">여러 개 고르실 수 있습니다. 잭서포트·기둥밴드·브라켓은 "지지대·부속", 공장·근생·필로티 보강은 "기타 구조물"을 골라 주세요.</p>
             </div>
         </div>
         
@@ -507,10 +507,8 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
             <textarea id="extraRequest" style="width: 100%; min-height: 100px; padding: 10px; border: 1px solid #ddd; border-radius: 4px; resize: vertical;" 
                       placeholder="기타 검토 요청사항을 입력하세요..."></textarea>
             <p class="info-text" style="color: #666; margin-top: 10px; background: #f0f0f0; padding: 10px; border-radius: 5px;">
-                <strong>다른 가설재 검토 의뢰 안내</strong><br>
-                잭서포트·기둥밴드·브라켓·작업대·안전발판·낙하물방호덕트 등은 위 검토구분에서 <b>지지대·부속</b> 또는 <b>기타 구조물</b>을 고르면 입력 칸이 나옵니다.<br>
-                그 밖에 전할 내용이 있으면 이 칸에 적어 주세요.<br>
-                <span style="color: #1B1B1B;">예시: "잭서포트 3.5m 높이, 2m 간격 설치 시 구조검토 요청"</span>
+                위에 없는 내용이나 꼭 확인하고 싶은 점을 적어 주세요.<br>
+                <span style="color: #1B1B1B;">예시: "잭서포트 높이 3.5m, 간격 2m로 세워도 되는지 봐 주세요."</span>
             </p>
         </div>
         
@@ -522,9 +520,10 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
                 <input type="file" id="attachments" name="attachments" multiple accept=".pdf,.dwg,.jpg,.jpeg,.png,.zip,.rar" style="padding: 10px;">
             </div>
             <p class="info-text" style="color: #1B1B1B; margin-top: 10px;">
-                ※ 파일 용량이 클 경우(10MB 이상) 이메일로 별도 전송 부탁드립니다.<br>
-                ※ 원도 도면(DWG, PDF 등)은 정확한 검토를 위해 반드시 첨부해주시기 바랍니다.<br>
-                ※ 여러 파일 선택 가능 (Ctrl+클릭 또는 Shift+클릭)
+                ※ 도면(DWG, PDF)이 있으면 함께 올려 주세요. 원본 도면이 있으면 더 정확하게 검토할 수 있습니다. 없으면 손 스케치나 현장 사진도 됩니다.<br>
+                ※ 한 번에 10개, 모두 합쳐 10MB까지 올라갑니다. 더 크면 이메일이나 카카오톡으로 보내 주세요.<br>
+                ※ PC에서는 Ctrl 키를 누른 채 여러 파일을 고르실 수 있습니다.<br>
+                ※ 보내 주신 자료는 견적 안내와 의뢰하신 업무에만 씁니다.
             </p>
             <div id="fileList" style="margin-top: 10px;"></div>
         </div>
