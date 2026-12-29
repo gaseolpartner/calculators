@@ -38,7 +38,8 @@
 /* 구조검토 의뢰서 '사이트에서 바로 접수' (덧붙이기만 — 기존 이메일·카카오톡·파일 저장 방법은 그대로)
  * 제출 방법 고르는 창에 4번째 버튼을 추가한다. 누르면 의뢰서 내용이 운영자 메일로 바로 전달된다.
  * 12-04: 고른 첨부파일도 함께 올린다 (저장소에 직접 올림 → 운영자 메일 첨부 + 관리자 화면에서 내려받기).
- *        파일이 기준(형식·10개·합계 10MB)을 넘거나 올리기에 실패하면 의뢰 내용만 접수하고, 완료 창에서 따로 보내 달라고 안내한다.
+ * 12-29: 파일마다 따로 올린다. 기준을 넘거나 실패한 파일만 빠지고, 빠진 파일은 이름까지 완료 창과 운영자 메일에 적는다.
+ *        (10MB 가 넘는 파일은 운영자 메일에 내려받기 주소로 간다)
  */
 (function () {
   'use strict';
@@ -48,26 +49,14 @@
 
   function track(name) { try { if (typeof window.gtag === 'function') window.gtag('event', name, { event_category: '구조검토' }); } catch (e) {} }
 
-  // 첨부파일 기준 — 파일 선택 칸(accept)·10MB 안내와 같은 값. 서버(api/review-request)도 같은 값으로 다시 확인한다
-  var FILE_EXT = ['pdf', 'dwg', 'jpg', 'jpeg', 'png', 'zip', 'rar'];
-  var MAX_FILES = 10, MAX_TOTAL = 10 * 1024 * 1024;
+  // 첨부파일 기준 (화면 안내용). 실제로 받을지는 서버(api/review-request)가 파일마다 정한다 → 값을 바꿀 때 서버와 함께
+  var ACCEPT = '.pdf,.dwg,.dxf,.jpg,.jpeg,.png,.zip,.rar,.xls,.xlsx,.hwp,.hwpx,.doc,.docx';
+  var MAX_FILE_MB = 50, MAX_TOTAL_MB = 100;
+  var WHY = { size: '파일 하나에 ' + MAX_FILE_MB + 'MB를 넘어요', total: '합계 ' + MAX_TOTAL_MB + 'MB를 넘어요', type: '받지 않는 형식이에요', empty: '빈 파일이에요', count: '10개를 넘어요', fail: '올리는 중에 끊겼어요' };
 
   function pickedFiles() {
     var fi = document.getElementById('attachments');
     return fi && fi.files ? Array.prototype.slice.call(fi.files) : [];
-  }
-  // 함께 보낼 수 없는 이유 ('' 이면 보낼 수 있음)
-  function fileBlock(files) {
-    if (files.length > MAX_FILES) return '파일이 ' + MAX_FILES + '개를 넘어요';
-    var total = 0;
-    for (var i = 0; i < files.length; i++) {
-      var m = /\.([A-Za-z0-9]{1,5})$/.exec(files[i].name || '');
-      if (!m || FILE_EXT.indexOf(m[1].toLowerCase()) < 0) return '올릴 수 없는 형식의 파일이 있어요 (' + files[i].name + ')';
-      if (!files[i].size) return '빈 파일이 있어요 (' + files[i].name + ')';
-      total += files[i].size;
-    }
-    if (total > MAX_TOTAL) return '파일 용량이 10MB를 넘어요';
-    return '';
   }
   function postJson(body) {
     return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -89,23 +78,30 @@
       })
       .catch(function (e) { if (again) throw e; return putFile(url, key, file, true); });
   }
-  // 고른 파일을 모두 올리고 uploadId 를 돌려줌. 하나라도 안 되면 실패(이유)로 끝냄 → 의뢰 내용만 접수하고 안내
+  // 고른 파일을 하나씩 올린다. 안 되는 파일은 miss 에 적고 나머지는 계속 올린다 → { id, miss:[{name,size,why}] }
   function uploadAll(files, btn) {
-    var why = fileBlock(files);
-    if (why) return Promise.resolve({ id: '', why: why });
+    var miss = [], sent = 0;
+    var lose = function (f, why) { miss.push({ name: f.name, size: f.size, why: why }); };
     return postJson({ action: 'prepare', website: '', files: files.map(function (f) { return { name: f.name, size: f.size }; }) })
       .then(function (res) {
-        if (!res.ok || !res.j.uploadId || !res.j.uploads || res.j.uploads.length !== files.length) return { id: '', why: '파일을 올리지 못했어요' };
+        var ups = res.j && res.j.uploads;
+        if (!res.ok || !ups || ups.length !== files.length) { files.forEach(function (f) { lose(f, 'fail'); }); return { id: '', miss: miss }; }
         var chain = Promise.resolve();
         files.forEach(function (f, i) {
+          if (!ups[i].url) { lose(f, ups[i].skip || 'fail'); return; }
           chain = chain.then(function () {
-            btn.innerHTML = '<div style="font-size:30px;margin-bottom:10px">⏳</div>파일 올리는 중… ' + (i + 1) + '/' + files.length;
-            return putFile(res.j.uploads[i].url, res.j.key || '', f, false);
+            btn.innerHTML = '<div style="font-size:30px;margin-bottom:10px">⏳</div>파일 올리는 중… ' + (i + 1) + '/' + files.length +
+              '<div style="font-size:14px;margin-top:10px;color:#F2B705">' + (f.size / 1024 / 1024).toFixed(1) + 'MB · 창을 닫지 마세요</div>';
+            return putFile(ups[i].url, res.j.key || '', f, false).then(function () { sent++; }, function () { lose(f, 'fail'); });
           });
         });
-        return chain.then(function () { return { id: res.j.uploadId, why: '' }; });
+        return chain.then(function () { return { id: sent ? res.j.uploadId : '', miss: miss }; });
       })
-      .catch(function () { return { id: '', why: '파일을 올리지 못했어요' }; });
+      .catch(function () { return { id: '', miss: files.map(function (f) { return { name: f.name, size: f.size, why: 'fail' }; }) }; });
+  }
+  // 의뢰서 본문에 붙는 '10MB 초과 → 이메일로 별도 전송' 두 줄은 바로 접수에는 맞지 않으므로 뺀다 (이메일로 보내기에는 그대로)
+  function directText(fd) {
+    return String(window.generateEmailBody(fd)).replace(/\n※ 파일 용량이 10MB를 초과[^\n]*\n(※ 원도 도면[^\n]*\n?)?/, '\n');
   }
 
   function send(fd, btn) {
@@ -115,17 +111,17 @@
     btn.disabled = true; var old = btn.innerHTML;
     btn.innerHTML = '<div style="font-size:30px;margin-bottom:10px">⏳</div>보내는 중…';
     var files = pickedFiles();
-    var up = files.length ? uploadAll(files, btn) : Promise.resolve({ id: '', why: '' });
-    var upRes = { id: '', why: '' };
+    var up = files.length ? uploadAll(files, btn) : Promise.resolve({ id: '', miss: [] });
+    var upRes = { id: '', miss: [] };
     up.then(function (u) {
       upRes = u;
       btn.innerHTML = '<div style="font-size:30px;margin-bottom:10px">⏳</div>보내는 중…';
       return postJson({
-        text: window.generateEmailBody(fd),
+        text: directText(fd),
         company: (fd.프로젝트정보 && fd.프로젝트정보.업체명) || (fd.발신정보 && fd.발신정보.회사) || '',
         site: (fd.프로젝트정보 && fd.프로젝트정보.현장명) || '',
         phone: phone, website: '',
-        uploadId: u.id, fileCount: u.id ? files.length : 0
+        uploadId: u.id, fileCount: files.length, missing: u.miss
       });
     })
       .then(function (res) {
@@ -139,7 +135,7 @@
           var m = document.querySelector('div[style*="position: fixed"]'); if (m) m.remove();
           // 서버가 실제로 받은 파일 수(res.j.files)를 기준으로 안내한다
           var got = upRes.id ? (Number(res.j.files) || 0) : 0;
-          done(res.j.receipt || '', phone, { picked: files.length, got: got, why: upRes.why });
+          done(res.j.receipt || '', phone, { picked: files.length, got: got, miss: upRes.miss });
         } else { throw new Error((res.j && res.j.error) || '접수 실패'); }
       })
       .catch(function () {
@@ -151,7 +147,7 @@
   // 접수 완료 창: 접수번호 + 진행 상황 조회 링크 (접수번호가 없으면 예전처럼 안내만)
   var STATUS = 'https://gaseolpartner.github.io/calculators/review-status.html';
   function done(receipt, phone, fl) {
-    fl = fl || { picked: 0, got: 0, why: '' };
+    fl = fl || { picked: 0, got: 0, miss: [] };
     var notSent = fl.picked - fl.got; // 함께 가지 못한 파일 수
     var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
     var w = document.createElement('div');
@@ -164,7 +160,7 @@
       '<div style="font-size:21px;font-weight:800">의뢰서가 접수됐어요</div>' +
       '<div style="margin-top:8px;font-size:15px;color:#555;line-height:1.55">영업일 기준 <b style="color:#1B1B1B">하루 안에</b> 견적을 안내해 드려요.<br>연락처 ' + esc(phone) + ' 로 연락드립니다.</div>' +
       (fl.got ? '<div style="margin-top:12px;background:#FFF6D6;border:1px solid #F2B705;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.55;text-align:left"><b>📎 파일 ' + fl.got + '개도 함께 접수됐어요.</b></div>' : '') +
-      (notSent > 0 ? '<div style="margin-top:12px;background:#FFF6D6;border:1px solid #F2B705;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.55;text-align:left"><b>📎 고른 파일 ' + (fl.got ? '중 ' : '') + notSent + '개는 함께 가지 않았어요.</b>' + (fl.why ? '<br>' + esc(fl.why) + '.' : '') + '<br>도면·사진은 <a href="https://pf.kakao.com/_xovuVG/chat" target="_blank" rel="noopener" style="color:#1B1B1B;font-weight:800">카톡</a> 또는 메일(hj_str@naver.com)로 보내 주세요. 접수번호를 같이 적어 주시면 바로 찾습니다.</div>' : '') +
+      (notSent > 0 ? '<div style="margin-top:12px;background:#FFF6D6;border:1px solid #F2B705;border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.55;text-align:left"><b>📎 고른 파일 ' + (fl.got ? '중 ' : '') + notSent + '개는 함께 가지 않았어요.</b>' + fl.miss.map(function (m) { return '<br>· <span style="word-break:break-all">' + esc(m.name) + '</span>: ' + esc(WHY[m.why] || WHY.fail); }).join('') + '<br>도면·사진은 <a href="https://pf.kakao.com/_xovuVG/chat" target="_blank" rel="noopener" style="color:#1B1B1B;font-weight:800">카톡</a> 또는 메일(hj_str@naver.com)로 보내 주세요. 접수번호를 같이 적어 주시면 바로 찾습니다.</div>' : '') +
       (receipt ? '<div style="margin:18px 0 6px;font-size:13px;color:#777">접수번호</div>' +
         '<div style="display:flex;gap:8px;justify-content:center;align-items:center"><span class="gprs-no" style="font-size:24px;font-weight:900;letter-spacing:.5px">' + esc(receipt) + '</span>' +
         '<button type="button" class="gprs-copy" style="border:1px solid #ccc;background:#fff;border-radius:8px;padding:6px 10px;font-size:13px;font-weight:700;cursor:pointer">복사</button></div>' +
@@ -180,6 +176,31 @@
     try { localStorage.setItem('gp_review_last', JSON.stringify({ r: receipt, t: Date.now() })); } catch (e) {}
     setTimeout(function () { try { w.querySelector('a').focus(); } catch (e) {} }, 50);
   }
+
+  // 파일 칸 안내를 새 기준에 맞춘다. 의뢰서(html)는 빌드도구가 다시 만들 수 있어 여기서 바꾼다
+  function fileGuide() {
+    var fi = document.getElementById('attachments');
+    if (!fi) return;
+    fi.setAttribute('accept', ACCEPT);
+    document.querySelectorAll('.info-text').forEach(function (p) {
+      if (p.innerHTML.indexOf('모두 합쳐 10MB까지') < 0) return;
+      p.innerHTML = p.innerHTML.replace('모두 합쳐 10MB까지', '파일 하나에 ' + MAX_FILE_MB + 'MB, 모두 합쳐 ' + MAX_TOTAL_MB + 'MB까지');
+    });
+    // 화면의 원래 목록이 그려진 다음에 '10MB 초과' 경고만 새 기준으로 바꾼다
+    fi.addEventListener('change', function () {
+      var list = document.getElementById('fileList');
+      if (!list) return;
+      list.querySelectorAll('span').forEach(function (sp) {
+        if (sp.textContent.indexOf('10MB를 초과') < 0) return;
+        var big = pickedFiles().filter(function (f) { return f.size > MAX_FILE_MB * 1024 * 1024; }).length;
+        var sum = pickedFiles().reduce(function (a, f) { return a + f.size; }, 0) > MAX_TOTAL_MB * 1024 * 1024;
+        if (big) sp.textContent = '⚠️ ' + MAX_FILE_MB + 'MB가 넘는 파일 ' + big + '개는 함께 가지 않아요. 접수한 뒤 따로 보내 주세요.';
+        else if (sum) sp.textContent = '⚠️ 합계 ' + MAX_TOTAL_MB + 'MB를 넘는 파일은 함께 가지 않아요. 접수한 뒤 따로 보내 주세요.';
+        else { if (sp.parentNode) sp.parentNode.style.color = '#27ae60'; sp.style.color = '#27ae60'; sp.textContent = '「바로 접수」로 함께 보낼 수 있어요.'; }
+      });
+    });
+  }
+  if (document.readyState === 'complete') fileGuide(); else window.addEventListener('load', fileGuide);
 
   window.showSubmitModal = function (formData) {
     orig.apply(this, arguments);
