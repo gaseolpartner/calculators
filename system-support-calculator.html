@@ -1288,6 +1288,7 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
         // 전역 변수
         let currentStructureType = 'wall';
         let calculatedMaterials = {};
+        let calculated = { volume: 0, type: 'wall', workHeight: 0, totalWeight: 0 }; // 마지막으로 계산한 조건
         let priceData = {};
         let savedCalculations = [];
         let selectedDataIndices = [];
@@ -1646,7 +1647,7 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             const volume = parseFloat(document.getElementById('volume').value);
             const height = parseFloat(document.getElementById('height').value);
             const slabThk = parseFloat(document.getElementById('slabThk').value);
-            const beamThk = parseFloat(document.getElementById('beamThk').value);
+            const beamThk = parseFloat(document.getElementById('beamThk').value) || 0;
             const safetyRate = parseFloat(document.getElementById('safetyRate').value) / 100;
             
             // 유효성 검사
@@ -1660,6 +1661,10 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             // C2: 층고, C3: 슬라브, C4: 보, C5: 합판(12), C6: 장선1(50), C7: 장선2(0)
             // E2: 멍에(125), E3: 헤드베이스(300), E4: 잭베이스(300), E5: 소켓(120)
             const workHeight = height - slabThk - beamThk - 12 - 50 - 0 - 125 - 300 - 300 - 120;
+            if (workHeight <= 0) {
+                alert('실작업 높이가 0보다 작아서 계산할 수 없습니다. 층고, 슬라브 두께, 보 두께를 확인해주세요.');
+                return;
+            }
             
             // 헤드잭 높이는 실제로 305.5mm 사용
             const headerHeight = 305.5;
@@ -1756,6 +1761,9 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             
             // 전역 변수에 저장
             calculatedMaterials = materials;
+            calculated = { volume: volume, type: currentStructureType, height: height, slabThk: slabThk, beamThk: beamThk, workHeight: workHeight, totalWeight: totalWeight };
+            priceData = {};
+            document.querySelectorAll('.price-column, .price-summary').forEach(el => el.style.display = 'none'); // 앞 계산의 금액 숨김
             
             // 결과 표시
             displayResults(materials, volume, workHeight, totalWeight, structureData.name);
@@ -1787,6 +1795,15 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
                 }
             });
         }
+        
+        // 단가 칸을 고치면 바로 기억 (견적서·다시 계산할 때 고친 값 사용)
+        document.getElementById('priceInputGrid').addEventListener('input', function(e) {
+            const material = e.target.id.replace(/^(basic|daily)_/, '');
+            savedPriceInputs[material] = {
+                basic: parseFloat(document.getElementById(`basic_${material}`).value) || 0,
+                daily: parseFloat(document.getElementById(`daily_${material}`).value) || 0
+            };
+        });
         
         // 단가 섹션 토글
         function togglePriceSection() {
@@ -1843,7 +1860,7 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             updatePriceDisplay(totalPrice, totalBasic, totalRental);
 
             // Google Analytics 데이터 전송
-    const structureType = materialRatios[currentStructureType].name;
+    const structureType = materialRatios[calculated.type].name;
     sendPriceAnalytics(structureType, calculatedMaterials, totalPrice, usageDays);
         }
         
@@ -1859,7 +1876,7 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             });
 
             // 총 금액 표시
-            const volume = parseFloat(document.getElementById('volume').value);
+            const volume = calculated.volume;
             document.getElementById('totalPrice').textContent = totalPrice.toLocaleString() + '원';
 
             // ㎥당 기본료 평균
@@ -1875,9 +1892,9 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             
             // 테이블 다시 그리기
             displayResults(calculatedMaterials, volume, 
-                parseFloat(document.getElementById('workHeight').textContent) * 1000,
-                parseFloat(document.getElementById('totalWeight').textContent.replace('톤', '')) * 1000,
-                materialRatios[currentStructureType].name,
+                calculated.workHeight,
+                calculated.totalWeight,
+                materialRatios[calculated.type].name,
                 true);
         }
         
@@ -2019,9 +2036,9 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             var projectName = prompt('현장명을 입력하세요:', '');
             if (!projectName) return;
 
-            var volume = parseFloat(document.getElementById('volume').value) || 0;
+            var volume = calculated.volume;
             var usageDays = parseInt(document.getElementById('usageDays').value) || 30;
-            var structureName = materialRatios[currentStructureType].name;
+            var structureName = materialRatios[calculated.type].name;
 
             var totalAmount = 0;
             var itemsHTML = '';
@@ -2136,7 +2153,7 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             }
             
             const priceDataToLoad = JSON.parse(savedData);
-            savedPriceInputs = priceDataToLoad;
+            savedPriceInputs = Object.assign({}, savedPriceInputs, priceDataToLoad); // 저장에 없는 자재는 원래 단가 유지
             
             Object.keys(priceDataToLoad).forEach(material => {
                 const basicInput = document.getElementById(`basic_${material}`);
@@ -2240,17 +2257,17 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
                 return;
             }
             
-            var sectionName = prompt('구간명을 입력하세요:', materialRatios[currentStructureType].name + ' 구간');
+            var sectionName = prompt('구간명을 입력하세요:', materialRatios[calculated.type].name + ' 구간');
             if (!sectionName) return;
             
-            var volume = parseFloat(document.getElementById('volume').value) || 0;
+            var volume = calculated.volume;
             var usageDays = parseInt(document.getElementById('usageDays').value) || 30;
             
             var section = {
                 id: Date.now(),
                 name: sectionName,
-                structureType: currentStructureType,
-                structureName: materialRatios[currentStructureType].name,
+                structureType: calculated.type,
+                structureName: materialRatios[calculated.type].name,
                 volume: volume,
                 usageDays: usageDays,
                 materials: JSON.parse(JSON.stringify(calculatedMaterials)),
@@ -2469,11 +2486,11 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             const currentData = {
                 id: Date.now(),
                 date: new Date().toLocaleString(),
-                structure: materialRatios[currentStructureType].name,
-                volume: parseFloat(document.getElementById('volume').value),
-                height: parseFloat(document.getElementById('height').value),
-                slabThk: parseFloat(document.getElementById('slabThk').value),
-                beamThk: parseFloat(document.getElementById('beamThk').value),
+                structure: materialRatios[calculated.type].name,
+                volume: calculated.volume,
+                height: calculated.height,
+                slabThk: calculated.slabThk,
+                beamThk: calculated.beamThk,
                 materials: calculatedMaterials,
                 priceData: priceData,
                 usageDays: parseInt(document.getElementById('usageDays').value) || 30
@@ -2643,6 +2660,30 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             };
         }
         
+        // 취합 결과 엑셀 내보내기
+        function exportCombinedToExcel() {
+            const data = window.combinedExportData;
+            if (!data) return;
+            
+            let csv = '\ufeff시스템 동바리 취합 결과\n';
+            csv += `취합 구조:,"${data.structures.join(' + ')}"\n`;
+            csv += `총 공루베:,${data.totalVolume}㎥\n\n`;
+            csv += '품명,규격,총수량,단위중량(kg),총중량(kg)\n';
+            Object.keys(materialNames).forEach(key => {
+                const item = data.materials[key];
+                if (item && item.quantity > 0) {
+                    csv += `"${materialNames[key]}",${key},${item.quantity},${item.unitWeight.toFixed(1)},${item.weight.toFixed(0)}\n`;
+                }
+            });
+            csv += `합계,,,,${data.totalWeight.toFixed(0)}\n`;
+            
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `시스템동바리_취합결과_${new Date().toISOString().slice(0,10)}.csv`;
+            link.click();
+        }
+        
         // 디버그 모드 토글
         function toggleDebug() {
             // 디버그 기능 제거됨
@@ -2655,8 +2696,8 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
         
         // 엑셀 내보내기
         function exportToExcel() {
-            const structureName = materialRatios[currentStructureType].name;
-            const volume = document.getElementById('volume').value;
+            const structureName = materialRatios[calculated.type].name;
+            const volume = calculated.volume;
             const usageDays = document.getElementById('usageDays').value;
             const showPrice = Object.keys(priceData).length > 0;
             
@@ -2682,7 +2723,11 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             const rows = document.querySelectorAll('#detailTableBody tr');
             rows.forEach(row => {
                 const cells = row.querySelectorAll('td');
-                const rowData = Array.from(cells).map(cell => cell.textContent);
+                const rowData = [];
+                cells.forEach(cell => {
+                    rowData.push('"' + cell.textContent.trim().replace(/"/g, '""') + '"');   // 156,000 같은 쉼표가 칸을 나누지 않게
+                    for (let i = 1; i < cell.colSpan; i++) rowData.push('');
+                });
                 csv += rowData.join(',') + '\n';
             });
             

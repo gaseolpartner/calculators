@@ -1303,6 +1303,8 @@ tr[style*="background: rgb(27, 27, 27)"] td,tr[style*="background: #1B1B1B" i] t
         let calculatedMaterials = {};
         let priceData = {};
         let savedPriceInputs = {}; // 단가 입력값 저장용
+        let calculatedArea = 0; // 마지막으로 계산한 면적
+        let calculatedType = 'general-frame'; // 마지막으로 계산한 비계 종류
         
         // Google Analytics 데이터 전송 함수
 function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
@@ -1655,6 +1657,9 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             
             // 재료별 수량 계산
             calculatedMaterials = {};
+            calculatedArea = area;
+            calculatedType = currentType;
+            document.querySelectorAll('.price-column, .price-summary').forEach(el => el.style.display = 'none'); // 앞 계산의 금액 숨김
             let verticalTotal = 0;
             let horizontalTotal = 0;
             let jackTotal = 0;
@@ -1782,6 +1787,15 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             }
         }
         
+        // 단가 칸을 고치면 바로 기억 (견적서·엑셀·다시 계산할 때 고친 값 사용)
+        document.getElementById('priceInputGrid').addEventListener('input', function(e) {
+            const key = e.target.id.replace(/^(basic|daily)-/, '');
+            savedPriceInputs[key] = {
+                basic: parseFloat(document.getElementById(`basic-${key}`).value) || 0,
+                daily: parseFloat(document.getElementById(`daily-${key}`).value) || 0
+            };
+        });
+        
         // 단가 섹션 토글
         function togglePriceSection() {
             const container = document.getElementById('priceInputContainer');
@@ -1827,7 +1841,7 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
 
             // 총계 표시
             document.getElementById('totalPrice').textContent = `₩ ${totalPrice.toLocaleString()}`;
-            const area = parseFloat(document.getElementById('area').value);
+            const area = calculatedArea;
             const pricePerM2 = Math.round(totalPrice / area);
             const basicPerM2 = Math.round(totalBasic / area);
             const rentalPerM2 = Math.round(totalRental / area);
@@ -1840,7 +1854,7 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             document.querySelectorAll('.price-summary').forEach(el => el.style.display = '');
         
             // Google Analytics 데이터 전송
-    const structureType = scaffoldData[currentType].name;
+    const structureType = scaffoldData[calculatedType].name;
     sendPriceAnalytics(structureType, calculatedMaterials, totalPrice, usageDays);
         
         }
@@ -1855,8 +1869,8 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
                 
                 if (basicInput && dailyInput) {
                     priceData[key] = {
-                        basic: parseInt(basicInput.value) || 0,
-                        daily: parseInt(dailyInput.value) || 0
+                        basic: parseFloat(basicInput.value) || 0,
+                        daily: parseFloat(dailyInput.value) || 0
                     };
                 }
             }
@@ -1982,9 +1996,9 @@ function sendPriceAnalytics(structureType, materials, totalPrice, usageDays) {
             var projectName = prompt('현장명을 입력하세요:', '');
             if (!projectName) return;
 
-            var area = parseFloat(document.getElementById('area').value) || 0;
+            var area = calculatedArea;
             var usageDays = parseInt(document.getElementById('usageDays').value) || 30;
-            var structureName = scaffoldData[currentType].name;
+            var structureName = scaffoldData[calculatedType].name;
 
             var totalAmount = 0;
             var itemsHTML = '';
