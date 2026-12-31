@@ -97,7 +97,7 @@ function txt(root,map){if(!root)return;var w=document.createTreeWalker(root,Node
 function btnByText(root,re){var a=root?root.querySelectorAll('a'):[];for(var i=0;i<a.length;i++){if(re.test(a[i].textContent))return a[i];}return null;}
 function setBtn(a,text,href,blank){if(!a)return;a.textContent=text;a.setAttribute('href',href);if(blank){a.target='_blank';a.rel='noopener';}else{a.removeAttribute('target');}}
 function form(o){var f=null;blocks().forEach(function(x){if(!f&&x.querySelector('button.form_send'))f=x;});if(!f||f.getAttribute('data-gpp'))return;var t=f.querySelectorAll('.form_title');var inp=f.querySelectorAll('input:not([type=hidden]):not([type=checkbox]),textarea');
- for(var i=0;i<t.length&&i<o.labels.length;i++){var rq=[].some.call(t[i].querySelectorAll('*'),function(c){return !/[0-9A-Za-z가-힣]/.test(c.textContent);});t[i].textContent=o.labels[i];if(rq)t[i].insertAdjacentHTML('beforeend',' <em style="color:#B3261E;font-style:normal;font-weight:800" title="꼭 적어 주세요">*</em>');} // 빌더의 필수 표시(이름 옆 빨간 체크)는 글자를 바꿀 때 지워지므로 * 로 다시 넣음 (12-31)
+ for(var i=0;i<t.length&&i<o.labels.length;i++){t[i].textContent=o.labels[i];if((o.req||[]).indexOf(i)>=0)t[i].insertAdjacentHTML('beforeend',' <em style="color:#B3261E;font-style:normal;font-weight:800" title="꼭 적어 주세요">*</em>');} // 빌더의 필수 표시(이름 옆 빨간 체크)는 글자를 바꿀 때 지워지므로 * 로 다시 넣음. 빌더가 모든 칸에 숨은 표시를 두어 자동으로 못 가리므로 req 에 번호로 적음 (2027-01-01)
  for(var j=0;j<inp.length&&j<o.ph.length;j++){inp[j].placeholder=o.ph[j];}
  var s=f.querySelector('button.form_send');if(s)s.textContent=o.send;
  var d=f.querySelector('.form_info_desc');if(d)d.innerHTML='<p style="font-size:17px;color:#666;line-height:1.6">'+o.desc+'</p>';
@@ -203,7 +203,7 @@ function page(){
  if(P==='/pages/purchase'){
   setBtn(btnByText(b[0],/매뉴얼/),'매뉴얼·다운로드 보기','/pages/support2',false);
   txt(b[1],[['사용 견적서 및 요청서에 맞춰 작성 하여 보내주십시오','견적서를 작성해 보내 드립니다'],['구매 게시판','아래 구매 요청서'],['3.결제','3. 결제'],['결제가 완료 후 설치 파일 및 라이선스, 계산서등 납품 받게 됩니다','결제가 끝나면 설치 파일·라이선스·계산서를 보내 드립니다']]);
-  form({match:/구매 요청서/,labels:['성함 (회사명)','이메일','연락처','요청 내용'],ph:['예) 홍길동 / ○○건설','답변 받으실 이메일','010-0000-0000','더 알려 주실 내용이 있으면 적어 주세요'],send:'구매 요청 보내기',desc:'작성해 주시면 확인 후 견적서와 함께 연락드립니다.'});
+  form({match:/구매 요청서/,req:[0],labels:['성함 (회사명)','이메일','연락처','요청 내용'],ph:['예) 홍길동 / ○○건설','답변 받으실 이메일','010-0000-0000','더 알려 주실 내용이 있으면 적어 주세요'],send:'구매 요청 보내기',desc:'작성해 주시면 확인 후 견적서와 함께 연락드립니다.'});
   picker();
  }
  if(P==='/pages/structure'){
