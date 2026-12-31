@@ -106,6 +106,38 @@ function form(o){var f=null;blocks().forEach(function(x){if(!f&&x.querySelector(
 // 가격 페이지 그림의 오타(SORFTWARE)를 고친 그림으로 (12-31). 그림 파일 번호를 모르므로 '제품 규정' 글이 있는 칸의 그림을 바꿈
 function pic(){var n='https://gaseolpartner.github.io/calculators/site/img/purchase-program.png',b=findBlock(/제품 규정/);if(!b)return;
  [].forEach.call(b.querySelectorAll('*'),function(e){if(e.tagName==='IMG'){if(/\/file\/\d+/.test(e.getAttribute('src')||'')){e.src=n;e.removeAttribute('srcset');}}else if(/\/file\/\d+/.test(getComputedStyle(e).backgroundImage||''))e.style.setProperty('background-image','url("'+n+'")','important');});}
+/* 구매 요청서 고르는 칸 (2027-01): CAD·기간·코드 수를 누르면 금액이 나오고, 고른 내용이 '요청 내용' 맨 위 한 줄로 들어감.
+ * 가격이 바뀌면 PRICE 와 gp-site.js 의 BUYQ, 가격 페이지를 함께 고칠 것. */
+var PRICE={m:200000,y:2160000},PTAG='[구매 선택] ';
+function picker(){var f=null;blocks().forEach(function(x){if(!f&&x.querySelector('button.form_send'))f=x;});if(!f||f.querySelector('#gpp-pick'))return;
+ var ta=f.querySelector('textarea'),send=f.querySelector('button.form_send'),inp=f.querySelectorAll('input:not([type=hidden]):not([type=checkbox])');if(!ta||!send||inp.length<3)return;
+ var S={cad:'',term:'',n:1};
+ var won=function(v){return String(Math.round(v)).replace(/\B(?=(\d{3})+(?!\d))/g,',')+'원';};
+ var chips=function(k,a){return '<div class="gpk-c" role="group">'+a.map(function(x){return '<button type="button" data-k="'+k+'" data-v="'+x[0]+'" aria-pressed="false">'+x[1]+'</button>';}).join('')+'</div>';};
+ var st=document.createElement('style');st.textContent='#gpp-pick{max-width:1140px;margin:0 auto 26px;padding:22px 20px;box-sizing:border-box;background:#fff;border:1.5px solid #E3E3E3;border-radius:14px;color:#1b1b1b;text-align:left;word-break:keep-all}#gpp-pick .q{font-size:16px;font-weight:800;margin:0 0 8px}#gpp-pick .q small{font-size:14px;font-weight:400;color:#666;margin-left:6px}#gpp-pick .gpk-c{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}#gpp-pick button{min-height:46px;padding:0 16px;border:1.5px solid #cfcfcf;border-radius:10px;background:#fff;color:#1b1b1b;font-size:16px;font-weight:700;cursor:pointer}#gpp-pick button[aria-pressed=true]{background:#F2B705;border-color:#1b1b1b}#gpp-pick .gpk-n{display:flex;align-items:center;gap:10px;margin:0 0 20px}#gpp-pick .gpk-n b{min-width:56px;text-align:center;font-size:18px}#gpp-pick .gpk-t{background:#F6F6F4;border-radius:10px;padding:14px 16px;font-size:15px;line-height:1.7}#gpp-pick .gpk-t b{font-size:21px}#gpk-e{color:#B3261E;font-size:15px;font-weight:700;margin:12px 0 0;text-align:left}#gpk-e:empty{display:none}';
+ document.head.appendChild(st);
+ var d=el('<div id="gpp-pick"><p class="q">쓰실 CAD</p>'+chips('cad',[['AutoCAD','AutoCAD'],['ZWCAD','ZWCAD'],['BricsCAD','BricsCAD'],['GstarCAD','GstarCAD'],['CADian','CADian'],['상담 후 결정','아직 몰라요']])
+  +'<p class="q">구매 기간</p>'+chips('term',[['월','월 · '+won(PRICE.m)],['연','연 · '+won(PRICE.y)+' (10% 할인)']])
+  +'<p class="q">쓰실 분 수<small>코드 1개로 PC 2대까지 등록돼요. 동시에 쓰는 것은 안 돼요.</small></p><div class="gpk-n"><button type="button" data-d="-1" aria-label="한 명 줄이기">−</button><b aria-live="polite">1명</b><button type="button" data-d="1" aria-label="한 명 늘리기">+</button></div>'
+  +'<div class="gpk-t" aria-live="polite"></div></div>');
+ var ul=(inp[0].closest('ul')||inp[0].closest('dl')||inp[0].parentNode);ul.parentNode.insertBefore(d,ul);
+ var e=el('<p id="gpk-e" role="alert"></p>');send.parentNode.insertBefore(e,send);
+ function sum(){var b=PRICE[S.term==='연'?'y':'m']*S.n;return {b:b,v:b*1.1};}
+ function line(){if(!S.cad||!S.term)return '';var s=sum();return PTAG+'CAD: '+S.cad+' / 기간: '+S.term+' / 코드 '+S.n+'개 / 예상 금액 '+won(s.b)+' (VAT 별도), '+won(s.v)+' (VAT 포함)';}
+ function draw(){[].forEach.call(d.querySelectorAll('button[data-k]'),function(x){x.setAttribute('aria-pressed',S[x.getAttribute('data-k')]===x.getAttribute('data-v')?'true':'false');});
+  d.querySelector('.gpk-n b').textContent=S.n+'명';var s=sum();
+  d.querySelector('.gpk-t').innerHTML=S.term?(S.term==='연'?'1년':'한 달')+' 금액 <b>'+won(s.b)+'</b> (VAT 별도)<br>VAT 포함 '+won(s.v)+' · 정확한 금액은 견적서로 보내 드려요':'구매 기간을 고르시면 금액이 나와요';
+  var rest=ta.value.split('\n').filter(function(x){return x.indexOf(PTAG)!==0;}).join('\n'),l=line();
+  var v=l?l+(rest?'\n'+rest:'\n'):rest;if(v!==ta.value){ta.value=v;['input','change'].forEach(function(n){ta.dispatchEvent(new Event(n,{bubbles:true}));});}
+  e.textContent='';}
+ d.addEventListener('click',function(ev){var x=ev.target.closest('button');if(!x)return;ev.preventDefault();if(x.getAttribute('data-k'))S[x.getAttribute('data-k')]=x.getAttribute('data-v');else S.n=Math.min(50,Math.max(1,S.n+Number(x.getAttribute('data-d'))));draw();});
+ function miss(){var v=function(i){return inp[i].value.trim();};
+  if(!S.cad)return ['쓰실 CAD를 골라 주세요. 모르시면 ‘아직 몰라요’를 누르시면 돼요.',d];if(!S.term)return ['월과 연 중에서 골라 주세요.',d];
+  if(!v(0))return ['성함이나 회사명을 적어 주세요.',inp[0]];if(!v(1)&&!v(2))return ['답을 드릴 이메일이나 연락처를 하나는 적어 주세요.',inp[1]];
+  if(v(1)&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v(1)))return ['이메일 주소를 다시 확인해 주세요.',inp[1]];
+  if(v(2)&&v(2).replace(/\D/g,'').length<9)return ['연락처 숫자를 다시 확인해 주세요.',inp[2]];return null;}
+ document.addEventListener('click',function(ev){if(!ev.target.closest||ev.target.closest('button.form_send')!==send)return;var m=miss();if(!m){draw();return;}ev.preventDefault();ev.stopImmediatePropagation();e.textContent=m[0];if(m[1]===d)d.scrollIntoView({behavior:'smooth',block:'center'});else m[1].focus();},true);
+ draw();}
 var VID=function(id,t){return '<a class="gpp-v" href="https://www.youtube.com/watch?v='+id+'" target="_blank" rel="noopener"><span class="gpp-vt"><img src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg" alt="" loading="lazy"><i>▶</i></span><b>'+t+'</b></a>';};
 function intro(){
  if(document.getElementById('gpp-intro'))return true;var b=blocks();if(b.length<5)return false;
@@ -171,7 +203,8 @@ function page(){
  if(P==='/pages/purchase'){
   setBtn(btnByText(b[0],/매뉴얼/),'매뉴얼·다운로드 보기','/pages/support2',false);
   txt(b[1],[['사용 견적서 및 요청서에 맞춰 작성 하여 보내주십시오','견적서를 작성해 보내 드립니다'],['구매 게시판','아래 구매 요청서'],['3.결제','3. 결제'],['결제가 완료 후 설치 파일 및 라이선스, 계산서등 납품 받게 됩니다','결제가 끝나면 설치 파일·라이선스·계산서를 보내 드립니다']]);
-  form({match:/구매 요청서/,labels:['성함 (회사명)','이메일','연락처','요청 내용'],ph:['예) 홍길동 / ○○건설','답변 받으실 이메일','010-0000-0000','사용할 CAD 종류, 사용 기간(월/년), 인원 수를 적어 주세요'],send:'구매 요청 보내기',desc:'작성해 주시면 확인 후 견적서와 함께 연락드립니다.'});
+  form({match:/구매 요청서/,labels:['성함 (회사명)','이메일','연락처','요청 내용'],ph:['예) 홍길동 / ○○건설','답변 받으실 이메일','010-0000-0000','더 알려 주실 내용이 있으면 적어 주세요'],send:'구매 요청 보내기',desc:'작성해 주시면 확인 후 견적서와 함께 연락드립니다.'});
+  picker();
  }
  if(P==='/pages/structure'){
   var a=btnByText(b[0],/필수/);if(a&&!a.getAttribute('data-gpp')){a.textContent='의뢰 방법 보기 ↓';a.setAttribute('href','#');a.removeAttribute('target');a.setAttribute('data-gpp','1');a.addEventListener('click',function(e){e.preventDefault();var t=blocks()[1];if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});}
