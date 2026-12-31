@@ -97,7 +97,7 @@ function txt(root,map){if(!root)return;var w=document.createTreeWalker(root,Node
 function btnByText(root,re){var a=root?root.querySelectorAll('a'):[];for(var i=0;i<a.length;i++){if(re.test(a[i].textContent))return a[i];}return null;}
 function setBtn(a,text,href,blank){if(!a)return;a.textContent=text;a.setAttribute('href',href);if(blank){a.target='_blank';a.rel='noopener';}else{a.removeAttribute('target');}}
 function form(o){var f=null;blocks().forEach(function(x){if(!f&&x.querySelector('button.form_send'))f=x;});if(!f||f.getAttribute('data-gpp'))return;var t=f.querySelectorAll('.form_title');var inp=f.querySelectorAll('input:not([type=hidden]):not([type=checkbox]),textarea');
- for(var i=0;i<t.length&&i<o.labels.length;i++){var mk=[].filter.call(t[i].children,function(c){return !/[0-9A-Za-z가-힣]/.test(c.textContent)||/^\s*필수\s*$/.test(c.textContent);});t[i].textContent=o.labels[i];mk.forEach(function(c){t[i].appendChild(c);});} // 필수 표시(*)는 남김 (12-31)
+ for(var i=0;i<t.length&&i<o.labels.length;i++){var rq=[].some.call(t[i].querySelectorAll('*'),function(c){return !/[0-9A-Za-z가-힣]/.test(c.textContent);});t[i].textContent=o.labels[i];if(rq)t[i].insertAdjacentHTML('beforeend',' <em style="color:#B3261E;font-style:normal;font-weight:800" title="꼭 적어 주세요">*</em>');} // 빌더의 필수 표시(이름 옆 빨간 체크)는 글자를 바꿀 때 지워지므로 * 로 다시 넣음 (12-31)
  for(var j=0;j<inp.length&&j<o.ph.length;j++){inp[j].placeholder=o.ph[j];}
  var s=f.querySelector('button.form_send');if(s)s.textContent=o.send;
  var d=f.querySelector('.form_info_desc');if(d)d.innerHTML='<p style="font-size:17px;color:#666;line-height:1.6">'+o.desc+'</p>';
