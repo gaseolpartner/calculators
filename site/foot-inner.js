@@ -118,6 +118,7 @@ function run(){
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('.gx-a');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;
   var b=a.querySelector('b'),tt=b?b.textContent:'';if(!/약관|설명서|매뉴얼|사용 방법/.test(tt))return;
   var h=a.getAttribute('href')||'';if(!h||h==='#none'||/\.(zip|exe|msi|hwp|xlsx?)(\?|$)/i.test(h))return;
+  if(/(^|\.)(youtube\.com|youtu\.be|naver\.com|1drv\.ms|live\.com)$/i.test(a.hostname))return; // 창 안에 못 띄우는 사이트(빈 창이 됨)는 새 창으로 (12-31)
   e.preventDefault();pop(a.href,tt);},true);
 })();
 // 12-28 간편 구조계산: 계산 버튼을 누르면 이용 조건 창을 먼저 띄우고, 동의하면 웹 계산을 엶(한 번 동의하면 이 기기에서는 다시 안 물음)

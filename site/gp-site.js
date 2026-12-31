@@ -416,7 +416,7 @@ if(P===''){
   var URL='https://gaseolpartner.github.io/calculators/legal.html';
   var PROG=/^\/pages\/(introduction|sale01|purchase|temporarysoftware3d)\/?$/.test(location.pathname);
   function add(){
-    var p=document.querySelector('#skinFooterSection .footer_section.copyright p');
+    var p=document.querySelector('#skinFooterSection .footer_section.copyright p')||[].filter.call(document.querySelectorAll('#skinFooterSection p'),function(e){return /rights? reserved/i.test(e.textContent);})[0];
     if(!p)return false;
     if(document.querySelector('.gp-legal'))return true;
     // 오타 고침(12-07): 홈페이지 빌더 하단 문구 'all right reserved' → 'All rights reserved.'
@@ -429,7 +429,8 @@ if(P===''){
     p.parentNode.insertBefore(d,p.nextSibling);
     return true;
   }
-  if(!add()){var n=0,iv=setInterval(function(){if(add()||++n>50)clearInterval(iv);},200);}
+  // 빌더가 하단을 다시 그리면 링크 줄이 지워지므로, 한 번 넣고 멈추지 않고 20초 동안 다시 확인함 (12-31)
+  add();var n=0,iv=setInterval(function(){add();if(++n>50)clearInterval(iv);},400);
 })();
 
 /* 체험판 받기 버튼 아래 안내 (11-15): 버튼을 누르면 모양이 다른 CATS 다운로드 페이지(autocats.co.kr)로 넘어가므로,
@@ -444,10 +445,10 @@ if(P===''){
       row.setAttribute('data-gpdl','1');
       // 한 페이지에 한 번(첫 버튼) + 맨 아래 마무리 구역에만 — 버튼마다 붙이면 같은 말이 반복됨
       var inEnd=!!(as[i].closest&&as[i].closest('.gpp-end'));if(done&&!inEnd)continue;if(!inEnd)done=true;n++;
-      var dark=!!(as[i].closest&&as[i].closest('#gx-hero,.gpp-end'));
+      var dark=!!(as[i].closest&&as[i].closest('#gx-hero'));   // 맨 아래 마무리 구역(.gpp-end)은 노란 바탕이라 어두운 글자 (12-31)
       var p=document.createElement('p');p.className='gp-dln';
-      p.style.cssText='margin:12px 0 0;font-size:14px;line-height:1.7;color:'+(dark?'#bdbdbd':'#666')+';font-family:Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all';
-      var lc=dark?'#F2B705':'#8a6500';
+      p.style.cssText='margin:12px 0 0;font-size:14px;line-height:1.7;color:'+(dark?'#bdbdbd':inEnd?'#3a3a3a':'#666')+';font-family:Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all';
+      var lc=dark?'#F2B705':inEnd?'#1b1b1b':'#8a6500';
       p.innerHTML='↗ CATS 다운로드 페이지(autocats.co.kr)가 <b style="color:'+(dark?'#fff':'#1b1b1b')+'">새 창</b>으로 열려요. 쓰는 CAD만 고르면 됩니다.<br>'+
         '<a href="'+FR+'" target="_blank" rel="noopener" style="color:'+lc+';font-weight:800;text-decoration:none;border-bottom:1.5px solid '+lc+'">카톡 채널 추가</a> 해 두면 설치·사용 질문에 바로 답해 드려요.';
       row.parentNode.insertBefore(p,row.nextSibling);
@@ -589,8 +590,15 @@ document.addEventListener('DOMContentLoaded',f);window.addEventListener('load',f
     return [].some.call(document.querySelectorAll('#skinMainSection a,#skinMainSection button,#skinMainSection p,#skinMainSection h1,#skinMainSection h2,#skinMainSection h3'),function(x){if(x===a||a.contains(x)||!x.textContent.trim())return false;var r=x.getBoundingClientRect();return r.width>0&&r.height>0&&r.right>R-w&&r.left<R&&r.bottom>B-h&&r.top<B;});}
   window.addEventListener('scroll',fab,{passive:true});
   // 3) 게시글에 'http://https://…' 로 두 번 붙은 주소 고침 (연습 #1 자료받기)
+  var LEGAL='https://gaseolpartner.github.io/calculators/legal.html';
   function links(){[].forEach.call(document.querySelectorAll('a[href^="http"]'),function(a){
-    var h=a.getAttribute('href'),n=h.replace(/^https?:\/\/[\u200b\s]*(?:%E2%80%8B)*(https?):?\/\//i,'$1://');if(n!==h)a.setAttribute('href',n);});}
+    var h=a.getAttribute('href'),n=h.replace(/^https?:\/\/[\u200b\s]*(?:%E2%80%8B)*(https?):?\/\//i,'$1://');if(n!==h)a.setAttribute('href',n);
+    // 지워진 원드라이브 폴더(이용약관·사용 설명서·148번 글) → 지금 열리는 주소로 (12-31). CATS 이용약관 전문이 올라오면 LEGAL 을 그 주소로 바꿀 것
+    if(n.indexOf('EqwLJUw1wZtEqXd9bLf2v98BUX8G_uoXIu3KdcUyY1VReg')>-1){var t=a.textContent;if(!t.trim())return;   // 그림만 있는 원래 링크는 그대로 두고, 화면에 보이는 '바로가기' 칸만
+      if(/약관/.test(t)){a.setAttribute('href',LEGAL);word(a,'이용약관','이용 안내 · 저작권');}
+      else if(/설명서/.test(t)){a.setAttribute('href','https://www.autocats.co.kr/seouldream/manual');word(a,'프로그램 샘플 & 사용 설명서','프로그램 사용 설명서');}
+      else{a.setAttribute('href','https://www.autocats.co.kr/seouldream#download');if(/1drv\.ms/.test(t))a.textContent='CATS 다운로드·사용 설명서 페이지 열기 →';}
+      a.setAttribute('target','_blank');a.setAttribute('rel','noopener');}});}
   // 4) 3D 자동화 설계: 시험 중·판매 안 함 → 받기 버튼 대신 '카톡으로 문의' (12-26 성훈 결정). 써 보고 싶은 사람은 관리자에게 문의
   function word(root,from,to){if(!root)return;var w=document.createTreeWalker(root,4),n;while(n=w.nextNode()){if(n.nodeValue.indexOf(from)>-1)n.nodeValue=n.nodeValue.replace(from,to);}}
   function dl(){if(P==='/pages/temporarysoftware3d')[].forEach.call(document.querySelectorAll('#skinMainSection a[href*="1drv.ms"],#skinMainSection a[href*="onedrive"]'),function(a){
@@ -601,5 +609,5 @@ document.addEventListener('DOMContentLoaded',f);window.addEventListener('load',f
   // 5) 저작권 문구
   function copy(){[].forEach.call(document.querySelectorAll('#skinFooterSection .copyright p,#skinFooterSection .copyright,#skinFooterSection p,#skinFooterSection span'),function(e){if(e.children.length)return;var t=e.textContent.replace(/all rights? reserved/i,'All rights reserved');if(t!==e.textContent)e.textContent=t;});}
   function run(){links();dl();copy();fab();}
-  var n=0,iv=setInterval(function(){run();if(++n>30)clearInterval(iv);},300);run();
+  var n=0,iv=setInterval(function(){run();if(++n>50)clearInterval(iv);},300);run();
 })();
