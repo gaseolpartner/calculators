@@ -342,6 +342,22 @@ if(P===''){
     d.appendChild(st('gptr-css'));
     svc.parentNode.insertBefore(d,svc.nextSibling);
   });
+  /* 가설재 업체 가입 안내 한 줄 (12-31): 업체에게 드리는 것(새 현장 정보·견적 요청 알림)이 카드 안 작은 글씨로만 있어 실적 띠 아래에 따로 보이게. 문구는 /pages/precio#sales 와 같은 내용만 */
+  css('gpvd-css',
+  '#gpvd{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:14px 0 0;padding:20px 24px;background:#fff;border:1px solid #E3E3E3;border-left:6px solid #F2B705;border-radius:14px;font-family:Pretendard,"Malgun Gothic",sans-serif;text-align:left}'+
+  '#gpvd small{display:block;font-size:13px;font-weight:800;color:#8A6800}#gpvd b{display:block;font-size:19px;font-weight:800;color:#1B1B1B;line-height:1.4;margin:2px 0 0;word-break:keep-all}#gpvd span{display:block;font-size:14.5px;color:#555;line-height:1.6;margin-top:3px;word-break:keep-all}'+
+  '#gpvd .gpvd-b{display:flex;gap:8px;flex:none}#gpvd a{display:inline-block;font-size:15px;font-weight:800;line-height:1.3;padding:13px 18px;border-radius:10px;text-decoration:none;white-space:nowrap;text-align:center}'+
+  '#gpvd a.v1{background:#F2B705;color:#1B1B1B}#gpvd a.v1:hover{background:#D9A300}#gpvd a.v2{border:1px solid #bbb;color:#1B1B1B}#gpvd a.v2:hover{border-color:#1B1B1B}'+
+  '@media(max-width:900px){#gpvd{display:block;padding:18px}#gpvd .gpvd-b{margin-top:14px}#gpvd a{flex:1 1 0;padding:13px 8px}#gpvd b{font-size:17px}}');
+  wait(function(){return document.getElementById('gptr')},function(tr){
+    if(document.getElementById('gpvd'))return;
+    var d=document.createElement('div');d.id='gpvd';
+    d.innerHTML='<div><small>가설재 업체 · 영업 담당자</small><b>매일 아침 신규 수주 현장을 받아 보세요</b><span>업체로 가입하고 승인을 받으면 현장 목록과 내 지역 견적 요청 알림도 볼 수 있습니다.</span></div>'+
+      '<div class="gpvd-b"><a class="v1" href="https://gaseolpartner.vercel.app/signup?role=admin&from=home">업체로 가입하기</a><a class="v2" href="/pages/precio#sales">어떤 정보인지 보기</a></div>';
+    d.querySelector('.v1').addEventListener('click',function(){ga('vendor_join_click',{where:'home'});});
+    d.appendChild(st('gpvd-css'));
+    tr.parentNode.insertBefore(d,tr.nextSibling);
+  });
   wait(function(){return document.querySelector('ul.profile_info_content li.profile_link')&&document.querySelector('ul.profile_info_content')},function(ul){
     if(ul.getAttribute('data-gp-trim'))return;ul.setAttribute('data-gp-trim','1');
     ul.querySelectorAll('li.profile_link').forEach(function(li){li.style.setProperty('display','none','important')});
