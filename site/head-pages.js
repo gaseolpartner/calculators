@@ -106,6 +106,8 @@ function form(o){var f=null;blocks().forEach(function(x){if(!f&&x.querySelector(
 // 가격 페이지 그림의 오타(SORFTWARE)를 고친 그림으로 (12-31). 그림 파일 번호를 모르므로 '제품 규정' 글이 있는 칸의 그림을 바꿈
 function pic(){var n='https://gaseolpartner.github.io/calculators/site/img/purchase-program.png',b=findBlock(/제품 규정/);if(!b)return;
  [].forEach.call(b.querySelectorAll('*'),function(e){if(e.tagName==='IMG'){if(/\/file\/\d+/.test(e.getAttribute('src')||'')){e.src=n;e.removeAttribute('srcset');}}else if(/\/file\/\d+/.test(getComputedStyle(e).backgroundImage||''))e.style.setProperty('background-image','url("'+n+'")','important');});}
+// 라이선스 설명을 실제 방식(라이선스 코드)에 맞춤 (2027-01-01, 성훈님 승인)
+function lic(){txt(document.getElementById('skinMainSection'),[['일련번호와 CD-Key를 부여해 라이선스를 발급합니다','구매하시면 라이선스 코드를 발급해 드립니다'],['일련번호와 CD-Key','라이선스 코드']]);}
 /* 구매 요청서 고르는 칸 (2027-01): CAD·기간·코드 수를 누르면 금액이 나오고, 고른 내용이 '요청 내용' 맨 위 한 줄로 들어감.
  * 가격이 바뀌면 PRICE 와 gp-site.js 의 BUYQ, 가격 페이지를 함께 고칠 것. */
 var PRICE={m:200000,y:2160000},PTAG='[구매 선택] ';
@@ -200,6 +202,7 @@ function common(){
 }
 function page(){
  var b=blocks();if(!b.length)return false;
+ if(P==='/pages/purchase'||P==='/pages/sale01'||P==='/pages/introduction')lic();
  if(P==='/pages/purchase'){
   setBtn(btnByText(b[0],/매뉴얼/),'매뉴얼·다운로드 보기','/pages/support2',false);
   txt(b[1],[['사용 견적서 및 요청서에 맞춰 작성 하여 보내주십시오','견적서를 작성해 보내 드립니다'],['구매 게시판','아래 구매 요청서'],['3.결제','3. 결제'],['결제가 완료 후 설치 파일 및 라이선스, 계산서등 납품 받게 됩니다','결제가 끝나면 설치 파일·라이선스·계산서를 보내 드립니다']]);
