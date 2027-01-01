@@ -430,7 +430,7 @@ if(P===''){
 /* 하단 사업자 표기 (2027-01-01, 성훈님 승인): 홈페이지 빌더에 든 대표자·주소를 견적서와 같게 바꿔 보여 줌.
    빌더가 하단을 다시 그리면 되돌아가므로 20초 동안 다시 확인함. 빌더의 회사 정보를 고치면 이 묶음은 지워도 됨. */
 (function(){
-  var B=[[/^\s*대표자\s*:/,'대표자 : 이성훈'],[/^\s*주소\s*:/,'주소 : 안양시 만안구 경수대로 1166번길 10']];
+  var B=[[/^\s*대표자\s*:/,'대표자 : 이성훈'],[/^\s*주소\s*:/,'주소 : 안양시 만안구']];
   function put(){[].forEach.call(document.querySelectorAll('#skinFooterSection li'),function(e){if(e.querySelector('li'))return;
     B.forEach(function(x){if(x[0].test(e.textContent)&&e.textContent.trim()!==x[1]){
       var w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT),a=[],m;while(m=w.nextNode())if(m.nodeValue.trim())a.push(m);
